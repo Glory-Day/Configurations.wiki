@@ -1,7 +1,5 @@
-# 목차
+# Home
 
-### Home
-
-### NeoVim
+# NeoVim
 + [[Options|NeoVim-Options]]
 + [[Keymaps|NeoVim-Keymaps]]
