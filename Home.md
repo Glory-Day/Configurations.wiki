@@ -16,4 +16,4 @@ If I change the hardware afterwards, it's a wiki document that was created to ma
   <img src="https://github.com/Glory-Day/Configurations/wiki/resources/neovim_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://github.com/Glory-Day/Configurations/wiki/resources/jetbrains_rider_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://github.com/Glory-Day/Configurations/wiki/resources/jetbrains_clion_logo.png" width="64" height="64" margin="20" />
-</p><br>
+</p>
