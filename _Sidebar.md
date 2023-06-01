@@ -1,4 +1,4 @@
 # 목차
 
-## Home
-## NeoVim
+### Home
+### NeoVim
