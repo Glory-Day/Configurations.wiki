@@ -1,1 +1,3 @@
-Welcome to the Configurations wiki!
+<p align="center">
+  <img src="" />
+</p>
