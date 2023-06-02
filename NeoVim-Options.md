@@ -42,6 +42,14 @@ Number of spaces that a `Tab` in the file counts for.
 #### Describe
 When there is a previous search pattern, highlight all its matches.
 
+<br>
+
+### ignorecase
+#### Type
+boolean (default off)
+#### Describe
+Ignore case in search patterns. Also used when searching in the tags file.
+
 <br><br>
 
 # Performance Options
