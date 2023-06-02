@@ -8,9 +8,23 @@ Number of screen lines to use for the command-line.
 <br><br>
 
 # Indention Options
-### smarttab
+### smartindent
 #### Type
+boolean (default off)
 #### Describe
+Do smart autoindenting when starting a new line. Works for C-like programs, but can also be used for other languages.
+
+<br>
+
+### showtabline
+#### Type
+`number` (default 1)
+#### Describe
+The value of this option specifies when the line with tab page labels will be displayed.
+- **0** : Never.
+- **1** : Only if there are at least two tab pages.
+- **2** : Always.
+
 <br>
 
 ### tabstop
@@ -48,6 +62,7 @@ Show extra information about the currently selected completion in the preview wi
 Do not insert any text for a match until the user selects a match from the menu. Only works in combination with `menu` or `menuone`. No effect if `longest` is present.
 - **noselect**<br>
 Do not select a match in the menu, force the user to select one from the menu. Only works in combination with `menu` or `menuone`.
+
 <br>
 
 ### lazyredraw
@@ -68,6 +83,7 @@ This option is a list of comma-separated names.
 When included, Vim will use the clipboard register `*` for all yank, delete, change and put operations which would normally go to the unnamed register.
 - **unnamedplus**<br>
 A variant of the `unnamed` flag which uses the clipboard register `+` (quoteplus) instead of register `*` for all yank, delete, change and put operations which would normally go to the unnamed register.
+
 <br>
 
 ### encoding
