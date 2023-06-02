@@ -1,19 +1,61 @@
+# Editor Options
+### cmdheight
+#### Type
+`number` (default 1)
+#### Describe
+Number of screen lines to use for the command-line.
+
+<br><br>
+
 # Indention Options
 ### smarttab
 #### Type
 #### Describe
+<br>
+
+### tabstop
+#### Type
+`number` (default 8)
+#### Describe
+Number of spaces that a `Tab` in the file counts for.
+
 <br><br>
 
 # Search Options
 ### hlsearch
 #### Type
+`boolean` (default on)
 #### Describe
+When there is a previous search pattern, highlight all its matches.
+
 <br><br>
 
 # Performance Options
+### completeopt
+#### Type
+`string` (default "menu,preview")
+#### Describe
+A comma-separated list of options for Insert mode completion ins-completion.
+- **menu**<br>
+Use a popup menu to show the possible completions. The menu is only shown when there is more than one match and sufficient colors are available.
+- **menuone**<br>
+Use the popup menu also when there is only one match. Useful when there is additional information about the match, e.g., what file it comes from.
+- **longest**<br>
+Only insert the longest common text of the matches.  If the menu is displayed you can use `CTRL-L` to add more characters.  Whether case is ignored depends on the kind of completion.  For buffer text the `ignorecase` option is used.
+- **preview**<br>
+Show extra information about the currently selected completion in the preview window. Only works in combination with `menu` or `menuone`.
+- **noinsert**<br>
+Do not insert any text for a match until the user selects a match from the menu. Only works in combination with `menu` or `menuone`. No effect if `longest` is present.
+- **noselect**<br>
+Do not select a match in the menu, force the user to select one from the menu. Only works in combination with `menu` or `menuone`.
+<br>
+
 ### lazyredraw
 #### Type
+`boolean` (default off)
 #### Describe
+When this option is set, the screen will not be redrawn while executing macros, registers and other commands that have not been typed.
+
 <br><br>
 
 # Text Options
