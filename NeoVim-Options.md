@@ -1,12 +1,3 @@
-# Editor Options
-### cmdheight
-#### Type
-`number` (default 1)
-#### Describe
-Number of screen lines to use for the command-line.
-
-<br><br>
-
 # Indention Options
 ### smartindent
 #### Type
@@ -49,6 +40,22 @@ When there is a previous search pattern, highlight all its matches.
 boolean (default off)
 #### Describe
 Ignore case in search patterns. Also used when searching in the tags file.
+
+<br>
+
+### incsearch
+#### Type
+`boolean` (default on)
+#### Describe
+While typing a search command, show where the pattern, as it was typed so far, matches. The matched string is highlighted.
+
+<br>
+
+### smartcase
+#### Type
+`boolean` (default off)
+#### Describe
+Override the `ignorecase` option if the search pattern contains upper case characters. Only used when the search pattern is typed and `ignorecase` option is on.
 
 <br><br>
 
@@ -99,3 +106,12 @@ A variant of the `unnamed` flag which uses the clipboard register `+` (quoteplus
 `string` (default "UTF-8")
 #### Describe
 Use an encoding that supports unicode.
+
+<br><br>
+
+# User Interface Options
+### cmdheight
+#### Type
+`number` (default 1)
+#### Describe
+Number of screen lines to use for the command-line.
