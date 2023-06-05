@@ -9,6 +9,75 @@ Allow `CTRL-_` in Insert and Command-line mode. This is default off, to avoid th
 
 <br>
 
+### ambiwidth
+#### Type
+`string` (default `single`)
+#### Scope
+`global`
+#### Description
+Tells Vim what to do with characters with East Asian Width Class Ambiguous (such as Euro, Registered Sign, Copyright Sign, Greek letters, Cyrillic letters).
+	
+There are currently two possible values:
++ `single`<br>
+Use the same width as characters in US-ASCII. This is expected by most users.
++ `double`<br>
+Use twice the width of ASCII characters. `E835`, `E834` 
+	
+The value `double` cannot be used if `listchars` or `fillchars` contains a character that would be double width. These errors may also be given when calling `setcellwidths()`.
+
+The values are overruled for characters specified with `setcellwidths()`.
+	
+There are a number of CJK fonts for which the width of glyphs for those characters are solely based on how many octets they take in legacy/traditional CJK encodings. In those encodings, Euro, Registered sign, Greek/Cyrillic letters are represented by two octets, therefore those fonts have `wide` glyphs for them. This is also true of some line drawing characters used to make tables in text file. Therefore, when a CJK font is used for GUI Vim or Vim is running inside a terminal (emulators) that uses a CJK font (or Vim is run inside an xterm invoked with `-cjkwidth` option.), this option should be set to `double` to match the width perceived by Vim with the width of glyphs in the font. Perhaps it also has to be set to `double` under CJK MS-Windows when the system locale is set to one of CJK locales.
+
+<br>
+
+### autochdir
+#### Type
+`boolean` (default `off`)
+#### Scope
+`global`
+#### Description
+When on, Vim will change the current working directory whenever you open a file, switch buffers, delete a buffer or open/close a window. It will change to the directory containing the file which was opened or selected. When a buffer has no name it also has no directory, thus the current directory won't change when navigating to it.
+
+<br>
+
+### arabic
+#### Type
+`boolean` (default `off`)
+#### Scope
+`local to window`
+#### Description
+This option can be set to start editing Arabic text.
+	
+Setting this option will :
++ Set the `rightleft` option, unless `termbidi` is set.
++ Set the `arabicshape` option, unless `termbidi` is set.
++ Set the `keymap` option to `arabic`; in Insert mode `CTRL-^` toggles between typing English and Arabic key mapping.
++ Set the `delcombine` option
+	
+Resetting this option will :
++ Reset the `rightleft` option.
++ Disable the use of `keymap` (without changing its value). Note that `arabicshape` and `delcombine` are not reset (it is a global option).
+
+<br>
+
+### arabicshape
+#### Type
+`boolean` (default `on`)
+#### Scope
+`global`
+#### Description
+When on and `termbidi` is off, the required visual character corrections that need to take place for displaying the Arabic language take effect. Shaping, in essence, gets enabled.
+
+The term is a broad one which encompasses:
+1. The changing/morphing of characters based on their location within a word (initial, medial, final and stand-alone).
+2. The enabling of the ability to compose characters
+3. The enabling of the required combining of some characters
+
+When disabled the display shows each character's true stand-alone form.
+
+<br>
+
 ### autochdir
 #### Type
 `boolean` (default `off`)
@@ -63,6 +132,17 @@ Some buffers will not be written, specifically when `buftype` is `nowrite`, `nof
 
 <br>
 
+### autowriteall
+#### Type
+`boolean` (default `off`)
+#### Scope
+`global`
+#### Description
+Like `autowrite`, but also used for commands `:edit`, `:enew`, `:quit`, `:qall`, `:exit`, `:xit`, `:recover` and closing the Vim window. Setting this option also implies that Vim behaves like `autowrite` has been set.
+
+<br>
+
+# B
 ### 
 #### Type
 
