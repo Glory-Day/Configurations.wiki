@@ -1,117 +1,73 @@
-# Indention Options
-### smartindent
+### allowrevins
 #### Type
-boolean (default off)
-#### Describe
-Do smart autoindenting when starting a new line. Works for C-like programs, but can also be used for other languages.
+`boolean` (default `off`)
+#### Scope
+`global`
+#### Description
+Allow `CTRL-_` in Insert and Command-line mode. This is default off, to avoid that users that accidentally type `CTRL-_` instead of `SHIFT-_` get into reverse Insert mode, and don't know how to get out. See `revins`.
 
 <br>
 
-### showtabline
+### autochdir
 #### Type
-`number` (default 1)
-#### Describe
-The value of this option specifies when the line with tab page labels will be displayed.
-- **0** : Never.
-- **1** : Only if there are at least two tab pages.
-- **2** : Always.
+`boolean` (default `off`)
+#### Scope
+`global`
+#### Description
+When on, Vim will change the current working directory whenever you open a file, switch buffers, delete a buffer or open/close a window.
+
+It will change to the directory containing the file which was opened or selected. When a buffer has no name it also has no directory, thus the current directory won't change when navigating to it.
 
 <br>
 
-### tabstop
+### autoindent
 #### Type
-`number` (default 8)
-#### Describe
-Number of spaces that a `Tab` in the file counts for.
+`boolean` (default `on`)
+#### Scope
+`local to buffer`
+#### Description
+Copy indent from current line when starting a new line (typing `CR` in Insert mode or when using the `o` or `O` command). If you do not type anything on the new line except `BS` or `CTRL-D` and then type `Esc`, `CTRL-O` or `CR`, the indent is deleted again. Moving the cursor to another line has the same effect, unless the `I` flag is included in `cpoptions`.
 
-<br><br>
-
-# Search Options
-### hlsearch
-#### Type
-`boolean` (default on)
-#### Describe
-When there is a previous search pattern, highlight all its matches.
+When autoindent is on, formatting (with the `gq` command or when you reach `textwidth` in Insert mode) uses the indentation of the first line.
+	
+When `smartindent` or `cindent` is on the indent is changed in a different way.
 
 <br>
 
-### ignorecase
+### autoread
 #### Type
-boolean (default off)
-#### Describe
-Ignore case in search patterns. Also used when searching in the tags file.
+`boolean` (default `on`)
+#### Scope
+`global` or `local to buffer` (global-local)
+#### Description
+When a file has been detected to have been changed outside of Vim and it has not been changed inside of Vim, automatically read it again.
+
+When the file has been deleted this is not done, so you have the text from before it was deleted. When it appears again then it is read.
 
 <br>
 
-### incsearch
+### autowrite
 #### Type
-`boolean` (default on)
-#### Describe
-While typing a search command, show where the pattern, as it was typed so far, matches. The matched string is highlighted.
+`boolean` (default `off`)
+#### Scope
+`global`
+#### Description
+Write the contents of the file, if it has been modified, on each `:next`, `:rewind`, `:last`, `:first`, `:previous`, `:stop`, `:suspend`, `:tag`, `:!`, `:make`, `CTRL-]` and `CTRL-^` command; and when a `:buffer`, `CTRL-O`, `CTRL-I`, `A-Z0-9`, or `A-Z0-9` command takes one to another file.
+
+A buffer is not written if it becomes hidden, e.g. when `bufhidden` is set to `hide` and `:next` is used.
+	
+Note that for some commands the `autowrite` option is not used, see `autowriteall` for that.
+
+Some buffers will not be written, specifically when `buftype` is `nowrite`, `nofile`, `terminal` or `prompt`.
 
 <br>
 
-### smartcase
+### 
 #### Type
-`boolean` (default off)
-#### Describe
-Override the `ignorecase` option if the search pattern contains upper case characters. Only used when the search pattern is typed and `ignorecase` option is on.
 
-<br><br>
+#### Scope
 
-# Performance Options
-### completeopt
-#### Type
-`string` (default "menu,preview")
-#### Describe
-A comma-separated list of options for Insert mode completion ins-completion.
-- **menu**<br>
-Use a popup menu to show the possible completions. The menu is only shown when there is more than one match and sufficient colors are available.
-- **menuone**<br>
-Use the popup menu also when there is only one match. Useful when there is additional information about the match, e.g., what file it comes from.
-- **longest**<br>
-Only insert the longest common text of the matches.  If the menu is displayed you can use `CTRL-L` to add more characters.  Whether case is ignored depends on the kind of completion.  For buffer text the `ignorecase` option is used.
-- **preview**<br>
-Show extra information about the currently selected completion in the preview window. Only works in combination with `menu` or `menuone`.
-- **noinsert**<br>
-Do not insert any text for a match until the user selects a match from the menu. Only works in combination with `menu` or `menuone`. No effect if `longest` is present.
-- **noselect**<br>
-Do not select a match in the menu, force the user to select one from the menu. Only works in combination with `menu` or `menuone`.
+#### Description
+
 
 <br>
-
-### lazyredraw
-#### Type
-`boolean` (default off)
-#### Describe
-When this option is set, the screen will not be redrawn while executing macros, registers and other commands that have not been typed.
-
-<br><br>
-
-# Text Options
-### clipboard
-#### Type
-`string` (default "")
-#### Describe
-This option is a list of comma-separated names.
-- **unnamed**<br>
-When included, Vim will use the clipboard register `*` for all yank, delete, change and put operations which would normally go to the unnamed register.
-- **unnamedplus**<br>
-A variant of the `unnamed` flag which uses the clipboard register `+` (quoteplus) instead of register `*` for all yank, delete, change and put operations which would normally go to the unnamed register.
-
-<br>
-
-### encoding
-#### Type
-`string` (default "UTF-8")
-#### Describe
-Use an encoding that supports unicode.
-
-<br><br>
-
-# User Interface Options
-### cmdheight
-#### Type
-`number` (default 1)
-#### Describe
-Number of screen lines to use for the command-line.
