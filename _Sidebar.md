@@ -1,11 +1,14 @@
 # Home
 
-# NeoVim Documents
+# NeoVim
 <details>
-<summary><h3>Options</h3></summary>
+<summary><h2>Options</h2></summary>
 <div markdown="1">
 <ul>
-<li>English [ [[A|NeoVim-Options-English-A]] / [[B|NeoVim-Options-English-B]] ]</li>
+<li>
+<h3>English</h3>
+[ [[A|NeoVim-Options-English-A]] | [[B|NeoVim-Options-English-B]] ]
+</li>
 <li>Korean [ [[A|NeoVim-Options-English-A]] ]</li>
 </ul>
 </div>
