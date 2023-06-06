@@ -2,11 +2,11 @@
 
 # NeoVim
 ### Options
-- **English** < [[A|NeoVim-Options-English-A]] | [[B|NeoVim-Options-English-B]] >
-
+- **English**
+  |[A](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A)|[B](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A)|
+  |:---:|:---:|
 - **Korean** [ [[A|NeoVim-Options-English-A]] ]
-
-|[[A|NeoVim-Options-English-A]]|[[B|NeoVim-Options-English-B]]|
-|:---:|:---:|
+  |[A](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-Korean-A)|
+  |:---:|
 
 + [[Keymaps|NeoVim-Keymaps]]
