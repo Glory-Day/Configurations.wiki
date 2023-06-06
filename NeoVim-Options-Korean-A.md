@@ -1,4 +1,4 @@
-### allowrevins
+# allowrevins
 #### 타입
 `boolean` (기본적으로 `off`로 설정됨)
 #### 범위
@@ -8,7 +8,7 @@
 
 <br>
 
-### ambiwidth
+# ambiwidth
 #### 타입
 `string` (기본적으로 `single`로 설정됨)
 #### 범위
@@ -30,7 +30,7 @@ ASCII 문자 너비의 두 배를 사용한다. (전각으로 표현)
 
 <br>
 
-### arabic
+# arabic
 #### 타입
 `boolean` (기본적으로 `off`로 설정됨)
 #### 범위
@@ -50,7 +50,7 @@ ASCII 문자 너비의 두 배를 사용한다. (전각으로 표현)
 
 <br>
 
-### arabicshape
+# arabicshape
 #### 타입
 `boolean` (기본적으로 `on`으로 설정됨)
 #### 범위
@@ -67,7 +67,7 @@ ASCII 문자 너비의 두 배를 사용한다. (전각으로 표현)
 
 <br>
 
-### autochdir
+# autochdir
 #### 타입
 `boolean` (기본적으로 `off`로 설정됨)
 #### 범위
@@ -77,7 +77,7 @@ ASCII 문자 너비의 두 배를 사용한다. (전각으로 표현)
 
 <br>
 
-### autoindent
+# autoindent
 #### 타입
 `boolean` (기본적으로 `on`으로 설정됨)
 #### 범위
@@ -91,7 +91,7 @@ ASCII 문자 너비의 두 배를 사용한다. (전각으로 표현)
 
 <br>
 
-### autoread
+# autoread
 #### 타입
 `boolean` (default `on`)
 #### 범위
@@ -103,7 +103,7 @@ When the file has been deleted this is not done, so you have the text from befor
 
 <br>
 
-### autowrite
+# autowrite
 #### 타입
 `boolean` (default `off`)
 #### 범위
@@ -119,7 +119,7 @@ Some buffers will not be written, specifically when `buftype` is `nowrite`, `nof
 
 <br>
 
-### autowriteall
+# autowriteall
 #### 타입
 `boolean` (default `off`)
 #### 범위
