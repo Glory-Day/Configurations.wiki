@@ -1,4 +1,4 @@
-### background
+# background
 #### Type
 `string` (default `"dark"`)
 #### Scope
@@ -25,7 +25,7 @@ When this option is set, the default settings for the highlight groups will chan
 
 <br>
 
-### backspace
+# backspace
 #### Type
 `string` (default `"indent,eol,start"`)
 #### Scope
@@ -51,7 +51,7 @@ For backwards compatibility with version 5.4 and earlier:
 
 <br>
 
-### backup
+# backup
 #### Type
 `boolean` (default `off`)
 #### Scope
@@ -65,7 +65,7 @@ When `patchmode` is set, the backup may be renamed to become the oldest version 
 
 <br>
 
-### backupcopy
+# backupcopy
 #### Type
 `string` (default: `"auto"`)			
 #### Scope
@@ -108,7 +108,7 @@ When the file is renamed, this is the other way around: The backup has the same 
 
 <br>
 
-### backupdir
+# backupdir
 #### Type
 `string` (default `".,$XDG_STATE_HOME/nvim/backup//"`)
 #### Scope
@@ -139,7 +139,7 @@ List of directories for the backup file, separated with commas.
 
 <br>
 
-### backupext
+# backupext
 #### Type
 `string` (default `"~"`)
 #### Scope
@@ -159,7 +159,7 @@ Use `backupdir` to put the backup in a different directory.
 
 <br>
 
-### backupskip
+# backupskip
 #### Type
 `string` (default `"$TMPDIR/*,$TMP/*,$TEMP/*"`)
 |OS|Value|
@@ -183,7 +183,7 @@ Note that the default also makes sure that "crontab -e" works (when a backup wou
 
 <br>
 
-### belloff	
+# belloff	
 #### Type
 string (default "all")
 #### Scope
@@ -220,7 +220,7 @@ This is most useful to fine tune when in Insert mode the bell should be rung. Fo
 
 <br>
 
-### binary
+# binary
 #### Type
 boolean (default off)
 #### Scope
@@ -240,7 +240,7 @@ When writing a file the <EOL> for the last line is only written if there was one
 
 <br>
 
-### bomb
+# bomb
 #### Type
 boolean (default off)
 #### Scope
@@ -255,7 +255,7 @@ Some applications use the BOM to recognize the encoding of the file. Often used 
 
 <br>
 
-### breakat
+# breakat
 #### Type
 string (default " ^I!@*-+;:,./?")
 #### Scope
@@ -265,7 +265,7 @@ This option lets you choose which characters might cause a line break if 'linebr
 
 <br>
 
-### breakindent
+# breakindent
 #### Type
 boolean (default off)
 #### Scope
@@ -275,7 +275,7 @@ Every wrapped line will continue visually indented (same amount of space as the 
 
 <br>
 
-### breakindentopt
+# breakindentopt
 #### Type
 string (default empty)
 #### Scope
@@ -310,7 +310,7 @@ Settings for 'breakindent'. It can consist of the following optional items and m
 
 <br>
 
-### browsedir
+# browsedir
 #### Type
 string	(default: "last")
 #### Scope
@@ -325,7 +325,7 @@ Which directory to use for the file browser:
 
 <br>
 
-### bufhidden
+# bufhidden
 #### Type
 string (default: "")
 #### Scope
@@ -348,7 +348,7 @@ CAREFUL: when "unload", "delete" or "wipe" is used changes in a buffer are lost 
 
 <br>
 
-### buflisted
+# buflisted
 #### Type
 boolean (default: on)
 #### Scope
@@ -358,7 +358,7 @@ When this option is set, the buffer shows up in the buffer list.  If it is reset
 
 <br>
 
-### buftype
+# buftype
 #### Type
 string (default: "")
 #### Scope
