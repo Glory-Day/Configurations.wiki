@@ -261,56 +261,63 @@ When the file is renamed, this is the other way around: The backup has the same 
 #### Description
 List of directories for the backup file, separated with commas.
 - The backup file will be created in the first directory in the list where this is possible.  If none of the directories exist Nvim will attempt to create the last directory in the list.
-- Empty means that no backup file will be created ('patchmode' is impossible!).  Writing may fail because of this.
-- A directory "." means to put the backup file in the same directory as the edited file.
-- A directory starting with "./" (or ".\" for MS-Windows) means to put the backup file relative to where the edited file is.  The leading "." is replaced with the path name of the edited file. ("." inside a directory name has no special meaning).
+- Empty means that no backup file will be created (`patchmode` is impossible).  Writing may fail because of this.
+- A directory `.` means to put the backup file in the same directory as the edited file.
+- A directory starting with `./` (or `.\` for MS-Windows) means to put the backup file relative to where the edited file is.  The leading `.` is replaced with the path name of the edited file. (`.` inside a directory name has no special meaning).
 - Spaces after the comma are ignored, other spaces are considered part of the directory name.  To have a space at the start of a directory name, precede it with a backslash.
 - To include a comma in a directory name precede it with a backslash.
-- A directory name may end in an '/'.
-- For Unix and Win32, if a directory ends in two path separators "//", the swap file name will be built from the complete path to the file with all path separators changed to percent '%' signs. This will ensure file name uniqueness in the backup directory. On Win32, it is also possible to end with "\\".  However, When a separating comma is following, you must use "//", since "\\" will include the comma in the file name. Therefore it is recommended to use '//', instead of '\\'.
-- Environment variables are expanded |:set_env|.
-- Careful with '\' characters, type one before a space, type two to get one in the option (see |option-backslash|), for example:
+- A directory name may end in an `'/'`.
+- For Unix and Win32, if a directory ends in two path separators `"//"`, the swap file name will be built from the complete path to the file with all path separators changed to percent `'%'` signs. This will ensure file name uniqueness in the backup directory. On Win32, it is also possible to end with `"\\"`.  However, When a separating comma is following, you must use `"//"`, since `"\\"` will include the comma in the file name. Therefore it is recommended to use `'//'`, instead of `'\\'`.
+- Environment variables are expanded `:set_env`.
+- Careful with `'\'` characters, type one before a space, type two to get one in the option (see `option-backslash`), for example:
 
   ```
   :set bdir=c:\\tmp,\ dir\\,with\\,commas,\\\ dir\ with\ spaces
   ```
-- For backwards compatibility with Vim version 3.0 a '>' at the start of the option is removed. See also 'backup' and 'writebackup' options. If you want to hide your backup files on Unix, consider this value: 
+- For backwards compatibility with Vim version 3.0 a `'>'` at the start of the option is removed. See also `backup` and `writebackup` options. If you want to hide your backup files on Unix, consider this value:
+
   ```
   :set backupdir=./.backup,~/.backup,.,/tmp
-  ```	
-You must create a ".backup" directory in each directory and in your home directory for this to work properly. The use of |:set+=| and |:set-=| is preferred when adding or removing directories from the list.  This avoids problems when a future version uses another default. This option cannot be set from a |modeline| or in the |sandbox|, for security reasons.
+  ```
+
+  You must create a `.backup` directory in each directory and in your home directory for this to work properly. The use of `:set+=` and `:set-=` is preferred when adding or removing directories from the list.  This avoids problems when a future version uses another default. This option cannot be set from a `modeline` or in the `sandbox`, for security reasons.
 
 <br>
 
 ### backupext
 #### Type
-string (default "~")
+`string` (default `"~"`)
 #### Scope
-global
+`global`
 #### Description
-String which is appended to a file name to make the name of the backup file.  The default is quite unusual, because this avoids accidentally overwriting existing files with a backup file.  You might prefer using ".bak", but make sure that you don't have files with ".bak" that you want to keep.
+String which is appended to a file name to make the name of the backup file.  The default is quite unusual, because this avoids accidentally overwriting existing files with a backup file.  You might prefer using `.bak`, but make sure that you don't have files with `.bak` that you want to keep.
 	
-Only normal file name characters can be used; "/\*?[|<>" are illegal.
+Only normal file name characters can be used; `/\*?[|<>` are illegal.
 
-If you like to keep a lot of backups, you could use a BufWritePre autocommand to change 'backupext' just before writing the file to include a timestamp. >
-		:au BufWritePre * let &bex = '-' .. strftime("%Y%b%d%X") .. '~'
-<	
+If you like to keep a lot of backups, you could use a BufWritePre autocommand to change 'backupext' just before writing the file to include a timestamp.
 
-Use 'backupdir' to put the backup in a different directory.
+```
+:au BufWritePre * let &bex = '-' .. strftime("%Y%b%d%X") .. '~'
+```	
+
+Use `backupdir` to put the backup in a different directory.
 
 <br>
 
 ### backupskip
 #### Type
-string (default: "$TMPDIR/*,$TMP/*,$TEMP/*"
-				 Unix: "/tmp/*,$TMPDIR/*,$TMP/*,$TEMP/*"
-				 Mac: "/private/tmp/*,$TMPDIR/*,$TMP/*,$TEMP/*")
+`string` (default `"$TMPDIR/*,$TMP/*,$TEMP/*"`)
+|OS|Value|
+|:---:|:---|
+|Unix|`"/tmp/*,$TMPDIR/*,$TMP/*,$TEMP/*"`|
+|Mac|`"/private/tmp/*,$TMPDIR/*,$TMP/*,$TEMP/*"`|
 #### Scope	
-global
+`global`
 #### Description
-A list of file patterns.  When one of the patterns matches with the name of the file which is written, no backup file is created.  Both the specified file name and the full path name of the file are used. The pattern is used like with |:autocmd|, see |autocmd-pattern|. Watch out for special characters, see |option-backslash|. When $TMPDIR, $TMP or $TEMP is not defined, it is not used for the default value.  "/tmp/*" is only used for Unix.
+A list of file patterns.  When one of the patterns matches with the name of the file which is written, no backup file is created.  Both the specified file name and the full path name of the file are used. The pattern is used like with `:autocmd`, see `autocmd-pattern`. Watch out for special characters, see `option-backslash`. When `$TMPDIR`, `$TMP` or `$TEMP` is not defined, it is not used for the default value.  `/tmp/*` is only used for Unix.
 
-WARNING: Not having a backup file means that when Vim fails to write your buffer correctly and then, for whatever reason, Vim exits, you lose both the original file and what you were writing.  Only disable backups if you don't care about losing the file.
+##### Warning
+Not having a backup file means that when Vim fails to write your buffer correctly and then, for whatever reason, Vim exits, you lose both the original file and what you were writing.  Only disable backups if you don't care about losing the file.
 
 Note that environment variables are not expanded.  If you want to use $HOME you must expand it explicitly, e.g.:
 >
