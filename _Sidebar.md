@@ -1,7 +1,7 @@
 # Home
 
 # NeoVim Documents
-+ Options
+### Options
   <details>
   <summary>English</summary>
   <ul>
