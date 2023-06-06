@@ -1,4 +1,4 @@
-### allowrevins
+# allowrevins
 #### Type
 `boolean` (default `off`)
 #### Scope
@@ -8,7 +8,7 @@ Allow `CTRL-_` in Insert and Command-line mode. This is default off, to avoid th
 
 <br>
 
-### ambiwidth
+# ambiwidth
 #### Type
 `string` (default `"single"`)
 #### Scope
@@ -30,7 +30,7 @@ There are a number of CJK fonts for which the width of glyphs for those characte
 
 <br>
 
-### autochdir
+# autochdir
 #### Type
 `boolean` (default `off`)
 #### Scope
@@ -40,7 +40,7 @@ When on, Vim will change the current working directory whenever you open a file,
 
 <br>
 
-### arabic
+# arabic
 #### Type
 `boolean` (default `off`)
 #### Scope
@@ -60,7 +60,7 @@ Resetting this option will :
 
 <br>
 
-### arabicshape
+# arabicshape
 #### Type
 `boolean` (default `on`)
 #### Scope
@@ -77,7 +77,7 @@ When disabled the display shows each character's true stand-alone form.
 
 <br>
 
-### autochdir
+# autochdir
 #### Type
 `boolean` (default `off`)
 #### Scope
@@ -89,7 +89,7 @@ It will change to the directory containing the file which was opened or selected
 
 <br>
 
-### autoindent
+# autoindent
 #### Type
 `boolean` (default `on`)
 #### Scope
@@ -103,7 +103,7 @@ When `smartindent` or `cindent` is on the indent is changed in a different way.
 
 <br>
 
-### autoread
+# autoread
 #### Type
 `boolean` (default `on`)
 #### Scope
@@ -115,7 +115,7 @@ When the file has been deleted this is not done, so you have the text from befor
 
 <br>
 
-### autowrite
+# autowrite
 #### Type
 `boolean` (default `off`)
 #### Scope
@@ -131,7 +131,7 @@ Some buffers will not be written, specifically when `buftype` is `nowrite`, `nof
 
 <br>
 
-### autowriteall
+# autowriteall
 #### Type
 `boolean` (default `off`)
 #### Scope
