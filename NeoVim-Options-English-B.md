@@ -171,50 +171,45 @@ Use `backupdir` to put the backup in a different directory.
 #### Description
 A list of file patterns.  When one of the patterns matches with the name of the file which is written, no backup file is created.  Both the specified file name and the full path name of the file are used. The pattern is used like with `:autocmd`, see `autocmd-pattern`. Watch out for special characters, see `option-backslash`. When `$TMPDIR`, `$TMP` or `$TEMP` is not defined, it is not used for the default value.  `/tmp/*` is only used for Unix.
 
-##### Warning
-Not having a backup file means that when Vim fails to write your buffer correctly and then, for whatever reason, Vim exits, you lose both the original file and what you were writing.  Only disable backups if you don't care about losing the file.
+> **Warning**<br><br>
+> Not having a backup file means that when Vim fails to write your buffer correctly and then, for whatever reason, Vim exits, you lose both the original > file and what you were writing.  Only disable backups if you don't care about losing the file.
 
 Note that environment variables are not expanded.  If you want to use $HOME you must expand it explicitly, e.g.:
->
-		:let &backupskip = escape(expand('$HOME'), '\') .. '/tmp/*'
 
-<	
-Note that the default also makes sure that "crontab -e" works (when a backup would be made by renaming the original file crontab won't see the newly created file).  Also see 'backupcopy' and |crontab|.
+```
+:let &backupskip = escape(expand('$HOME'), '\') .. '/tmp/*'	
+```
+
+Note that the default also makes sure that `crontab -e` works (when a backup would be made by renaming the original file crontab won't see the newly created file).  Also see `backupcopy` and `crontab`.
 
 <br>
 
 # belloff	
 #### Type
-string (default "all")
+`string` (default `"all"`)
 #### Scope
-global
+`global`
 #### Description
 Specifies for which events the bell will not be rung. It is a comma-separated list of items. For each item that is present, the bell will be silenced. This is most useful to specify specific events in insert mode to be silenced.
-
-	item	    meaning when present	~
-	all	    All events.
-	backspace   When hitting <BS> or <Del> and deleting results in an
-		    error.
-	cursor	    Fail to move around using the cursor keys or
-		    <PageUp>/<PageDown> in |Insert-mode|.
-	complete    Error occurred when using |i_CTRL-X_CTRL-K| or
-		    |i_CTRL-X_CTRL-T|.
-	copy	    Cannot copy char from insert mode using |i_CTRL-Y| or
-		    |i_CTRL-E|.
-	ctrlg	    Unknown Char after <C-G> in Insert mode.
-	error	    Other Error occurred (e.g. try to join last line)
-		    (mostly used in |Normal-mode| or |Cmdline-mode|).
-	esc	    hitting <Esc> in |Normal-mode|.
-	hangul	    Ignored.
-	lang	    Calling the beep module for Lua/Mzscheme/TCL.
-	mess	    No output available for |g<|.
-	showmatch   Error occurred for 'showmatch' function.
-	operator    Empty region error |cpo-E|.
-	register    Unknown register after <C-R> in |Insert-mode|.
-	shell	    Bell from shell output |:!|.
-	spell	    Error happened on spell suggest.
-	wildmode    More matches in |cmdline-completion| available
-		    (depends on the 'wildmode' setting).
+|Value|Effect|
+|:---:|:---|
+|"all"|All events.
+|"backspace"|When hitting `BS` or `Del` and deleting results in an error.|
+|"cursor"|Fail to move around using the cursor keys or `PageUp`/`PageDown` in `Insert-mode`.|
+|"complete"|Error occurred when using `i_CTRL-X_CTRL-K` or `i_CTRL-X_CTRL-T`.|
+|"copy"|Cannot copy char from insert mode using `i_CTRL-Y` or `i_CTRL-E`.|
+|"ctrlg"|Unknown Char after `C-G` in Insert mode.|
+|"error"|Other Error occurred (e.g. try to join last line) (mostly used in `Normal-mode` or `Cmdline-mode`).|
+|"esc"|hitting `Esc` in `Normal-mode`.|
+|"hangul"|Ignored.|
+|"lang"|Calling the beep module for Lua/Mzscheme/TCL.|
+|"mess"|No output available for `g<`.|
+|"showmatch"|Error occurred for `showmatch` function.|
+|"operator"|Empty region error `cpo-E`.|
+|"register"|Unknown register after `C-R` in `Insert-mode`.|
+|"shell"|Bell from shell output `:!`.|
+|"spell"|Error happened on spell suggest.|
+|"wildmode"|More matches in `cmdline-completion` available (depends on the `wildmode` setting).|
 
 This is most useful to fine tune when in Insert mode the bell should be rung. For Normal mode and Ex commands, the bell is often rung to indicate that an error occurred. It can be silenced by adding the "error" keyword.
 
