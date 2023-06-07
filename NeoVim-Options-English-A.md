@@ -4,7 +4,7 @@
 #### Scope
 `global`
 #### Description
-Allow `CTRL-_` in Insert and Command-line mode. This is default off, to avoid that users that accidentally type `CTRL-_` instead of `SHIFT-_` get into reverse Insert mode, and don't know how to get out. See `revins`.
+Allow `CTRL-_` in Insert and Command-line mode. This is default off, to avoid that users that accidentally type `CTRL-_` instead of `SHIFT-_` get into reverse Insert mode, and don't know how to get out. See [revins](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-R#revins).
 
 <br>
 
