@@ -116,7 +116,7 @@ When the file is renamed, this is the other way around: The backup has the same 
 #### Description
 List of directories for the backup file, separated with commas.
 - The backup file will be created in the first directory in the list where this is possible.  If none of the directories exist Nvim will attempt to create the last directory in the list.
-- Empty means that no backup file will be created (`patchmode` is impossible).  Writing may fail because of this.
+- Empty means that no backup file will be created ([patchmode](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-P#patchmode) is impossible).  Writing may fail because of this.
 - A directory `.` means to put the backup file in the same directory as the edited file.
 - A directory starting with `./` (or `.\` for MS-Windows) means to put the backup file relative to where the edited file is.  The leading `.` is replaced with the path name of the edited file. (`.` inside a directory name has no special meaning).
 - Spaces after the comma are ignored, other spaces are considered part of the directory name.  To have a space at the start of a directory name, precede it with a backslash.
@@ -129,7 +129,7 @@ List of directories for the backup file, separated with commas.
   ```
   :set bdir=c:\\tmp,\ dir\\,with\\,commas,\\\ dir\ with\ spaces
   ```
-- For backwards compatibility with Vim version 3.0 a `'>'` at the start of the option is removed. See also `backup` and `writebackup` options. If you want to hide your backup files on Unix, consider this value:
+- For backwards compatibility with Vim version 3.0 a `'>'` at the start of the option is removed. See also [backup](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#backup) and [writebackup](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-W#writebackup) options. If you want to hide your backup files on Unix, consider this value:
 
   ```
   :set backupdir=./.backup,~/.backup,.,/tmp
@@ -149,13 +149,13 @@ String which is appended to a file name to make the name of the backup file.  Th
 	
 Only normal file name characters can be used; `/\*?[|<>` are illegal.
 
-If you like to keep a lot of backups, you could use a BufWritePre autocommand to change 'backupext' just before writing the file to include a timestamp.
+If you like to keep a lot of backups, you could use a BufWritePre autocommand to change [backupext](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#backupext) just before writing the file to include a timestamp.
 
 ```
 :au BufWritePre * let &bex = '-' .. strftime("%Y%b%d%X") .. '~'
 ```	
 
-Use `backupdir` to put the backup in a different directory.
+Use [backupdir](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#backupdir) to put the backup in a different directory.
 
 <br>
 
@@ -180,7 +180,7 @@ Note that environment variables are not expanded.  If you want to use $HOME you 
 :let &backupskip = escape(expand('$HOME'), '\') .. '/tmp/*'	
 ```
 
-Note that the default also makes sure that `crontab -e` works (when a backup would be made by renaming the original file crontab won't see the newly created file).  Also see `backupcopy` and `crontab`.
+Note that the default also makes sure that `crontab -e` works (when a backup would be made by renaming the original file crontab won't see the newly created file).  Also see [backupcopy](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#backupcopy) and [crontab](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-C#crontab).
 
 <br>
 
@@ -193,25 +193,25 @@ Note that the default also makes sure that `crontab -e` works (when a backup wou
 Specifies for which events the bell will not be rung. It is a comma-separated list of items. For each item that is present, the bell will be silenced. This is most useful to specify specific events in insert mode to be silenced.
 |Value|Effect|
 |:---:|:---|
-|"all"|All events.
-|"backspace"|When hitting `BS` or `Del` and deleting results in an error.|
-|"cursor"|Fail to move around using the cursor keys or `PageUp`/`PageDown` in `Insert-mode`.|
-|"complete"|Error occurred when using `i_CTRL-X_CTRL-K` or `i_CTRL-X_CTRL-T`.|
-|"copy"|Cannot copy char from insert mode using `i_CTRL-Y` or `i_CTRL-E`.|
-|"ctrlg"|Unknown Char after `C-G` in Insert mode.|
-|"error"|Other Error occurred (e.g. try to join last line) (mostly used in `Normal-mode` or `Cmdline-mode`).|
-|"esc"|hitting `Esc` in `Normal-mode`.|
-|"hangul"|Ignored.|
-|"lang"|Calling the beep module for Lua/Mzscheme/TCL.|
-|"mess"|No output available for `g<`.|
-|"showmatch"|Error occurred for `showmatch` function.|
-|"operator"|Empty region error `cpo-E`.|
-|"register"|Unknown register after `C-R` in `Insert-mode`.|
-|"shell"|Bell from shell output `:!`.|
-|"spell"|Error happened on spell suggest.|
-|"wildmode"|More matches in `cmdline-completion` available (depends on the `wildmode` setting).|
+|`"all"`|All events.|
+|`"backspace"`|When hitting `BS` or `Del` and deleting results in an error.|
+|`"cursor"`|Fail to move around using the cursor keys or `PageUp`/`PageDown` in `Insert-mode`.|
+|`"complete"`|Error occurred when using `i_CTRL-X_CTRL-K` or `i_CTRL-X_CTRL-T`.|
+|`"copy"`|Cannot copy char from insert mode using `i_CTRL-Y` or `i_CTRL-E`.|
+|`"ctrlg"`|Unknown Char after `C-G` in Insert mode.|
+|`"error"`|Other Error occurred (e.g. try to join last line) (mostly used in `Normal-mode` or `Cmdline-mode`).|
+|`"esc"`|hitting `Esc` in `Normal-mode`.|
+|`"hangul"`|Ignored.|
+|`"lang"`|Calling the beep module for Lua/Mzscheme/TCL.|
+|`"mess"`|No output available for `g<`.|
+|`"showmatch"`|Error occurred for [showmatch](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#showmatch) function.|
+|`"operator"`|Empty region error `cpo-E`.|
+|`"register"`|Unknown register after `C-R` in `Insert-mode`.|
+|`"shell"`|Bell from shell output `:!`.|
+|`"spell"`|Error happened on spell suggest.|
+|`"wildmode"`|More matches in `cmdline-completion` available (depends on the [wildmode](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-W#wildmode) setting).|
 
-This is most useful to fine tune when in Insert mode the bell should be rung. For Normal mode and Ex commands, the bell is often rung to indicate that an error occurred. It can be silenced by adding the "error" keyword.
+This is most useful to fine tune when in Insert mode the bell should be rung. For Normal mode and Ex commands, the bell is often rung to indicate that an error occurred. It can be silenced by adding the `"error"` keyword.
 
 <br>
 
@@ -225,10 +225,10 @@ This option should be set before editing a binary file.  You can also use the `-
 
 |Value|Effect|
 |:---:|:---|
-|`textwidth`|will be set to 0|
-|`wrapmargin`|will be set to 0|
-|`modeline`|will be off|
-|`expandtab`|will be off|
+|`"textwidth"`|will be set to 0|
+|`"wrapmargin"`|will be set to 0|
+|`"modeline"`|will be off|
+|`"expandtab"`|will be off|
 	
 Also, `fileformat` and `fileformats` options will not be used, the file is read and written like `fileformat` was `unix` (a single `NL` separates lines). The `fileencoding` and `fileencodings` options will not be used, the file is read without conversion.
 	
