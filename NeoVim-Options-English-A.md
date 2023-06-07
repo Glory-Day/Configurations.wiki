@@ -123,11 +123,11 @@ When the file has been deleted this is not done, so you have the text from befor
 #### Description
 Write the contents of the file, if it has been modified, on each `:next`, `:rewind`, `:last`, `:first`, `:previous`, `:stop`, `:suspend`, `:tag`, `:!`, `:make`, `CTRL-]` and `CTRL-^` command; and when a `:buffer`, `CTRL-O`, `CTRL-I`, `A-Z0-9`, or `A-Z0-9` command takes one to another file.
 
-A buffer is not written if it becomes hidden, e.g. when `bufhidden` is set to `hide` and `:next` is used.
+A buffer is not written if it becomes hidden, e.g. when [bufhidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#bufhidden) is set to `"hide"` and `:next` is used.
 	
-Note that for some commands the `autowrite` option is not used, see `autowriteall` for that.
+Note that for some commands the [autowrite](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#autowrite) option is not used, see `autowriteall` for that.
 
-Some buffers will not be written, specifically when `buftype` is `nowrite`, `nofile`, `terminal` or `prompt`.
+Some buffers will not be written, specifically when [buftype](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#buftype) is `"nowrite"`, `"nofile"`, `"terminal"` or `"prompt"`.
 
 <br>
 
@@ -137,4 +137,4 @@ Some buffers will not be written, specifically when `buftype` is `nowrite`, `nof
 #### Scope
 `global`
 #### Description
-Like `autowrite`, but also used for commands `:edit`, `:enew`, `:quit`, `:qall`, `:exit`, `:xit`, `:recover` and closing the Vim window. Setting this option also implies that Vim behaves like `autowrite` has been set.
+Like [autowrite](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#autowrite), but also used for commands `:edit`, `:enew`, `:quit`, `:qall`, `:exit`, `:xit`, `:recover` and closing the Vim window. Setting this option also implies that Vim behaves like [autowrite](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#autowrite) has been set.
