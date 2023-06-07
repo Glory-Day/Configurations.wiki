@@ -3,8 +3,9 @@
 # NeoVim
 ### Options
 - **English**
-  |[A](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A)|[B](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B)|
-  |:---:|:---:|
+  |[A](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A)|[B](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B)|[C](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-C)|[D](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-D)|[A](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-E)|
+  |:---:|:---:|:---:|:---:|:---:|
+  |**[F](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F)**|[G](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-G)|[H](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-H)|[I](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-I)|[J](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-J)|
 - **Korean**
   |[A](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-Korean-A)|
   |:---:|
