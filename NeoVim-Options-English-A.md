@@ -125,7 +125,7 @@ Write the contents of the file, if it has been modified, on each `:next`, `:rewi
 
 A buffer is not written if it becomes hidden, e.g. when [bufhidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#bufhidden) is set to `"hide"` and `:next` is used.
 	
-Note that for some commands the [autowrite](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#autowrite) option is not used, see `autowriteall` for that.
+Note that for some commands the [autowrite](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#autowrite) option is not used, see [autowriteall](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#autowriteall) for that.
 
 Some buffers will not be written, specifically when [buftype](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#buftype) is `"nowrite"`, `"nofile"`, `"terminal"` or `"prompt"`.
 
