@@ -17,6 +17,7 @@ Allow `CTRL-_` in Insert and Command-line mode. This is default off, to avoid th
 Tells Vim what to do with characters with East Asian Width Class Ambiguous (such as Euro, Registered Sign, Copyright Sign, Greek letters, Cyrillic letters).
 	
 There are currently two possible values:
+
 |Value|Effect|
 |:---:|:---|
 |`"single"`|Use the same width as characters in US-ASCII. This is expected by most users.|
