@@ -22,11 +22,11 @@ There are currently two possible values:
 |`"single"`|Use the same width as characters in US-ASCII. This is expected by most users.|
 |`"double"`|Use twice the width of ASCII characters.|
 	
-The value `"double"` cannot be used if `listchars` or `fillchars` contains a character that would be double width. These errors may also be given when calling `setcellwidths()`.
+The value `"double"` cannot be used if [listchars](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-L#listchars) or [fillchars](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fillchars) contains a character that would be double width. These errors may also be given when calling `setcellwidths()`.
 
 The values are overruled for characters specified with `setcellwidths()`.
 	
-There are a number of CJK fonts for which the width of glyphs for those characters are solely based on how many octets they take in legacy/traditional CJK encodings. In those encodings, Euro, Registered sign, Greek/Cyrillic letters are represented by two octets, therefore those fonts have `wide` glyphs for them. This is also true of some line drawing characters used to make tables in text file. Therefore, when a CJK font is used for GUI Vim or Vim is running inside a terminal (emulators) that uses a CJK font (or Vim is run inside an xterm invoked with `-cjkwidth` option.), this option should be set to `"double"` to match the width perceived by Vim with the width of glyphs in the font. Perhaps it also has to be set to `double` under CJK MS-Windows when the system locale is set to one of CJK locales.
+There are a number of CJK fonts for which the width of glyphs for those characters are solely based on how many octets they take in legacy/traditional CJK encodings. In those encodings, Euro, Registered sign, Greek/Cyrillic letters are represented by two octets, therefore those fonts have `wide` glyphs for them. This is also true of some line drawing characters used to make tables in text file. Therefore, when a CJK font is used for GUI Vim or Vim is running inside a terminal (emulators) that uses a CJK font (or Vim is run inside an xterm invoked with `-cjkwidth` option.), this option should be set to `"double"` to match the width perceived by Vim with the width of glyphs in the font. Perhaps it also has to be set to `"double"` under CJK MS-Windows when the system locale is set to one of CJK locales.
 
 <br>
 
@@ -49,14 +49,14 @@ When on, Vim will change the current working directory whenever you open a file,
 This option can be set to start editing Arabic text.
 	
 Setting this option will :
-+ Set the `rightleft` option, unless `termbidi` is set.
-+ Set the `arabicshape` option, unless `termbidi` is set.
-+ Set the `keymap` option to `arabic`; in Insert mode `CTRL-^` toggles between typing English and Arabic key mapping.
-+ Set the `delcombine` option
++ Set the [rightleft](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-R#rightleft) option, unless [termbidi](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-T#termbidi) is set.
++ Set the [arabicshape](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#arabicshape) option, unless [termbidi](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-T#termbidi) is set.
++ Set the [keymap](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-K#keymap) option to [arabic](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#arabic); in Insert mode `CTRL-^` toggles between typing English and Arabic key mapping.
++ Set the [delcombine](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-D#delcombine) option
 	
 Resetting this option will :
-+ Reset the `rightleft` option.
-+ Disable the use of `keymap` (without changing its value). Note that `arabicshape` and `delcombine` are not reset (it is a global option).
++ Reset the [rightleft](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-R#rightleft) option.
++ Disable the use of [keymap](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-K#keymap) (without changing its value). Note that [arabicshape](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#arabicshape) and [delcombine](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-D#delcombine) are not reset (it is a global option).
 
 <br>
 
