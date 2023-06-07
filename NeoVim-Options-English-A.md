@@ -66,7 +66,7 @@ Resetting this option will :
 #### Scope
 `global`
 #### Description
-When on and `termbidi` is off, the required visual character corrections that need to take place for displaying the Arabic language take effect. Shaping, in essence, gets enabled.
+When on and [termbidi](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-T#termbidi) is off, the required visual character corrections that need to take place for displaying the Arabic language take effect. Shaping, in essence, gets enabled.
 
 The term is a broad one which encompasses:
 1. The changing/morphing of characters based on their location within a word (initial, medial, final and stand-alone).
@@ -95,11 +95,11 @@ It will change to the directory containing the file which was opened or selected
 #### Scope
 `local to buffer`
 #### Description
-Copy indent from current line when starting a new line (typing `CR` in Insert mode or when using the `o` or `O` command). If you do not type anything on the new line except `BS` or `CTRL-D` and then type `Esc`, `CTRL-O` or `CR`, the indent is deleted again. Moving the cursor to another line has the same effect, unless the `I` flag is included in `cpoptions`.
+Copy indent from current line when starting a new line (typing `CR` in Insert mode or when using the `o` or `O` command). If you do not type anything on the new line except `BS` or `CTRL-D` and then type `Esc`, `CTRL-O` or `CR`, the indent is deleted again. Moving the cursor to another line has the same effect, unless the `I` flag is included in [cpopions](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-C#cpopions).
 
-When autoindent is on, formatting (with the `gq` command or when you reach `textwidth` in Insert mode) uses the indentation of the first line.
-	
-When `smartindent` or `cindent` is on the indent is changed in a different way.
+When [autoindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-A#autoindent) is `on`, formatting (with the `gq` command or when you reach [textwidth](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-T#textwidth) in `Insert-mode`) uses the indentation of the first line.
+
+When [smartindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#smartindent) or [cindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-C#cindent) is on the indent is changed in a different way.
 
 <br>
 
