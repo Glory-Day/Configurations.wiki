@@ -225,17 +225,17 @@ This option should be set before editing a binary file.  You can also use the `-
 
 |Value|Effect|
 |:---:|:---|
-|`"textwidth"`|will be set to 0|
-|`"wrapmargin"`|will be set to 0|
-|`"modeline"`|will be off|
-|`"expandtab"`|will be off|
+|[textwidth](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-T#textwidth)|will be set to 0|
+|[wrapmargin](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-W#wrapmargin)|will be set to 0|
+|[modeline](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-M#modeline)|will be off|
+|[expandtab](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-E#expandtab)|will be off|
 	
-Also, `fileformat` and `fileformats` options will not be used, the file is read and written like `fileformat` was `unix` (a single `NL` separates lines). The `fileencoding` and `fileencodings` options will not be used, the file is read without conversion.
+Also, [fileformat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileformat) and [fileformats](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileformats) options will not be used, the file is read and written like [fileformat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileformat) was `unix` (a single `NL` separates lines). The [fileencoding](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileencoding) and [fileencodings](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileencodings) options will not be used, the file is read without conversion.
 	
 > NOTE<br><br>
-> when you start editing a(nother) file while the `bin` option is on, settings from autocommands may change the settings again (e.g., `textwidth`), causing trouble when editing.  You might want to set `bin` again when the file has been loaded. The previous values of these options are remembered and restored when `bin` is switched from on to off.  Each buffer has its own set of saved option values. To edit a file with `binary` set you can use the `++bin` argument. This avoids you have to do `:set bin`, which would have effect for all files you edit.
+> when you start editing a(nother) file while the [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) option is on, settings from autocommands may change the settings again (e.g., `textwidth`), causing trouble when editing.  You might want to set [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) again when the file has been loaded. The previous values of these options are remembered and restored when [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) is switched from on to off.  Each buffer has its own set of saved option values. To edit a file with [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) set you can use the `++bin` argument. This avoids you have to do `:set bin`, which would have effect for all files you edit.
 	
-When writing a file the ``EOL` for the last line is only written if there was one in the original file (normally Vim appends an `EOL` to the last line if there is none; this would make the file longer).  See the `endofline` option.
+When writing a file the `EOL` for the last line is only written if there was one in the original file (normally Vim appends an `EOL` to the last line if there is none; this would make the file longer).  See the [endofline](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-E#endofline) option.
 
 <br>
 
@@ -247,10 +247,10 @@ When writing a file the ``EOL` for the last line is only written if there was on
 #### Description
 When writing a file and the following conditions are met, a BOM (Byte Order Mark) is prepended to the file:
 - this option is `on`
-- the `binary` option is `off`
-- `fileencoding` is `utf-8`, `ucs-2`, `ucs-4` or one of the little/big endian variants.
+- the [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) option is `off`
+- [fileencoding](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileencoding) is `utf-8`, `ucs-2`, `ucs-4` or one of the little/big endian variants.
 
-Some applications use the BOM to recognize the encoding of the file. Often used for UCS-2 files on MS-Windows.  For other applications it causes trouble, for example: `cat file1 file2` makes the BOM of file2 appear halfway through the resulting file.  Gcc doesn't accept a BOM. When Vim reads a file and `fileencodings` starts with `ucs-bom`, a check for the presence of the BOM is done and `bomb` set accordingly. Unless `binary` is set, it is removed from the first line, so that you don't see it when editing.  When you don't change the options, the BOM will be restored when writing the file.
+Some applications use the BOM to recognize the encoding of the file. Often used for UCS-2 files on MS-Windows.  For other applications it causes trouble, for example: `cat file1 file2` makes the BOM of file2 appear halfway through the resulting file.  Gcc doesn't accept a BOM. When Vim reads a file and [fileencodings](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileencodings) starts with `ucs-bom`, a check for the presence of the BOM is done and [bomb](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#bomb) set accordingly. Unless [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) is set, it is removed from the first line, so that you don't see it when editing.  When you don't change the options, the BOM will be restored when writing the file.
 
 <br>
 
@@ -260,7 +260,7 @@ Some applications use the BOM to recognize the encoding of the file. Often used 
 #### Scope
 `global`
 #### Description
-This option lets you choose which characters might cause a line break if `linebreak` is on.  Only works for ASCII characters.
+This option lets you choose which characters might cause a line break if [linebreak](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-L#linebreak) is on. Only works for ASCII characters.
 
 <br>
 
@@ -280,16 +280,16 @@ Every wrapped line will continue visually indented (same amount of space as the 
 #### Scope
 `local to window`
 #### Description
-Settings for `breakindent`. It can consist of the following optional items and must be separated by a comma:
+Settings for [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent). It can consist of the following optional items and must be separated by a comma:
 
 |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Effect|
 |:---------:|:---|
-|min:{n}|Minimum text width that will be kept afterapplying `breakindent`, even if the resulting text should normally be narrower. This prevents text indented almost to the right window border occupying lot of vertical space when broken. (default `20`)|
-|shift:{n}|After applying `breakindent`, the wrapped line's beginning will be shifted by the given number of characters.  It permits dynamic French paragraph indentation (negative) or emphasizing the line continuation (positive). (default `0`)|
-|sbr|Display the `showbreak` value before applying the additional indent. (default `off`)|
-|list:{n}|Adds an additional indent for lines that match a numbered or bulleted list (using the `formatlistpat` setting).
-|list:-1|Uses the length of a match with `formatlistpat` for indentation. (default `0`)|
-|column:{n}|Indent at column {n}. Will overrule the other sub-options. (default `off`)<br>Note: an additional indent may be added for the `showbreak` setting.|
+|min:{n}|Minimum text width that will be kept afterapplying [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent), even if the resulting text should normally be narrower. This prevents text indented almost to the right window border occupying lot of vertical space when broken. (default `20`)|
+|shift:{n}|After applying [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent), the wrapped line's beginning will be shifted by the given number of characters.  It permits dynamic French paragraph indentation (negative) or emphasizing the line continuation (positive). (default `0`)|
+|sbr|Display the [showbreak](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#showbreak) value before applying the additional indent. (default `off`)|
+|list:{n}|Adds an additional indent for lines that match a numbered or bulleted list (using the [formatlistpat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#formatlistpat) setting).
+|list:-1|Uses the length of a match with [formatlistpat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#formatlistpat) for indentation. (default `0`)|
+|column:{n}|Indent at column {n}. Will overrule the other sub-options. (default `off`)<br>Note: an additional indent may be added for the [showbreak](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#showbreak) setting.|
 
 <br>
 
@@ -375,4 +375,4 @@ A `quickfix` buffer is only used for the error list and the location list.  This
 |both|The buffer is not to be written to disk, `:w` doesn't work (`:w filename` does work though).|
 |both|When using `:e bufname` and already editing `bufname` the buffer is made empty and autocommands are triggered as usual for `:edit`.|
 
-`acwrite` implies that the buffer name is not related to a file, like `nofile`, but it will be written.  Thus, in contrast to `nofile` and `nowrite`, `:w` does work and a modified buffer can't be abandoned without saving.  For writing there must be matching `BufWriteCmd`, `FileWriteCmd` or `FileAppendCmd` autocommands.
+`"acwrite"` implies that the buffer name is not related to a file, like `"nofile"`, but it will be written. Thus, in contrast to `"nofile"` and `"nowrite"`, `:w` does work and a modified buffer can't be abandoned without saving. For writing there must be matching `BufWriteCmd`, `FileWriteCmd` or `FileAppendCmd` autocommands.
