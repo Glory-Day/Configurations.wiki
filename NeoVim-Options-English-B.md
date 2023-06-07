@@ -6,11 +6,11 @@
 #### Description
 When set to `"dark"` or `"light"`, adjusts the default color groups for that background type. The TUI or other UI sets this on startup (triggering OptionSet) if it can detect the background color.
 
-This option does NOT change the background color, it tells Nvim what the `inherited`(terminal/GUI) background looks like.
+This option does NOT change the background color, it tells Nvim what the inherited(terminal/GUI) background looks like.
 	
 See `:hi-normal` if you want to set the background color explicitly.
 	
-When a color scheme is loaded (the `g:colors_name` variable is set) setting `background` will cause the color scheme to be reloaded. If the color scheme adjusts to the value of `background` this will work. However, if the color scheme sets `background` itself the effect may be undone. First delete the `g:colors_name` variable when needed.
+When a color scheme is loaded (the `g:colors_name` variable is set) setting [background](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#background) will cause the color scheme to be reloaded. If the color scheme adjusts to the value of [background](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#background) this will work. However, if the color scheme sets [background](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#background) itself the effect may be undone. First delete the `g:colors_name` variable when needed.
 
 Normally this option would be set in the vimrc file. Possibly depending on the terminal name. 
 
@@ -21,7 +21,7 @@ Example:
 :endif
 ```
 
-When this option is set, the default settings for the highlight groups will change. To use other settings, place `:highlight` commands AFTER the setting of the `background` option. This option is also used in the `$VIMRUNTIME/syntax/syntax.vim` file to select the colors for syntax highlighting. After changing this option, you must load syntax.vim again to see the result. This can be done with ":syntax on".
+When this option is set, the default settings for the highlight groups will change. To use other settings, place `:highlight` commands AFTER the setting of the [background](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#background) option. This option is also used in the `$VIMRUNTIME/syntax/syntax.vim` file to select the colors for syntax highlighting. After changing this option, you must load syntax.vim again to see the result. This can be done with `:syntax on`.
 
 <br>
 
@@ -31,13 +31,13 @@ When this option is set, the default settings for the highlight groups will chan
 #### Scope
 `global`
 #### Description
-Influences the working of `BS`, `Del`, `CTRL-W` and `CTRL-U` in Insert mode. This is a list of items, separated by commas. Each item allows a way to backspace over something:
+Influences the working of `BS`, `Del`, `CTRL-W` and `CTRL-U` in `Insert-mode`. This is a list of items, separated by commas. Each item allows a way to backspace over something:
 |Value|Effect|
 |:---:|:---|
-|`indent`|allow backspacing over autoindent|
-|`eol`|allow backspacing over line breaks (join lines)|
-|`start`|allow backspacing over the start of insert. `CTRL-W` and `CTRL-U` stop once at the start of insert.|
-|`nostop`|like start, except `CTRL-W` and `CTRL-U` do not stop at the start of insert.|
+|`"indent"`|allow backspacing over auto indent|
+|`"eol"`|allow backspacing over line breaks (join lines)|
+|`"start"`|allow backspacing over the start of insert. `CTRL-W` and `CTRL-U` stop once at the start of insert.|
+|`"nostop"`|like start, except `CTRL-W` and `CTRL-U` do not stop at the start of insert.|
 
 When the value is empty, Vi compatible backspacing is used, none of the ways mentioned for the items above are possible.
 
@@ -57,11 +57,11 @@ For backwards compatibility with version 5.4 and earlier:
 #### Scope
 `global`
 #### Description
-Make a backup before overwriting a file.  Leave it around after the file has been successfully written.  If you do not want to keep the backup file, but you do want a backup while the file is being written, reset this option and set the `writebackup` option (this is the default).  If you do not want a backup file at all reset both options (use this if your file system is almost full).  See the backup-table for more explanations.
+Make a backup before overwriting a file.  Leave it around after the file has been successfully written.  If you do not want to keep the backup file, but you do want a backup while the file is being written, reset this option and set the [writebackup](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-W#writebackup) option (this is the default).  If you do not want a backup file at all reset both options (use this if your file system is almost full).  See the backup-table for more explanations.
 	
-When the `backupskip` pattern matches, a backup is not made anyway.
+When the [backupskip](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#backupskip) pattern matches, a backup is not made anyway.
 	
-When `patchmode` is set, the backup may be renamed to become the oldest version of a file.
+When [patchmode](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-P#patchmode) is set, the backup may be renamed to become the oldest version of a file.
 
 <br>
 
