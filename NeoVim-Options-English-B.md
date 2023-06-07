@@ -303,10 +303,10 @@ Which directory to use for the file browser:
 
 |Value|Effect|
 |:---:|:---|
-|last|Use same directory as with last file browser, where a file was opened or saved.|
-|buffer|Use the directory of the related buffer.|
-|current|Use the current directory.|
-|{path}|Use the specified directory|
+|`"last"`|Use same directory as with last file browser, where a file was opened or saved.|
+|`"buffer"`|Use the directory of the related buffer.|
+|`"current"`|Use the current directory.|
+|`"{path}"`|Use the specified directory|
 
 <br>
 
@@ -320,14 +320,14 @@ This option specifies what happens when a buffer is no longer displayed in a win
 
 |Value|Effect|
 |:---:|:---|
-|`""`|follow the global 'hidden' option
-|`"hide"`|hide the buffer (don't unload it), even if `hidden` is not set|
-|`"unload"`|unload the buffer, even if `hidden` is set; the `:hide` command will also unload the buffer|
-|`"delete"`|delete the buffer from the buffer list, even if `hidden` is set; the `:hide` command will also delete the buffer, making it behave like `:bdelete`|
-|`"wipe"`|wipe the buffer from the buffer list, even if `hidden` is set; the `:hide` command will also wipe out the buffer, making it behave like `:bwipeout`|
+|`""`|follow the global [hidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-H#hidden) option|
+|`"hide"`|hide the buffer (don't unload it), even if [hidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-H#hidden) is not set|
+|`"unload"`|unload the buffer, even if [hidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-H#hidden) is set; the `:hide` command will also unload the buffer|
+|`"delete"`|delete the buffer from the buffer list, even if [hidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-H#hidden) is set; the `:hide` command will also delete the buffer, making it behave like `:bdelete`|
+|`"wipe"`|wipe the buffer from the buffer list, even if [hidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-H#hidden) is set; the `:hide` command will also wipe out the buffer, making it behave like `:bwipeout`|
 
 > CAREFUL<br><br>
-> when `"unload"`, `"delete"` or `"wipe"` is used changes in a buffer are lost without a warning.  Also, these values may break autocommands that switch between buffers temporarily. This option is used together with `buftype` and `swapfile` to specify special kinds of buffers.   See `special-buffers`.
+> when `"unload"`, `"delete"` or `"wipe"` is used changes in a buffer are lost without a warning. Also, these values may break autocommands that switch between buffers temporarily. This option is used together with [buftype](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#buftype) and [swapfile](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#swapfile) to specify special kinds of buffers. See `special-buffers`.
 
 <br>
 
@@ -360,19 +360,19 @@ The value of this option specifies the type of a buffer:
 |`"terminal"`|`terminal-emulator` buffer|
 |`"prompt"`|buffer where only the last line can be edited, meant to be used by a plugin, see `prompt-buffer`|
 
-This option is used together with `bufhidden` and `swapfile` to specify special kinds of buffers.   See `special-buffers`. Also see `win_gettype()`, which returns the type of the window.
+This option is used together with [bufhidden](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#bufhidden) and [swapfile](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#swapfile) to specify special kinds of buffers. See `special-buffers`. Also see `win_gettype()`, which returns the type of the window.
 
 Be careful with changing this option, it can have many side effects! One such effect is that Vim will not check the timestamp of the file, if the file is changed by another program this will not be noticed.
 
 A `quickfix` buffer is only used for the error list and the location list.  This value is set by the `:cwindow` and `:lwindow` commands and you are not supposed to change it.
 
-`nofile` and `nowrite` buffers are similar:
+`"nofile"` and `"nowrite"` buffers are similar:
 
-|both|The buffer is not to be written to disk, `:w` doesn't work (`:w filename` does work though).|
-|:---:|:---|
-|both|The buffer is never considered to be `modified`. There is no warning when the changes will be lost, for example when you quit Vim.|
-|both|A swap file is only created when using too much memory (when `swapfile` has been reset there is never a swap file).|
 |nofile only|The buffer name is fixed, it is not handled like a file name.  It is not modified in response to a `:cd` command.|
+|:---:|:---|
+|both|The buffer is never considered to be [modified](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-M#modified). There is no warning when the changes will be lost, for example when you quit Vim.|
+|both|A swap file is only created when using too much memory (when [swapfile](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#swapfile) has been reset there is never a swap file).|
+|both|The buffer is not to be written to disk, `:w` doesn't work (`:w filename` does work though).|
 |both|When using `:e bufname` and already editing `bufname` the buffer is made empty and autocommands are triggered as usual for `:edit`.|
 
 `acwrite` implies that the buffer name is not related to a file, like `nofile`, but it will be written.  Thus, in contrast to `nofile` and `nowrite`, `:w` does work and a modified buffer can't be abandoned without saving.  For writing there must be matching `BufWriteCmd`, `FileWriteCmd` or `FileAppendCmd` autocommands.
