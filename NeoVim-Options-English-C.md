@@ -299,66 +299,66 @@ A template for a comment.  The "%s" in the value is replaced with the comment te
 This option specifies how keyword completion [ins-completion](https://neovim.io/doc/user/insert.html#ins-completion) works when CTRL-P or CTRL-N are used.  It is also used for whole-line completion [i_CTRL-X_CTRL-L](https://neovim.io/doc/user/insert.html#i_CTRL-X_CTRL-L).  It indicates the type of completion and the places to scan.  It is a comma-separated list of flags:
 
 <table>
-	<thead>
-		<tr>
-			<td align="center"><b>Flag</b></td>
-			<td><b>Effect</b></td>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td align="center">.</td>
-			<td>
-				scan the current buffer (['wrapscan'](https://neovim.io/doc/user/options.html#'wrapscan') is ignored)
-			</td>
-		</tr>
-		<tr>
-			<td align="center">w</td>
-			<td>
-				scan buffers from other windows
-			</td>
-		</tr>
-		<tr>
-			<td align="center">b</td>
-			<td>
-				scan other loaded buffers that are in the buffer list
-			</td>
-		</tr>
-		<tr>
-			<td align="center">u</td>
-			<td>
-				scan the unloaded buffers that are in the buffer list
-			</td>
-		</tr>
-		<tr>
-			<td align="center">U</td>
-			<td>
-				scan the buffers that are not in the buffer list
-			</td>
-		</tr>
-		<tr>
-			<td align="center">k</td>
-			<td>
-				scan the files given with the ['dictionary'](https://neovim.io/doc/user/options.html#'dictionary') option
-			</td>
-		</tr>
-		<tr>
-			<td align="center">kspell</td>
-			<td>
-				use the currently active spell checking [spell](https://neovim.io/doc/user/spell.html#spell)
-			</td>
-		</tr>
-		<tr>
-			<td align="center">k{dict}</td>
-			<td>
-				<p>scan the file {dict}.  Several "k" flags can be given, patterns are valid too.</p>
-				<p>For example:</p>
+<thead>
+<tr>
+<td align="center"><b>Flag</b></td>
+<td><b>Effect</b></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">.</td>
+<td>
+scan the current buffer (['wrapscan'](https://neovim.io/doc/user/options.html#'wrapscan') is ignored)
+</td>
+</tr>
+<tr>
+<td align="center">w</td>
+<td>
+scan buffers from other windows
+</td>
+</tr>
+<tr>
+<td align="center">b</td>
+<td>
+scan other loaded buffers that are in the buffer list
+</td>
+</tr>
+<tr>
+<td align="center">u</td>
+<td>
+scan the unloaded buffers that are in the buffer list
+</td>
+</tr>
+<tr>
+<td align="center">U</td>
+<td>
+scan the buffers that are not in the buffer list
+</td>
+</tr>
+<tr>
+<td align="center">k</td>
+<td>
+scan the files given with the ['dictionary'](https://neovim.io/doc/user/options.html#'dictionary') option
+</td>
+</tr>
+<tr>
+<td align="center">kspell</td>
+<td>
+use the currently active spell checking [spell](https://neovim.io/doc/user/spell.html#spell)
+</td>
+</tr>
+<tr>
+<td align="center">k{dict}</td>
+<td>
+<p>scan the file {dict}.  Several "k" flags can be given, patterns are valid too.</p>
+<p>For example:</p>
 
-				```vim
-				:set cpt=k/usr/dict/*,k~/spanish
-				```
+```vim
+:set cpt=k/usr/dict/*,k~/spanish
+```
 				
-			</td>
+</td>
 		</tr>
 		<tr>
 			<td align="center">s</td>
@@ -538,46 +538,45 @@ Commas can be added for readability.
 To avoid problems with flags that are added in the future, use the "+=" and "-=" feature of ":set" [add-option-flags](https://neovim.io/doc/user/options.html#add-option-flags).
 
 <table>
-	<thead>
-		<tr>
-			<td align="center">Value</td>
-			<td>Effect</td>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td align="center">a</td>
-			<td>
-				When included, a ":read" command with a file name argument will set the alternate file name for the current window.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">A</td>
-			<td>
-				When included, a ":write" command with a file name argument will set the alternate file name for the current window.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">b</td>
-			<td>
-				<p>"\|" in a ":map" command is recognized as the end of the map command.  The '\' is included in the mapping, the text after the '|' is interpreted as the next command. Use a CTRL-V instead of a backslash to include the '|' in the mapping. Applies to all mapping, abbreviation, menu and autocmd commands.</p>
-				<p>See also <a href="https://neovim.io/doc/user/map.html#map_bar">map_bar</a>.</p>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">B</td>
-			<td>
-				<p>A backslash has no special meaning in mappings, abbreviations, user commands and the "to" part of the menu commands. Remove this flag to be able to use a backslash like a CTRL-V.</p>
-				<p>For example, the command ":map X \<Esc>" results in X being mapped to:</p>
-				<ul>
-					<li>
-						'B' included : "\^["  (^[ is a real <Esc>)
-					</li>
-					<li>
-						'B' excluded : "<Esc>"  (5 characters)
-					</li>
-				</ul>
-			</td>
+<thead>
+<tr>
+<td align="center">Value</td>
+<td>Effect</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">a</td>
+<td>
+When included, a ":read" command with a file name argument will set the alternate file name for the current window.
+</td>
+</tr>
+<tr>
+<td align="center">A</td>
+<td>
+When included, a ":write" command with a file name argument will set the alternate file name for the current window.
+</td>
+</tr>
+<tr>
+<td align="center">b</td>
+<td>
+<p>"\|" in a ":map" command is recognized as the end of the map command.  The '\' is included in the mapping, the text after the '|' is interpreted as the next command. Use a CTRL-V instead of a backslash to include the '|' in the mapping. Applies to all mapping, abbreviation, menu and autocmd commands.</p>
+<p>See also <a href="https://neovim.io/doc/user/map.html#map_bar">map_bar</a>.</p>
+</td>
+</tr>
+<tr>
+<td align="center">B</td>
+<td>
+
+A backslash has no special meaning in mappings, abbreviations, user commands and the "to" part of the menu commands. Remove this flag to be able to use a backslash like a CTRL-V. 
+
+For example, the command ":map X \<Esc>" results in X being mapped to:
+<ul>
+<li>'B' included : "\^["  (^[ is a real <Esc>)</li>
+<li>'B' excluded : "<Esc>"  (5 characters)</li>
+</ul>
+
+</td>
 		</tr>
 		<tr>
 			<td align="center">c</td>
