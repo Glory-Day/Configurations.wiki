@@ -135,7 +135,7 @@ List of directories for the backup file, separated with commas.
   :set backupdir=./.backup,~/.backup,.,/tmp
   ```
 
-  You must create a `.backup` directory in each directory and in your home directory for this to work properly. The use of `:set+=` and `:set-=` is preferred when adding or removing directories from the list.  This avoids problems when a future version uses another default. This option cannot be set from a `modeline` or in the `sandbox`, for security reasons.
+  You must create a `.backup` directory in each directory and in your home directory for this to work properly. The use of `:set+=` and `:set-=` is preferred when adding or removing directories from the list.  This avoids problems when a future version uses another default. This option cannot be set from a [modeline](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-M#modeline) or in the [sandbox](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#sandbox), for security reasons.
 
 <br>
 
@@ -174,7 +174,7 @@ A list of file patterns.  When one of the patterns matches with the name of the 
 > **WARNING**<br><br>
 > Not having a backup file means that when Vim fails to write your buffer correctly and then, for whatever reason, Vim exits, you lose both the original > file and what you were writing.  Only disable backups if you don't care about losing the file.
 
-Note that environment variables are not expanded.  If you want to use $HOME you must expand it explicitly, e.g.:
+Note that environment variables are not expanded.  If you want to use `$HOME` you must expand it explicitly, e.g.:
 
 ```
 :let &backupskip = escape(expand('$HOME'), '\') .. '/tmp/*'	
@@ -198,7 +198,7 @@ Specifies for which events the bell will not be rung. It is a comma-separated li
 |`"cursor"`|Fail to move around using the cursor keys or `PageUp`/`PageDown` in `Insert-mode`.|
 |`"complete"`|Error occurred when using `i_CTRL-X_CTRL-K` or `i_CTRL-X_CTRL-T`.|
 |`"copy"`|Cannot copy char from insert mode using `i_CTRL-Y` or `i_CTRL-E`.|
-|`"ctrlg"`|Unknown Char after `C-G` in Insert mode.|
+|`"ctrlg"`|Unknown Char after `C-G` in `Insert-mode`.|
 |`"error"`|Other Error occurred (e.g. try to join last line) (mostly used in `Normal-mode` or `Cmdline-mode`).|
 |`"esc"`|hitting `Esc` in `Normal-mode`.|
 |`"hangul"`|Ignored.|
@@ -211,7 +211,7 @@ Specifies for which events the bell will not be rung. It is a comma-separated li
 |`"spell"`|Error happened on spell suggest.|
 |`"wildmode"`|More matches in `cmdline-completion` available (depends on the [wildmode](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-W#wildmode) setting).|
 
-This is most useful to fine tune when in Insert mode the bell should be rung. For Normal mode and Ex commands, the bell is often rung to indicate that an error occurred. It can be silenced by adding the `"error"` keyword.
+This is most useful to fine tune when in Insert mode the bell should be rung. For `Normal-mode` and Ex commands, the bell is often rung to indicate that an error occurred. It can be silenced by adding the `"error"` keyword.
 
 <br>
 
@@ -233,7 +233,7 @@ This option should be set before editing a binary file.  You can also use the `-
 Also, [fileformat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileformat) and [fileformats](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileformats) options will not be used, the file is read and written like [fileformat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileformat) was `unix` (a single `NL` separates lines). The [fileencoding](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileencoding) and [fileencodings](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#fileencodings) options will not be used, the file is read without conversion.
 	
 > NOTE<br><br>
-> when you start editing a(nother) file while the [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) option is on, settings from autocommands may change the settings again (e.g., `textwidth`), causing trouble when editing.  You might want to set [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) again when the file has been loaded. The previous values of these options are remembered and restored when [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) is switched from on to off.  Each buffer has its own set of saved option values. To edit a file with [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) set you can use the `++bin` argument. This avoids you have to do `:set bin`, which would have effect for all files you edit.
+> when you start editing a(nother) file while the [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) option is on, settings from autocommands may change the settings again (e.g., [textwidth](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-T#textwidth)), causing trouble when editing.  You might want to set [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) again when the file has been loaded. The previous values of these options are remembered and restored when [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) is switched from on to off.  Each buffer has its own set of saved option values. To edit a file with [binary](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#binary) set you can use the `++bin` argument. This avoids you have to do `:set bin`, which would have effect for all files you edit.
 	
 When writing a file the `EOL` for the last line is only written if there was one in the original file (normally Vim appends an `EOL` to the last line if there is none; this would make the file longer).  See the [endofline](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-E#endofline) option.
 
