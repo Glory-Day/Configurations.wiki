@@ -353,7 +353,11 @@ This option specifies how keyword completion [ins-completion](https://neovim.io/
 			<td>
 				<p>scan the file {dict}.  Several "k" flags can be given, patterns are valid too.</p>
 				<p>For example:</p>
-				<pre><code class="language-vim"><span class="hljs-attribute">:set cpt=k/usr/dict/*,k~/spanish<span></code></pre>
+
+				```vim
+				:set cpt=k/usr/dict/*,k~/spanish
+				```
+				
 			</td>
 		</tr>
 		<tr>
