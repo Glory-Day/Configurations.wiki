@@ -100,22 +100,30 @@ endfun
  The related Vim variables are:
 
 <table>
-	<tr>
-		<td>v:charconvert_from</td>
-		<td>name of the current encoding</td>
-	</tr>
-	<tr>
-		<td>v:charconvert_to</td>
-		<td>name of the desired encoding</td>
-	</tr>
-	<tr>
-		<td>v:fname_in</td>
-		<td>nameof the input file</td>
-	</tr>
-	<tr>
-		<td>v:fname_out</td>
-		<td>name of the output file</td>
-	</tr>
+<tr>
+<td align="center">v:charconvert_from</td>
+<td>
+<p>name of the current encoding</p>
+</td>
+</tr>
+<tr>
+<td align="center">v:charconvert_to</td>
+<td>
+<p>name of the desired encoding</p>
+</td>
+</tr>
+<tr>
+<td align="center">v:fname_in</td>
+<td>
+<p>nameof the input file</p>
+</td>
+</tr>
+<tr>
+<td align="center">v:fname_out</td>
+<td>
+<p>name of the output file</p>
+</td>
+</tr>
 </table>
 
 Note that v:fname_in and v:fname_out will never be the same.
@@ -195,8 +203,8 @@ These names are recognized:
 
 |Value|Effect|
 |:---:|:---|
-|unnamed|unnamed When included, Vim will use the clipboard register "*" for all yank, delete, change and put operations which would normally go to the unnamed register.  When a register is explicitly specified, it will always be used regardless of whether "unnamed" is in ['clipboard'](https://neovim.io/doc/user/options.html#'clipboard') or not.  The [clipboard](https://neovim.io/doc/user/provider.html#clipboard) register can always be explicitly accessed using the "* notation.  Also see clipboard.|
-|unnamedplus|unnamedplus A variant of the "unnamed" flag which uses the clipboard register "+" ([quoteplus](https://neovim.io/doc/user/provider.html#quoteplus)) instead of register "*" for all yank, delete, change and put operations which would normally go to the unnamed register.  When "unnamed" is also included to the option, yank and delete operations (but not put) will additionally copy the text into register "*". See [clipboard](https://neovim.io/doc/user/provider.html#clipboard).|
+|`"unnamed"`|unnamed When included, Vim will use the clipboard register "*" for all yank, delete, change and put operations which would normally go to the unnamed register.  When a register is explicitly specified, it will always be used regardless of whether "unnamed" is in ['clipboard'](https://neovim.io/doc/user/options.html#'clipboard') or not.  The [clipboard](https://neovim.io/doc/user/provider.html#clipboard) register can always be explicitly accessed using the "* notation.  Also see clipboard.|
+|`"unnamedplus"`|unnamedplus A variant of the "unnamed" flag which uses the clipboard register "+" ([quoteplus](https://neovim.io/doc/user/provider.html#quoteplus)) instead of register "*" for all yank, delete, change and put operations which would normally go to the unnamed register.  When "unnamed" is also included to the option, yank and delete operations (but not put) will additionally copy the text into register "*". See [clipboard](https://neovim.io/doc/user/provider.html#clipboard).|
 
 <br>
 
@@ -299,53 +307,50 @@ A template for a comment.  The "%s" in the value is replaced with the comment te
 This option specifies how keyword completion [ins-completion](https://neovim.io/doc/user/insert.html#ins-completion) works when CTRL-P or CTRL-N are used.  It is also used for whole-line completion [i_CTRL-X_CTRL-L](https://neovim.io/doc/user/insert.html#i_CTRL-X_CTRL-L).  It indicates the type of completion and the places to scan.  It is a comma-separated list of flags:
 
 <table>
-<thead>
 <tr>
 <td align="center"><b>Flag</b></td>
 <td><b>Effect</b></td>
 </tr>
-</thead>
-<tbody>
 <tr>
 <td align="center">.</td>
 <td>
-scan the current buffer (['wrapscan'](https://neovim.io/doc/user/options.html#'wrapscan') is ignored)
+<p>scan the current buffer (['wrapscan'](https://neovim.io/doc/user/options.html#'wrapscan') is ignored)</p>
 </td>
 </tr>
 <tr>
 <td align="center">w</td>
 <td>
-scan buffers from other windows
+<p>scan buffers from other windows</p>
 </td>
 </tr>
 <tr>
 <td align="center">b</td>
 <td>
-scan other loaded buffers that are in the buffer list
+<p>scan other loaded buffers that are in the buffer list</p>
 </td>
 </tr>
 <tr>
 <td align="center">u</td>
 <td>
-scan the unloaded buffers that are in the buffer list
+<p>scan the unloaded buffers that are in the buffer list</p>
 </td>
 </tr>
 <tr>
 <td align="center">U</td>
 <td>
-scan the buffers that are not in the buffer list
+<p>scan the buffers that are not in the buffer list</p>
 </td>
 </tr>
 <tr>
 <td align="center">k</td>
 <td>
-scan the files given with the ['dictionary'](https://neovim.io/doc/user/options.html#'dictionary') option
+<p>scan the files given with the ['dictionary'](https://neovim.io/doc/user/options.html#'dictionary') option</p>
 </td>
 </tr>
 <tr>
 <td align="center">kspell</td>
 <td>
-use the currently active spell checking [spell](https://neovim.io/doc/user/spell.html#spell)
+<p>use the currently active spell checking [spell](https://neovim.io/doc/user/spell.html#spell)</p>
 </td>
 </tr>
 <tr>
@@ -357,46 +362,45 @@ use the currently active spell checking [spell](https://neovim.io/doc/user/spell
 ```vim
 :set cpt=k/usr/dict/*,k~/spanish
 ```
-				
+
 </td>
-		</tr>
-		<tr>
-			<td align="center">s</td>
-			<td>
-				scan the files given with the ['thesaurus'](https://neovim.io/doc/user/options.html#'thesaurus') option
-			</td>
-		</tr>
-		<tr>
-			<td align="center">s{tsr}</td>
-			<td>
-				scan the file {tsr}.  Several "s" flags can be given, patterns are valid too.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">i</td>
-			<td>
-				scan current and included files
-			</td>
-		</tr>
-		<tr>
-			<td align="center">d</td>
-			<td>
-				scan current and included files for defined name or macro [i_CTRL-X_CTRL-D](https://neovim.io/doc/user/insert.html#i_CTRL-X_CTRL-D)
-			</td>
-		</tr>
-		<tr>
-			<td align="center">]</td>
-			<td>
-				tag completion
-			</td>
-		</tr>
-		<tr>
-			<td align="center">t</td>
-			<td>
-				same as "]"
-			</td>
-		</tr>
-	</tbody>
+</tr>
+<tr>
+<td align="center">s</td>
+<td>
+<p>scan the files given with the ['thesaurus'](https://neovim.io/doc/user/options.html#'thesaurus') option</p>
+</td>
+</tr>
+<tr>
+<td align="center">s{tsr}</td>
+<td>
+<p>scan the file {tsr}.  Several "s" flags can be given, patterns are valid too.</p>
+</td>
+</tr>
+<tr>
+<td align="center">i</td>
+<td>
+<p>scan current and included files</p>
+</td>
+</tr>
+<tr>
+<td align="center">d</td>
+<td>
+<p>scan current and included files for defined name or macro [i_CTRL-X_CTRL-D](https://neovim.io/doc/user/insert.html#i_CTRL-X_CTRL-D)</p>
+</td>
+</tr>
+<tr>
+<td align="center">]</td>
+<td>
+<p>tag completion</p>
+</td>
+</tr>
+<tr>
+<td align="center">t</td>
+<td>
+<p>same as "]"</p>
+</td>
+</tr>
 </table>
 
 Unloaded buffers are not loaded, thus their autocmds [:autocmd](https://neovim.io/doc/user/autocmd.html#%3Aautocmd) are not executed, this may lead to unexpected completions from some files (gzipped files for example).  Unloaded buffers are not scanned for whole-line completion.
@@ -538,23 +542,20 @@ Commas can be added for readability.
 To avoid problems with flags that are added in the future, use the "+=" and "-=" feature of ":set" [add-option-flags](https://neovim.io/doc/user/options.html#add-option-flags).
 
 <table>
-<thead>
 <tr>
-<td align="center">Value</td>
-<td>Effect</td>
+<td align="center"><b>Value</b></td>
+<td><b>Effect</b></td>
 </tr>
-</thead>
-<tbody>
 <tr>
 <td align="center">a</td>
 <td>
-When included, a ":read" command with a file name argument will set the alternate file name for the current window.
+<p>When included, a ":read" command with a file name argument will set the alternate file name for the current window.
 </td>
 </tr>
 <tr>
 <td align="center">A</td>
 <td>
-When included, a ":write" command with a file name argument will set the alternate file name for the current window.
+<p>When included, a ":write" command with a file name argument will set the alternate file name for the current window.
 </td>
 </tr>
 <tr>
@@ -567,295 +568,291 @@ When included, a ":write" command with a file name argument will set the alterna
 <tr>
 <td align="center">B</td>
 <td>
-
-A backslash has no special meaning in mappings, abbreviations, user commands and the "to" part of the menu commands. Remove this flag to be able to use a backslash like a CTRL-V. 
-
-For example, the command ":map X \<Esc>" results in X being mapped to:
+<p>A backslash has no special meaning in mappings, abbreviations, user commands and the "to" part of the menu commands. Remove this flag to be able to use a backslash like a CTRL-V.</p>
+<p>For example, the command ":map X \<Esc>" results in X being mapped to:</p>
 <ul>
 <li>'B' included : "\^["  (^[ is a real <Esc>)</li>
 <li>'B' excluded : "<Esc>"  (5 characters)</li>
 </ul>
-
 </td>
-		</tr>
-		<tr>
-			<td align="center">c</td>
-			<td>
-				<p>Searching continues at the end of any match at the cursor position, but not further than the start of the next line.  When not present searching continues one character from the cursor position.</p>
-				<p>With 'c' "abababababab" only gets three matches when repeating "/abab", without 'c' there are five matches.</p>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">C</td>
-			<td>
-				<p>Do not concatenate sourced lines that start with a backslash.</p>
-				<p>See [line-continuation](https://neovim.io/doc/user/repeat.html#line-continuation).</p>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">d</td>
-			<td>
-				Using "./" in the ['tags'](https://neovim.io/doc/user/options.html#'tags') option doesn't mean to use the tags file relative to the current file, but the tags file in the current directory.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">D</td>
-			<td>
-				Can't use CTRL-K to ente[r](https://neovim.io/doc/user/change.html#r) a digraph a[f](https://neovim.io/doc/user/motion.html#f)[t](https://neovim.io/doc/user/motion.html#t)er `Normal-mode` commands with a character argument, like r, f and t.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">e</td>
-			<td>
-				When executing a register with ":@r", always add a <CR> to the last line, also when the register is not linewise.  If this flag is not present, the register is not linewise and the last line does not end in a <CR>, then the last line is put on the command-line and can be edited before hitting <CR>.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">E</td>
-			<td>
-				It is an error when using "y", "d", "c", "g~", "gu" or "gU" on an Empty region.  The operators only work when at least one character is to be operated on.  Example: This makes "y0" fail in the first column.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">f</td>
-			<td>
-				When included, a ":read" command with a file name argument will set the file name for the current buffer, if the current buffer doesn't have a file name yet.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">F</td>
-			<td>
-				<p>When included, a ":write" command with a file name argument will set the file name for the current buffer, if the current buffer doesn't have a file name yet.</p>
-				<p>Also see [cpo-P](https://neovim.io/doc/user/options.html#cpo-P).</p>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">i</td>
-			<td>
-				When included, interrupting the reading of a file will leave it modified.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">I</td>
-			<td>
-				When moving the cursor up or down just after inserting indent for ['autoindent'](https://neovim.io/doc/user/options.html#'autoindent'), do not delete the indent.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">J</td>
-			<td>
-				A [sentence](https://neovim.io/doc/user/motion.html#sentence) has to be followed by two spaces after the '.', '!' or '?'.  A <Tab> is not recognized as white space.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">K</td>
-			<td>
-				Don't wait for a key code to complete when it is halfway through a mapping.  This breaks mapping <F1><F1> when only part of the second <F1> has been read.  It enables cancelling the mapping by typing <F1><Esc>.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">l</td>
-			<td>
-				Backslash in a [] range in a search pattern is taken literally, only "\]", "\^", "\-" and "\\" are special. See [/[]](https://neovim.io/doc/user/pattern.html#%2F%5B%5D)
-				<ul>
-					<li>'l' included: "/[ \t]"  finds <Space>, '\' and 't'</li>
-					<li>'l' excluded: "/[ \t]"  finds <Space> and <Tab></li>
-				</ul>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">L</td>
-			<td>
-				When the ['list'](https://neovim.io/doc/user/options.html#'list') option is set, ['wrapmargin'](https://neovim.io/doc/user/options.html#'wrapmargin'), ['textwidth'](https://neovim.io/doc/user/options.html#'textwidth'), ['softtabstop'](https://neovim.io/doc/user/options.html#'softtabstop') and Virtual Replace mode (see [gR](https://neovim.io/doc/user/change.html#gR)) count a <Tab> as two characters, instead of the normal behavior of a <Tab>.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">m</td>
-			<td>
-				When included, a showmatch will always wait half a second.  When not included, a showmatch will wait half a second or until a character is typed.  ['showmatch'](https://neovim.io/doc/user/options.html#'showmatch')
-			</td>
-		</tr>
-		<tr>
-			<td align="center">M</td>
-			<td>
-				When excluded, "%" matching will take backslashes into account.  Thus in "( \( )" and "\( ( \)" the outer parenthesis match.  When included "%" ignores backslashes, which is Vi compatible.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">n</td>
-			<td>
-				When included, the column used for ['number'](https://neovim.io/doc/user/options.html#'number') and ['relativenumber'](https://neovim.io/doc/user/options.html#'relativenumber') will also be used for text of wrapped lines.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">o</td>
-			<td>
-				Line offset to search command is not remembered for next search.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">O</td>
-			<td>
-				Don't complain if a file is being overwritten, even when it didn't exist when editing it.  This is a protection against a file unexpectedly created by someone else.  Vi didn't complain about this.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">p</td>
-			<td>
-				Vi compatible Lisp indenting.  When not present, a slightly better algorithm is used.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">P</td>
-			<td>
-				When included, a ":write" command that appends to a file will set the file name for the current buffer, if the current buffer doesn't have a file name yet and the 'F' flag is also included [cpo-F](https://neovim.io/doc/user/options.html#cpo-F).
-			</td>
-		</tr>
-		<tr>
-			<td align="center">q</td>
-			<td>
-				When joining multiple lines leave the cursor at the position where it would be when joining two lines.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">r</td>
-			<td>
-				Redo ("." command) uses "/" to repeat a search command, instead of the actually used search string.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">R</td>
-			<td>
-				Remove marks from filtered lines.  Without this flag marks are kept like [:keepmarks](https://neovim.io/doc/user/motion.html#%3Akeepmarks) was used.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">s</td>
-			<td>
-				Set buffer options when entering the buffer for the first time.  This is like it is in Vim version 3.0. And it is the default.  If not present the options are set when the buffer is created.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">S</td>
-			<td >
-				<p>Set buffer options always when entering a buffer (except ['readonly'](https://neovim.io/doc/user/options.html#'readonly'), ['fileformat'](https://neovim.io/doc/user/options.html#'fileformat'), ['filetype'](https://neovim.io/doc/user/options.html#'filetype') and ['syntax'](https://neovim.io/doc/user/options.html#'syntax')).  This is the (most) Vi compatible setting. The options are set to the values in the current buffer.  When you change an option and go to another buffer, the value is copied.  Effectively makes the buffer options global to all buffers.</p>
-				<table>
-					<tr>
-						<td align="center">'s'</td>
-						<td align="center">'S'</td>
-						<td>copy buffer options</td>
-					</tr>
-					<tr>
-						<td align="center">no</td>
-						<td align="center">no</td>
-						<td>when buffer created</td>
-					</tr>
-						<td align="center">yes</td>
-						<td align="center">no</td>
-						<td>when buffer first entered (default)</td>
-					</tr>
-					<tr>
-						<td align="center">X</td>
-						<td align="center">yes</td>
-						<td>each time when buffer entered (vi comp.)</td>
-					</tr>
-				</table>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">t</td>
-			<td>
-				Search pattern for the tag command is remembered for "n" command.  Otherwise Vim only puts the pattern in the history for search pattern, but doesn't change the last used search pattern.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">u</td>
-			<td>
-				Undo is Vi compatible.  See [undo-two-ways](https://neovim.io/doc/user/undo.html#undo-two-ways).
-			</td>
-		</tr>
-		<tr>
-			<td align="center">v</td>
-			<td>
-				Backspaced characters remain visible on the screen in Insert mode.  Without this flag the characters are erased from the screen right away.  With this flag the screen newly typed text overwrites backspaced characters.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">W</td>
-			<td>
-				Don't overwrite a readonly file.  When omitted, ":w!" overwrites a readonly file, if possible.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">x</td>
-			<td>
-				<Esc> on the command-line executes the command-line. The default in Vim is to abandon the command-line, because <Esc> normally aborts a command.  [c_<Esc>](https://neovim.io/doc/user/cmdline.html#c_%3CEsc%3E)
-			</td>
-		</tr>
-		<tr>
-			<td align="center">X</td>
-			<td>
-				When using a count with "R" the replaced text is deleted only once.  Also when repeating "R" with "." and a count.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">y</td>
-			<td>
-				A yank command can be redone with ".".  Think twice if you really want to use this, it may break some plugins, since most people expect "." to only repeat a change.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">Z</td>
-			<td>
-				When using "w!" while the ['readonly'](https://neovim.io/doc/user/options.html#'readonly') option is set, don't reset ['readonly'](https://neovim.io/doc/user/options.html#'readonly').
-			</td>
-		</tr>
-		<tr>
-			<td align="center">!</td>
-			<td>
-				When redoing a filter command, use the last used external command, whatever it was.  Otherwise the last used -filter- command is used.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">$</td>
-			<td>
-				<p>When making a change to one line, don't redisplay the line, but put a '$' at the end of the changed text.</p>
-				<p>The changed text will be overwritten when you type the new text.  The line is redisplayed if you type any command that moves the cursor from the insertion point.</p>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">%</td>
-			<td>
-				<p>Vi-compatible matching is done for the "%" command. Does not recognize "#if", "#endif", etc.</p>
-				<p>Does not recognize "/*" and "*/".</p>
-				<p>Parens inside single and double quotes are also counted, causing a string that contains a paren to disturb the matching.  For example, in a line like <code>if (strcmp("foo(", s))</code> the first paren does not match the last one.  When this flag is not included, parens inside single and double quotes are treated specially.  When matching a paren outside of quotes, everything inside quotes is ignored.  When matching a paren inside quotes, it will find the matching one (if there is one).  This works very well for C programs. This flag is also used for other features, such as C-indenting.</p>
-			</td>
-		</tr>
-		<tr>
-			<td align="center">+</td>
-			<td>
-				When included, a ":write file" command will reset the ['modified'](https://neovim.io/doc/user/options.html#'modified') flag of the buffer, even though the buffer itself may still be different from its file.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">></td>
-			<td>
-				When appending to a register, put a line break before the appended text.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">;</td>
-			<td>
-				When using [,](https://neovim.io/doc/user/motion.html#%2C) or [;](https://neovim.io/doc/user/motion.html#%3B) [t](https://neovim.io/doc/user/motion.html#t)o repeat the last t search and the cursor is right in front of the searched character, the cursor won't move. When not included, the cursor would skip over it and jump to the following occurrence.
-			</td>
-		</tr>
-		<tr>
-			<td align="center">_</td>
-			<td>
-				When using [cw](https://neovim.io/doc/user/change.html#cw) on a word, do not include the whitespace following the word in the motion.
-			</td>
-		</tr>
-	</tbody>
+</tr>
+<tr>
+<td align="center">c</td>
+<td>
+<p>Searching continues at the end of any match at the cursor position, but not further than the start of the next line.  When not present searching continues one character from the cursor position.</p>
+<p>With 'c' "abababababab" only gets three matches when repeating "/abab", without 'c' there are five matches.</p>
+</td>
+</tr>
+<tr>
+<td align="center">C</td>
+<td>
+<p>Do not concatenate sourced lines that start with a backslash.</p>
+<p>See [line-continuation](https://neovim.io/doc/user/repeat.html#line-continuation).</p>
+</td>
+</tr>
+<tr>
+<td align="center">d</td>
+<td>
+<p>Using "./" in the ['tags'](https://neovim.io/doc/user/options.html#'tags') option doesn't mean to use the tags file relative to the current file, but the tags file in the current directory.</p>
+</td>
+</tr>
+<tr>
+<td align="center">D</td>
+<td>
+<p>Can't use CTRL-K to ente[r](https://neovim.io/doc/user/change.html#r) a digraph a[f](https://neovim.io/doc/user/motion.html#f)[t](https://neovim.io/doc/user/motion.html#t)er `Normal-mode` commands with a character argument, like r, f and t.</p>
+</td>
+</tr>
+<tr>
+<td align="center">e</td>
+<td>
+<p>When executing a register with ":@r", always add a <CR> to the last line, also when the register is not linewise.  If this flag is not present, the register is not linewise and the last line does not end in a <CR>, then the last line is put on the command-line and can be edited before hitting <CR>.</p>
+</td>
+</tr>
+<tr>
+<td align="center">E</td>
+<td>
+<p>It is an error when using "y", "d", "c", "g~", "gu" or "gU" on an Empty region.  The operators only work when at least one character is to be operated on.  Example: This makes "y0" fail in the first column.</p>
+</td>
+</tr>
+<tr>
+<td align="center">f</td>
+<td>
+<p>When included, a ":read" command with a file name argument will set the file name for the current buffer, if the current buffer doesn't have a file name yet.</p>
+</td>
+</tr>
+<tr>
+<td align="center">F</td>
+<td>
+<p>When included, a ":write" command with a file name argument will set the file name for the current buffer, if the current buffer doesn't have a file name yet.</p>
+<p>Also see [cpo-P](https://neovim.io/doc/user/options.html#cpo-P).</p>
+</td>
+</tr>
+<tr>
+<td align="center">i</td>
+<td>
+<p>When included, interrupting the reading of a file will leave it modified.</p>
+</td>
+</tr>
+<tr>
+<td align="center">I</td>
+<td>
+<p>When moving the cursor up or down just after inserting indent for ['autoindent'](https://neovim.io/doc/user/options.html#'autoindent'), do not delete the indent.</p>
+</td>
+</tr>
+<tr>
+<td align="center">J</td>
+<td>
+<p>A [sentence](https://neovim.io/doc/user/motion.html#sentence) has to be followed by two spaces after the '.', '!' or '?'.  A <Tab> is not recognized as white space.</p>
+</td>
+</tr>
+<tr>
+<td align="center">K</td>
+<td>
+<p>Don't wait for a key code to complete when it is halfway through a mapping.  This breaks mapping <F1><F1> when only part of the second <F1> has been read.  It enables cancelling the mapping by typing <F1><Esc>.</p>
+</td>
+</tr>
+<tr>
+<td align="center">l</td>
+<td>
+<p>Backslash in a [] range in a search pattern is taken literally, only "\]", "\^", "\-" and "\\" are special. See [/[]](https://neovim.io/doc/user/pattern.html#%2F%5B%5D)</p>
+<ul>
+<li>'l' included: "/[ \t]"  finds <Space>, '\' and 't'</li>
+<li>'l' excluded: "/[ \t]"  finds <Space> and <Tab></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td align="center">L</td>
+<td>
+<p>When the ['list'](https://neovim.io/doc/user/options.html#'list') option is set, ['wrapmargin'](https://neovim.io/doc/user/options.html#'wrapmargin'), ['textwidth'](https://neovim.io/doc/user/options.html#'textwidth'), ['softtabstop'](https://neovim.io/doc/user/options.html#'softtabstop') and Virtual Replace mode (see [gR](https://neovim.io/doc/user/change.html#gR)) count a <Tab> as two characters, instead of the normal behavior of a <Tab>.</p>
+</td>
+</tr>
+<tr>
+<td align="center">m</td>
+<td>
+<p>When included, a showmatch will always wait half a second.  When not included, a showmatch will wait half a second or until a character is typed.  ['showmatch'](https://neovim.io/doc/user/options.html#'showmatch')</p>
+</td>
+</tr>
+<tr>
+<td align="center">M</td>
+<td>
+<p>When excluded, "%" matching will take backslashes into account.  Thus in "( \( )" and "\( ( \)" the outer parenthesis match.  When included "%" ignores backslashes, which is Vi compatible.</p>
+</td>
+</tr>
+<tr>
+<td align="center">n</td>
+<td>
+<p>When included, the column used for ['number'](https://neovim.io/doc/user/options.html#'number') and ['relativenumber'](https://neovim.io/doc/user/options.html#'relativenumber') will also be used for text of wrapped lines.</p>
+</td>
+</tr>
+<tr>
+<td align="center">o</td>
+<td>
+<p>Line offset to search command is not remembered for next search.</p>
+</td>
+</tr>
+<tr>
+<td align="center">O</td>
+<td>
+<p>Don't complain if a file is being overwritten, even when it didn't exist when editing it.  This is a protection against a file unexpectedly created by someone else.  Vi didn't complain about this.</p>
+</td>
+</tr>
+<tr>
+<td align="center">p</td>
+<td>
+<p>Vi compatible Lisp indenting.  When not present, a slightly better algorithm is used.</p>
+</td>
+</tr>
+<tr>
+<td align="center">P</td>
+<td>
+<p>When included, a ":write" command that appends to a file will set the file name for the current buffer, if the current buffer doesn't have a file name yet and the 'F' flag is also included [cpo-F](https://neovim.io/doc/user/options.html#cpo-F).</p>
+</td>
+</tr>
+<tr>
+<td align="center">q</td>
+<td>
+<p>When joining multiple lines leave the cursor at the position where it would be when joining two lines.</p>
+</td>
+</tr>
+<tr>
+<td align="center">r</td>
+<td>
+<p>Redo ("." command) uses "/" to repeat a search command, instead of the actually used search string.</p>
+</td>
+</tr>
+<tr>
+<td align="center">R</td>
+<td>
+<p>Remove marks from filtered lines.  Without this flag marks are kept like [:keepmarks](https://neovim.io/doc/user/motion.html#%3Akeepmarks) was used.</p>
+</td>
+</tr>
+<tr>
+<td align="center">s</td>
+<td>
+<p>Set buffer options when entering the buffer for the first time.  This is like it is in Vim version 3.0. And it is the default.  If not present the options are set when the buffer is created.</p>
+</td>
+</tr>
+<tr>
+<td align="center">S</td>
+<td >
+<p>Set buffer options always when entering a buffer (except ['readonly'](https://neovim.io/doc/user/options.html#'readonly'), ['fileformat'](https://neovim.io/doc/user/options.html#'fileformat'), ['filetype'](https://neovim.io/doc/user/options.html#'filetype') and ['syntax'](https://neovim.io/doc/user/options.html#'syntax')).  This is the (most) Vi compatible setting. The options are set to the values in the current buffer.  When you change an option and go to another buffer, the value is copied.  Effectively makes the buffer options global to all buffers.</p>
+<table>
+<tr>
+<td align="center"><b>'s'</b></td>
+<td align="center"><b>'S'</b></td>
+<td>copy buffer options</td>
+</tr>
+<tr>
+<td align="center"><b>no</b></td>
+<td align="center"><b>no</b></td>
+<td>when buffer created</td>
+</tr>
+<td align="center"><b>yes</b></td>
+<td align="center"><b>no</b></td>
+<td>when buffer first entered (default)</td>
+</tr>
+<tr>
+<td align="center"><b>X</b></td>
+<td align="center"><b>yes</b></td>
+<td>each time when buffer entered (vi comp.)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td align="center">t</td>
+<td>
+<p>Search pattern for the tag command is remembered for "n" command.  Otherwise Vim only puts the pattern in the history for search pattern, but doesn't change the last used search pattern.</p>
+</td>
+</tr>
+<tr>
+<td align="center">u</td>
+<td>
+<p>Undo is Vi compatible.  See [undo-two-ways](https://neovim.io/doc/user/undo.html#undo-two-ways).</p>
+</td>
+</tr>
+<tr>
+<td align="center">v</td>
+<td>
+<p>Backspaced characters remain visible on the screen in Insert mode.  Without this flag the characters are erased from the screen right away.  With this flag the screen newly typed text overwrites backspaced characters.</p>
+</td>
+</tr>
+<tr>
+<td align="center">W</td>
+<td>
+<p>Don't overwrite a readonly file.  When omitted, ":w!" overwrites a readonly file, if possible.</p>
+</td>
+</tr>
+<tr>
+<td align="center">x</td>
+<td>
+<p><Esc> on the command-line executes the command-line. The default in Vim is to abandon the command-line, because <Esc> normally aborts a command.  [c_<Esc>](https://neovim.io/doc/user/cmdline.html#c_%3CEsc%3E)</p>
+</td>
+</tr>
+<tr>
+<td align="center">X</td>
+<td>
+<p>When using a count with "R" the replaced text is deleted only once.  Also when repeating "R" with "." and a count.</p>
+</td>
+</tr>
+<tr>
+<td align="center">y</td>
+<td>
+<p>A yank command can be redone with ".".  Think twice if you really want to use this, it may break some plugins, since most people expect "." to only repeat a change.</p>
+</td>
+</tr>
+<tr>
+<td align="center">Z</td>
+<td>
+<p>When using "w!" while the ['readonly'](https://neovim.io/doc/user/options.html#'readonly') option is set, don't reset ['readonly'](https://neovim.io/doc/user/options.html#'readonly').</p>
+</td>
+</tr>
+<tr>
+<td align="center">!</td>
+<td>
+When redoing a filter command, use the last used external command, whatever it was.  Otherwise the last used -filter- command is used.</p>
+</td>
+</tr>
+<tr>
+<td align="center">$</td>
+<td>
+<p>When making a change to one line, don't redisplay the line, but put a '$' at the end of the changed text.</p>
+<p>The changed text will be overwritten when you type the new text.  The line is redisplayed if you type any command that moves the cursor from the insertion point.</p>
+</td>
+</tr>
+<tr>
+<td align="center">%</td>
+<td>
+<p>Vi-compatible matching is done for the "%" command. Does not recognize "#if", "#endif", etc.</p>
+<p>Does not recognize "/*" and "*/".</p>
+<p>Parens inside single and double quotes are also counted, causing a string that contains a paren to disturb the matching.  For example, in a line like <code>if (strcmp("foo(", s))</code> the first paren does not match the last one.  When this flag is not included, parens inside single and double quotes are treated specially.  When matching a paren outside of quotes, everything inside quotes is ignored.  When matching a paren inside quotes, it will find the matching one (if there is one).  This works very well for C programs. This flag is also used for other features, such as C-indenting.</p>
+</td>
+</tr>
+<tr>
+<td align="center">+</td>
+<td>
+<p>When included, a ":write file" command will reset the ['modified'](https://neovim.io/doc/user/options.html#'modified') flag of the buffer, even though the buffer itself may still be different from its file.</p>
+</td>
+</tr>
+<tr>
+<td align="center">></td>
+<td>
+When appending to a register, put a line break before the appended text.</p>
+</td>
+</tr>
+<tr>
+<td align="center">;</td>
+<td>
+<p>When using [,](https://neovim.io/doc/user/motion.html#%2C) or [;](https://neovim.io/doc/user/motion.html#%3B) [t](https://neovim.io/doc/user/motion.html#t)o repeat the last t search and the cursor is right in front of the searched character, the cursor won't move. When not included, the cursor would skip over it and jump to the following occurrence.</p>
+</td>
+</tr>
+<tr>
+<td align="center">_</td>
+<td>
+<p>When using [cw](https://neovim.io/doc/user/change.html#cw) on a word, do not include the whitespace following the word in the motion.</p>
+</td>
+</tr>
 </table>
 
 <br>
