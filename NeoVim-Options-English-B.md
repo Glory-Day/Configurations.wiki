@@ -15,7 +15,7 @@ When a color scheme is loaded (the `g:colors_name` variable is set) setting [bac
 Normally this option would be set in the vimrc file. Possibly depending on the terminal name. 
 
 Example:
-```
+```vim
 :if $TERM ==# "xterm"
 :  set background=dark
 :endif
@@ -126,12 +126,12 @@ List of directories for the backup file, separated with commas.
 - Environment variables are expanded `:set_env`.
 - Careful with `'\'` characters, type one before a space, type two to get one in the option (see `option-backslash`), for example:
 
-  ```
+  ```vim
   :set bdir=c:\\tmp,\ dir\\,with\\,commas,\\\ dir\ with\ spaces
   ```
 - For backwards compatibility with Vim version 3.0 a `'>'` at the start of the option is removed. See also [backup](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#backup) and [writebackup](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-W#writebackup) options. If you want to hide your backup files on Unix, consider this value:
 
-  ```
+  ```vim
   :set backupdir=./.backup,~/.backup,.,/tmp
   ```
 
@@ -151,7 +151,7 @@ Only normal file name characters can be used; `/\*?[|<>` are illegal.
 
 If you like to keep a lot of backups, you could use a BufWritePre autocommand to change [backupext](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#backupext) just before writing the file to include a timestamp.
 
-```
+```vim
 :au BufWritePre * let &bex = '-' .. strftime("%Y%b%d%X") .. '~'
 ```	
 
@@ -282,14 +282,49 @@ Every wrapped line will continue visually indented (same amount of space as the 
 #### Description
 Settings for [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent). It can consist of the following optional items and must be separated by a comma:
 
-|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Effect|
-|:---------:|:---|
-|min:{n}|Minimum text width that will be kept afterapplying [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent), even if the resulting text should normally be narrower. This prevents text indented almost to the right window border occupying lot of vertical space when broken. (default `20`)|
-|shift:{n}|After applying [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent), the wrapped line's beginning will be shifted by the given number of characters.  It permits dynamic French paragraph indentation (negative) or emphasizing the line continuation (positive). (default `0`)|
-|sbr|Display the [showbreak](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#showbreak) value before applying the additional indent. (default `off`)|
-|list:{n}|Adds an additional indent for lines that match a numbered or bulleted list (using the [formatlistpat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#formatlistpat) setting).
-|list:-1|Uses the length of a match with [formatlistpat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#formatlistpat) for indentation. (default `0`)|
-|column:{n}|Indent at column {n}. Will overrule the other sub-options. (default `off`)<br>Note: an additional indent may be added for the [showbreak](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#showbreak) setting.|
+<table>
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></td>
+<td><b>Effect</b></td>
+</tr>
+<tr>
+<td align="center">min:{n}</td>
+<td>
+<p>Minimum text width that will be kept afterapplying [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent), even if the resulting text should normally be narrower. This prevents text indented almost to the right window border occupying lot of vertical space when broken. (default `20`)</p>
+</td>
+</tr>
+<tr>
+<td align="center">shift:{n}</td>
+<td>
+<p>After applying [breakindent](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-B#breakindent), the wrapped line's beginning will be shifted by the given number of characters.  It permits dynamic French paragraph indentation (negative) or emphasizing the line continuation (positive). (default `0`)</p>
+</td>
+</tr>
+<tr>
+<td align="center">sbr</td>
+<td>
+<p>Display the [showbreak](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#showbreak) value before applying the additional indent. (default `off`)</p>
+</td>
+</tr>
+<tr>
+<td align="center">list:{n}</td>
+<td>
+<p>Adds an additional indent for lines that match a numbered or bulleted list (using the [formatlistpat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#formatlistpat) setting).</p>
+</td>
+</tr>
+<tr>
+<td align="center">list:-1</td>
+<td>
+<p>Uses the length of a match with [formatlistpat](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-F#formatlistpat) for indentation. (default `0`)</p>
+</td>
+</tr>
+<tr>
+<td align="center">column:{n}</td>
+<td>
+<p>Indent at column {n}. Will overrule the other sub-options. (default `off`)</p>
+<blockquote><b>Note</b><br><br>An additional indent may be added for the [showbreak](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#showbreak) setting.</blockquote>
+</td>
+</tr>
+</table>
 
 <br>
 
@@ -368,11 +403,34 @@ A `quickfix` buffer is only used for the error list and the location list.  This
 
 `"nofile"` and `"nowrite"` buffers are similar:
 
-|nofile only|The buffer name is fixed, it is not handled like a file name.  It is not modified in response to a `:cd` command.|
-|:---:|:---|
-|both|The buffer is never considered to be [modified](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-M#modified). There is no warning when the changes will be lost, for example when you quit Vim.|
-|both|A swap file is only created when using too much memory (when [swapfile](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#swapfile) has been reset there is never a swap file).|
-|both|The buffer is not to be written to disk, `:w` doesn't work (`:w filename` does work though).|
-|both|When using `:e bufname` and already editing `bufname` the buffer is made empty and autocommands are triggered as usual for `:edit`.|
+<table>
+<tr>
+<td align="center" rowspan="4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>both</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>
+<p>The buffer is never considered to be [modified](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-M#modified). There is no warning when the changes will be lost, for example when you quit Vim.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>A swap file is only created when using too much memory (when [swapfile](https://github.com/Glory-Day/Configurations/wiki/NeoVim-Options-English-S#swapfile) has been reset there is never a swap file).</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>The buffer is not to be written to disk, `:w` doesn't work (`:w filename` does work though).</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>When using `:e bufname` and already editing `bufname` the buffer is made empty and autocommands are triggered as usual for `:edit`.</p>
+</td>
+</tr>
+<tr>
+<td align="center"><b>nofile only</b></td>
+<td>
+<p>The buffer name is fixed, it is not handled like a file name.  It is not modified in response to a `:cd` command.</p>
+</td>
+</tr>
+</table>
 
 `"acwrite"` implies that the buffer name is not related to a file, like `"nofile"`, but it will be written. Thus, in contrast to `"nofile"` and `"nowrite"`, `:w` does work and a modified buffer can't be abandoned without saving. For writing there must be matching `BufWriteCmd`, `FileWriteCmd` or `FileAppendCmd` autocommands.
