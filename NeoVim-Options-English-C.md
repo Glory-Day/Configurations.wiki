@@ -364,12 +364,12 @@ The supported values are:
 
 |Value|Effect|
 |:---:|:---|
-|menu|Use a popup menu to show the possible completions.  The menu is only shown when there is more than one match and sufficient colors are available.  [ins-completion-menu](https://neovim.io/doc/user/insert.html#ins-completion-menu)|
-|menuone|Use the popup menu also when there is only one match. Useful when there is additional information about the match, e.g., what file it comes from.|
-|longest|Only insert the longest common text of the matches.  If the menu is displayed you can use CTRL-L to add more characters.  Whether case is ignored depends on the kind of completion.  For buffer text the ['ignorecase'](https://neovim.io/doc/user/options.html#'ignorecase') option is used.|
-|preview|Show extra information about the currently selected completion in the preview window.  Only works in combination with "menu" or "menuone".|
-|noinsert|Do not insert any text for a match until the user selects a match from the menu. Only works in combination with "menu" or "menuone". No effect if "longest" is present.|
-|noselect|Do not select a match in the menu, force the user to select one from the menu. Only works in combination with "menu" or "menuone".|
+|`"menu"`|Use a popup menu to show the possible completions.  The menu is only shown when there is more than one match and sufficient colors are available.  [ins-completion-menu](https://neovim.io/doc/user/insert.html#ins-completion-menu)|
+|`"menuone"`|Use the popup menu also when there is only one match. Useful when there is additional information about the match, e.g., what file it comes from.|
+|`"longest"`|Only insert the longest common text of the matches.  If the menu is displayed you can use CTRL-L to add more characters.  Whether case is ignored depends on the kind of completion.  For buffer text the ['ignorecase'](https://neovim.io/doc/user/options.html#'ignorecase') option is used.|
+|`"preview"`|Show extra information about the currently selected completion in the preview window.  Only works in combination with "menu" or "menuone".|
+|`"noinsert"`|Do not insert any text for a match until the user selects a match from the menu. Only works in combination with "menu" or "menuone". No effect if "longest" is present.|
+|`"noselect"`|Do not select a match in the menu, force the user to select one from the menu. Only works in combination with "menu" or "menuone".|
 
 <br>
 
@@ -407,10 +407,10 @@ Determine how text with the "conceal" syntax attribute [:syn-conceal](https://ne
 
 |Value|Effect|
 |:---:|:---|
-|0|Text is shown normally|
-|1|Each block of concealed text is replaced with one character.  If the syntax item does not have a custom replacement character defined (see [:syn-cchar](https://neovim.io/doc/user/syntax.html#%3Asyn-cchar)) the character defined in ['listchars'](https://neovim.io/doc/user/options.html#'listchars') is used. It is highlighted with the "Conceal" highlight group.|
-|2|Concealed text is completely hidden unless it has a custom replacement character defined (see [:syn-cchar](https://neovim.io/doc/user/syntax.html#%3Asyn-cchar)).|
-|3|Concealed text is completely hidden.|
+|`0`|Text is shown normally|
+|`1`|Each block of concealed text is replaced with one character.  If the syntax item does not have a custom replacement character defined (see [:syn-cchar](https://neovim.io/doc/user/syntax.html#%3Asyn-cchar)) the character defined in ['listchars'](https://neovim.io/doc/user/options.html#'listchars') is used. It is highlighted with the "Conceal" highlight group.|
+|`2`|Concealed text is completely hidden unless it has a custom replacement character defined (see [:syn-cchar](https://neovim.io/doc/user/syntax.html#%3Asyn-cchar)).|
+|`3`|Concealed text is completely hidden.|
 
 > Note<br>
 >
@@ -825,12 +825,12 @@ Valid values:
 
 |Value|Effect|
 |:---:|:---|
-|"line"|Highlight the text line of the cursor with CursorLine [hl-CursorLine](https://neovim.io/doc/user/syntax.html#hl-CursorLine).|
-|"screenline"|Highlight only the screen line of the cursor with CursorLine [hl-CursorLine](https://neovim.io/doc/user/syntax.html#hl-CursorLine).|
-|"number"|Highlight the line number of the cursor with CursorLineNr [hl-CursorLineNr](https://neovim.io/doc/user/syntax.html#hl-CursorLineNr).|
+|`"line"`|Highlight the text line of the cursor with CursorLine [hl-CursorLine](https://neovim.io/doc/user/syntax.html#hl-CursorLine).|
+|`"screenline"`|Highlight only the screen line of the cursor with CursorLine [hl-CursorLine](https://neovim.io/doc/user/syntax.html#hl-CursorLine).|
+|`"number"`|Highlight the line number of the cursor with CursorLineNr [hl-CursorLineNr](https://neovim.io/doc/user/syntax.html#hl-CursorLineNr).|
 
 Special value:
 |Value|Effect|
 |:---:|:---|
-|"both"|Alias for the values "line,number".|
-|"line"|and "screenline" cannot be used together.|
+|`"both"`|Alias for the values `"line,number"`.|
+|`"line"`|and `"screenline"` cannot be used together.|
