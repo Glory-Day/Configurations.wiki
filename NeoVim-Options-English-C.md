@@ -36,7 +36,7 @@ This is a list of directories which will be searched when using the [:cd](https:
 The ['cdpath'](https://neovim.io/doc/user/options.html#'cdpath') option's value has the same form and semantics as ['path'](https://neovim.io/doc/user/options.html#'path').  Also see [file-searching](https://neovim.io/doc/user/editing.html#file-searching). The default value is taken from $CDPATH, with a "," prepended to look in the current directory first. If the default value taken from $CDPATH is not what you want, include a modified version of the following command in your vimrc file to
  override it:
 
-```
+```vim
 :let &cdpath = ',' .. substitute(substitute($CDPATH, '[, ]', '\\\0', 'g'), ':', ',', 'g')
 ```
 
@@ -52,7 +52,7 @@ This option cannot be set from a [modeline](https://neovim.io/doc/user/options.h
 ### Description
 The key used in Command-line Mode to open the command-line window. Only non-printable keys are allowed. The key can be specified as a single character, but it is difficult to type. The preferred way is to use the <> notation.  Examples:
 
-```
+```vim
 :exe "set cedit=\<C-Y>"
 :exe "set cedit=\<Esc>"
 ```
@@ -68,7 +68,6 @@ The key used in Command-line Mode to open the command-line window. Only non-prin
 `local to buffer`
 ### Description
 [channel](https://neovim.io/doc/user/channel.html#channel) connected to the buffer, or 0 if no channel is connected. In a [:terminal](https://neovim.io/doc/user/various.html#%3Aterminal) buffer this is the terminal channel. Read-only.
- 'charconvert' 'ccv' E202 E214 E513
 
 <br>
 
@@ -88,7 +87,7 @@ The expression must return zero, false or an empty string for success, non-zero 
 
 Example:
 
-```
+```vim
 set charconvert=CharConvert()
 fun CharConvert()
   system("recode "
@@ -146,7 +145,6 @@ See [C-indenting](https://neovim.io/doc/user/indent.html#C-indenting). When you 
 A list of keys that, when typed in Insert mode, cause reindenting of the current line.  Only used if ['cindent'](https://neovim.io/doc/user/options.html#'cindent') is on and ['indentexpr'](https://neovim.io/doc/user/options.html#'indentexpr') is empty.
 
 For the format of this option see [cinkeys-format](https://neovim.io/doc/user/indent.html#cinkeys-format). See [C-indenting](https://neovim.io/doc/user/indent.html#C-indenting).
- 'cinoptions' 'cino'
 
 <br>
 
@@ -157,7 +155,6 @@ For the format of this option see [cinkeys-format](https://neovim.io/doc/user/in
 `local to buffer`
 ### Description
 The ['cinoptions'](https://neovim.io/doc/user/options.html#'cinoptions') affect the way ['cindent'](https://neovim.io/doc/user/options.html#'cindent') reindents lines in a C program.  See [cinoptions-values](https://neovim.io/doc/user/indent.html#cinoptions-values) for the values of this option, and [C-indenting](https://neovim.io/doc/user/indent.html#C-indenting) for info on C indenting in general.
- 'cinwords' 'cinw'
 
 <br>
 
@@ -170,7 +167,6 @@ The ['cinoptions'](https://neovim.io/doc/user/options.html#'cinoptions') affect 
 These keywords start an extra indent in the next line when ['smartindent'](https://neovim.io/doc/user/options.html#'smartindent') or ['cindent'](https://neovim.io/doc/user/options.html#'cindent') is set.  For ['cindent'](https://neovim.io/doc/user/options.html#'cindent') this is only done at an appropriate place (inside {}).
 
 Note that ['ignorecase'](https://neovim.io/doc/user/options.html#'ignorecase') isn't used for ['cinwords'](https://neovim.io/doc/user/options.html#'cinwords').  If case doesn't matter, include the keyword both the uppercase and lowercase: "if,If,IF".
-'cinscopedecls' 'cinsd'
 
 <br>
 
@@ -182,7 +178,7 @@ Note that ['ignorecase'](https://neovim.io/doc/user/options.html#'ignorecase') i
 ### Description
 Keywords that are interpreted as a C++ scope declaration by [cino-g](https://neovim.io/doc/user/indent.html#cino-g). Useful e.g. for working with the Qt framework that defines additional scope declarations "signals", "public slots" and "private slots":
 
-```
+```vim
 set cinscopedecls+=signals,public\ slots,private\ slots
 ```
 
@@ -242,7 +238,7 @@ Number of screen lines to use for the command-line window. [cmdwin](https://neov
 
 The screen column can be an absolute number, or a number preceded with '+' or '-', which is added to or subtracted from ['textwidth'](https://neovim.io/doc/user/options.html#'textwidth').
 
-```
+```vim
 :set cc=+1  " highlight column after 'textwidth'
 :set cc=+1,+2,+3  " highlight three columns after 'textwidth'
 :hi ColorColumn ctermbg=lightgrey guibg=lightgrey
@@ -266,7 +262,7 @@ When Vim is running in the GUI or in a resizable window, setting this option wil
 
 When you set this option and Vim is unable to change the physical number of columns of the display, the display may be messed up.  For the GUI it is always possible and Vim limits the number of columns to what fits on the screen.  You can use this command to get the widest window possible:
 
-```
+```vim
 :set columns=9999
 ```
 
@@ -302,22 +298,102 @@ A template for a comment.  The "%s" in the value is replaced with the comment te
 ### Description
 This option specifies how keyword completion [ins-completion](https://neovim.io/doc/user/insert.html#ins-completion) works when CTRL-P or CTRL-N are used.  It is also used for whole-line completion [i_CTRL-X_CTRL-L](https://neovim.io/doc/user/insert.html#i_CTRL-X_CTRL-L).  It indicates the type of completion and the places to scan.  It is a comma-separated list of flags:
 
-|Flag|Effect|
-|:---:|:---|
-|.|scan the current buffer (['wrapscan'](https://neovim.io/doc/user/options.html#'wrapscan') is ignored)|
-|w|scan buffers from other windows|
-|b|scan other loaded buffers that are in the buffer list|
-|u|scan the unloaded buffers that are in the buffer list|
-|U|scan the buffers that are not in the buffer list|
-|k|scan the files given with the ['dictionary'](https://neovim.io/doc/user/options.html#'dictionary') option|
-|kspell|use the currently active spell checking [spell](https://neovim.io/doc/user/spell.html#spell)|
-|k{dict}|scan the file {dict}.  Several "k" flags can be given, patterns are valid too. For example:```:set cpt=k/usr/dict/*,k~/spanish```|
-|s|scan the files given with the ['thesaurus'](https://neovim.io/doc/user/options.html#'thesaurus') option|
-|s{tsr}|scan the file {tsr}.  Several "s" flags can be given, patterns are valid too.|
-|i|scan current and included files|
-|d|scan current and included files for defined name or macro [i_CTRL-X_CTRL-D](https://neovim.io/doc/user/insert.html#i_CTRL-X_CTRL-D)|
-|]|tag completion|
-|t|same as "]"|
+<table>
+	<thead>
+		<tr>
+			<td align="center"><b>Flag</b></td>
+			<td><b>Effect</b></td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td align="center">.</td>
+			<td>
+				scan the current buffer (['wrapscan'](https://neovim.io/doc/user/options.html#'wrapscan') is ignored)
+			</td>
+		</tr>
+		<tr>
+			<td align="center">w</td>
+			<td>
+				scan buffers from other windows
+			</td>
+		</tr>
+		<tr>
+			<td align="center">b</td>
+			<td>
+				scan other loaded buffers that are in the buffer list
+			</td>
+		</tr>
+		<tr>
+			<td align="center">u</td>
+			<td>
+				scan the unloaded buffers that are in the buffer list
+			</td>
+		</tr>
+		<tr>
+			<td align="center">U</td>
+			<td>
+				scan the buffers that are not in the buffer list
+			</td>
+		</tr>
+		<tr>
+			<td align="center">k</td>
+			<td>
+				scan the files given with the ['dictionary'](https://neovim.io/doc/user/options.html#'dictionary') option
+			</td>
+		</tr>
+		<tr>
+			<td align="center">kspell</td>
+			<td>
+				use the currently active spell checking [spell](https://neovim.io/doc/user/spell.html#spell)
+			</td>
+		</tr>
+		<tr>
+			<td align="center">k{dict}</td>
+			<td>
+				<p>scan the file {dict}.  Several "k" flags can be given, patterns are valid too.</p>
+				<p>For example:</p>
+				<pre><code class="language-vim"><span class="hljs-attribute">:set cpt=k/usr/dict/*,k~/spanish<span></code></pre>
+			</td>
+		</tr>
+		<tr>
+			<td align="center">s</td>
+			<td>
+				scan the files given with the ['thesaurus'](https://neovim.io/doc/user/options.html#'thesaurus') option
+			</td>
+		</tr>
+		<tr>
+			<td align="center">s{tsr}</td>
+			<td>
+				scan the file {tsr}.  Several "s" flags can be given, patterns are valid too.
+			</td>
+		</tr>
+		<tr>
+			<td align="center">i</td>
+			<td>
+				scan current and included files
+			</td>
+		</tr>
+		<tr>
+			<td align="center">d</td>
+			<td>
+				scan current and included files for defined name or macro [i_CTRL-X_CTRL-D](https://neovim.io/doc/user/insert.html#i_CTRL-X_CTRL-D)
+			</td>
+		</tr>
+		<tr>
+			<td align="center">]</td>
+			<td>
+				tag completion
+			</td>
+		</tr>
+		<tr>
+			<td align="center">t</td>
+			<td>
+				same as "]"
+			</td>
+		</tr>
+	</tbody>
+</table>
 
 Unloaded buffers are not loaded, thus their autocmds [:autocmd](https://neovim.io/doc/user/autocmd.html#%3Aautocmd) are not executed, this may lead to unexpected completions from some files (gzipped files for example).  Unloaded buffers are not scanned for whole-line completion.
 
@@ -412,7 +488,7 @@ Determine how text with the "conceal" syntax attribute [:syn-conceal](https://ne
 |`2`|Concealed text is completely hidden unless it has a custom replacement character defined (see [:syn-cchar](https://neovim.io/doc/user/syntax.html#%3Asyn-cchar)).|
 |`3`|Concealed text is completely hidden.|
 
-> Note<br>
+> **Note**<br>
 >
 > in the cursor line concealed text is not hidden, so that you can edit and copy the text.  This can be changed with the ['concealcursor'](https://neovim.io/doc/user/options.html#'concealcursor') option.
 
@@ -492,7 +568,7 @@ To avoid problems with flags that are added in the future, use the "+=" and "-="
 				<ul>
 					<li>
 						'B' included : "\^["  (^[ is a real <Esc>)
-					</li> 
+					</li>
 					<li>
 						'B' excluded : "<Esc>"  (5 characters)
 					</li>
@@ -546,7 +622,8 @@ To avoid problems with flags that are added in the future, use the "+=" and "-="
 		<tr>
 			<td align="center">F</td>
 			<td>
-				When included, a ":write" command with a file name argument will set the file name for the current buffer, if the current buffer doesn't have a file name yet.  Also see [cpo-P](https://neovim.io/doc/user/options.html#cpo-P).
+				<p>When included, a ":write" command with a file name argument will set the file name for the current buffer, if the current buffer doesn't have a file name yet.</p>
+				<p>Also see [cpo-P](https://neovim.io/doc/user/options.html#cpo-P).</p>
 			</td>
 		</tr>
 		<tr>
@@ -739,13 +816,16 @@ To avoid problems with flags that are added in the future, use the "+=" and "-="
 		<tr>
 			<td align="center">$</td>
 			<td>
-				When making a change to one line, don't redisplay the line, but put a '$' at the end of the changed text. The changed text will be overwritten when you type the new text.  The line is redisplayed if you type any command that moves the cursor from the insertion point.
+				<p>When making a change to one line, don't redisplay the line, but put a '$' at the end of the changed text.</p>
+				<p>The changed text will be overwritten when you type the new text.  The line is redisplayed if you type any command that moves the cursor from the insertion point.</p>
 			</td>
 		</tr>
 		<tr>
 			<td align="center">%</td>
 			<td>
-				Vi-compatible matching is done for the "%" command. Does not recognize "#if", "#endif", etc. Does not recognize "/*" and "*/". Parens inside single and double quotes are also counted, causing a string that contains a paren to disturb the matching.  For example, in a line like "if (strcmp("foo(", s))" the first paren does not match the last one.  When this flag is not included, parens inside single and double quotes are treated specially.  When matching a paren outside of quotes, everything inside quotes is ignored.  When matching a paren inside quotes, it will find the matching one (if there is one).  This works very well for C programs. This flag is also used for other features, such as C-indenting.
+				<p>Vi-compatible matching is done for the "%" command. Does not recognize "#if", "#endif", etc.</p>
+				<p>Does not recognize "/*" and "*/".</p>
+				<p>Parens inside single and double quotes are also counted, causing a string that contains a paren to disturb the matching.  For example, in a line like <code>if (strcmp("foo(", s))</code> the first paren does not match the last one.  When this flag is not included, parens inside single and double quotes are treated specially.  When matching a paren outside of quotes, everything inside quotes is ignored.  When matching a paren inside quotes, it will find the matching one (if there is one).  This works very well for C programs. This flag is also used for other features, such as C-indenting.</p>
 			</td>
 		</tr>
 		<tr>
@@ -797,7 +877,7 @@ Highlight the screen column of the cursor with CursorColumn [hl-CursorColumn](ht
 
 If you only want the highlighting in the current window you can use these autocommands:
 
-```
+```vim
 au WinLeave * set nocursorline nocursorcolumn
 au WinEnter * set cursorline cursorcolumn
 ```
