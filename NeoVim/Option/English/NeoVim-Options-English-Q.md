@@ -1,6 +1,10 @@
-'quickfixtextfunc' 'qftf' string (default "")
- global
- This option specifies a function to be used to get the text to display
+quickfixtextfunc
+
+string (default "")
+
+global
+
+This option specifies a function to be used to get the text to display
  in the quickfix and location list windows. This can be used to
  customize the information displayed in the quickfix or location window
  for each entry in the corresponding quickfix or location list. See
@@ -10,10 +14,16 @@
  information.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'quoteescape' 'qe'
-'quoteescape' 'qe' string (default "\")
- local to buffer
- The characters that are used to escape quotes in a string. Used for
+
+
+
+quoteescape
+
+string (default "\")
+
+local to buffer
+
+The characters that are used to escape quotes in a string. Used for
  objects like a', a" and a` a'.
  When one of the characters in this option is found inside a string,
  the following character will be skipped. The default value makes the

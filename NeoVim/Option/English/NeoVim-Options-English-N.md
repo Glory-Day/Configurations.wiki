@@ -1,6 +1,10 @@
-'nrformats' 'nf' string (default "bin,hex")
- local to buffer
- This defines what bases Vim will consider for numbers when using the
+nrformats
+
+string (default "bin,hex")
+
+local to buffer
+
+This defines what bases Vim will consider for numbers when using the
  CTRL-A and CTRL-X commands for adding to and subtracting from a number
  respectively; see CTRL-A for more info on these commands.
  alpha If included, single alphabetical characters will be
@@ -26,10 +30,16 @@
  Numbers which simply begin with a digit in the range 1-9 are always
  considered decimal. This also happens for numbers that are not
  recognized as octal or hex.
- 'number' 'nu' 'nonumber' 'nonu'
-'number' 'nu' boolean (default off)
- local to window
- Print the line number in front of each line. When the 'n' option is
+
+
+
+number
+
+boolean (default off)
+
+local to window
+
+Print the line number in front of each line. When the 'n' option is
  excluded from 'cpoptions' a wrapped line will not use the column of
  line numbers.
  Use the 'numberwidth' option to adjust the room for the line number.
@@ -47,10 +57,16 @@
 |pear | 2 pear | 1 pear | 1 pear
 |nobody | 3 nobody | 0 nobody |3 nobody
 |there | 4 there | 1 there | 1 there
- 'numberwidth' 'nuw'
-'numberwidth' 'nuw' number (default: 4)
- local to window
- Minimal number of columns to use for the line number. Only relevant
+
+
+
+numberwidth
+
+number (default: 4)
+
+local to window
+
+Minimal number of columns to use for the line number. Only relevant
  when the 'number' or 'relativenumber' option is set or printing lines
  with a line number. Since one space is always between the number and
  the text, there is one less character for the number itself.

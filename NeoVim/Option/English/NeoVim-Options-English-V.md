@@ -1,6 +1,10 @@
-'varsofttabstop' 'vsts' string (default "")
- local to buffer
- A list of the number of spaces that a <Tab> counts for while editing,
+varsofttabstop
+
+string (default "")
+
+local to buffer
+
+A list of the number of spaces that a <Tab> counts for while editing,
  such as inserting a <Tab> or using <BS>. It "feels" like variable-
  width <Tab>s are being inserted, while in fact a mixture of spaces
  and <Tab>s is used. Tab widths are separated with commas, with the
@@ -13,10 +17,16 @@
  for every column thereafter.
  Note that the value of 'softtabstop' will be ignored while
  'varsofttabstop' is set.
- 'vartabstop' 'vts'
-'vartabstop' 'vts' string (default "")
- local to buffer
- A list of the number of spaces that a <Tab> in the file counts for,
+
+
+
+vartabstop
+
+string (default "")
+
+local to buffer
+
+A list of the number of spaces that a <Tab> in the file counts for,
  separated by commas. Each value corresponds to one tab, with the
  final value applying to all subsequent tabs. For example:
 :set vartabstop=4,20,10,8
@@ -24,10 +34,16 @@
  the third 10 spaces, and all following tabs 8 spaces.
  Note that the value of 'tabstop' will be ignored while 'vartabstop'
  is set.
- 'verbose' 'vbs'
-'verbose' 'vbs' number (default 0)
- global
- Sets the verbosity level. Also set by -V and :verbose.
+
+
+
+verbose
+
+number (default 0)
+
+global
+
+Sets the verbosity level. Also set by -V and :verbose.
  Tracing of options in Lua scripts is activated at level 1; Lua scripts
  are not traced with verbose=0, for performance.
  If greater than or equal to a given level, Nvim produces the following
@@ -48,26 +64,44 @@
  15 Ex commands from a script (truncated at 200 characters).
  16 Ex commands.
  If 'verbosefile' is set then the verbose messages are not displayed.
- 'verbosefile' 'vfile'
-'verbosefile' 'vfile' string (default empty)
- global
- When not empty all messages are written in a file with this name.
+
+
+
+verbosefile
+
+string (default empty)
+
+global
+
+When not empty all messages are written in a file with this name.
  When the file exists messages are appended.
  Writing to the file ends when Vim exits or when 'verbosefile' is made
  empty. Writes are buffered, thus may not show up for some time.
  Setting 'verbosefile' to a new value is like making it empty first.
  The difference with :redir is that verbose messages are not
  displayed when 'verbosefile' is set.
- 'viewdir' 'vdir'
-'viewdir' 'vdir' string (default: "$XDG_STATE_HOME/nvim/view//")
- global
- Name of the directory where to store files for :mkview.
+
+
+
+viewdir
+
+string (default: "$XDG_STATE_HOME/nvim/view//")
+
+global
+
+Name of the directory where to store files for :mkview.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'viewoptions' 'vop'
-'viewoptions' 'vop' string (default: "folds,cursor,curdir")
- global
- Changes the effect of the :mkview command. It is a comma-separated
+
+
+
+viewoptions
+
+string (default: "folds,cursor,curdir")
+
+global
+
+Changes the effect of the :mkview command. It is a comma-separated
  list of words. Each word enables saving and restoring something:
  word save and restore
  cursor cursor position in file and in window
@@ -79,10 +113,16 @@
  localoptions same as "options"
  slash deprecated Always enabled. Uses "/" in filenames.
  unix deprecated Always enabled. Uses "\n" line endings.
- 'virtualedit' 've'
-'virtualedit' 've' string (default "")
- global or local to window global-local
- A comma-separated list of these words:
+
+
+
+virtualedit
+
+string (default "")
+
+global or local to window global-local
+
+A comma-separated list of these words:
  block Allow virtual editing in Visual block mode.
  insert Allow virtual editing in Insert mode.
  all Allow virtual editing in all modes.
@@ -107,7 +147,13 @@
  It doesn't make sense to combine "all" with "onemore", but you will
  not get a warning for it.
  When combined with other words, "none" is ignored.
- 'visualbell' 'vb' 'novisualbell' 'novb' beep
-'visualbell' 'vb' boolean (default off)
- global
- Use visual bell instead of beeping. Also see 'errorbells'.
+
+
+
+visualbell
+
+boolean (default off)
+
+global
+
+Use visual bell instead of beeping. Also see 'errorbells'.

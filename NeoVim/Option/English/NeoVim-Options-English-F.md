@@ -1,6 +1,10 @@
-'fileencoding' 'fenc' string (default: "")
- local to buffer
- File-content encoding for the current buffer. Conversion is done with
+fileencoding
+
+string (default: "")
+
+local to buffer
+
+File-content encoding for the current buffer. Conversion is done with
  iconv() or as specified with 'charconvert'.
  When 'fileencoding' is not UTF-8, conversion will be done when
  writing the file. For reading see below.
@@ -29,10 +33,16 @@
  written. If you do set 'fenc' in a modeline, you might want to set
  'nomodified' to avoid not being able to ":q".
  This option cannot be changed when 'modifiable' is off.
- 'fileencodings' 'fencs'
-'fileencodings' 'fencs' string (default: "ucs-bom,utf-8,default,latin1")
- global
- This is a list of character encodings considered when starting to edit
+
+
+
+fileencodings
+
+string (default: "ucs-bom,utf-8,default,latin1")
+
+global
+
+This is a list of character encodings considered when starting to edit
  an existing file. When a file is read, Vim tries to use the first
  mentioned character encoding. If an error is detected, the next one
  in the list is tried. When an encoding is found that works,
@@ -78,11 +88,16 @@ au BufReadPost * if search('\S', 'w') == 0 |
  See 'fileencoding' for the possible values.
  Setting this option does not have an effect until the next time a file
  is read.
- 'fileformat' 'ff'
-'fileformat' 'ff' string (Windows default: "dos",
- Unix default: "unix")
- local to buffer
- This gives the <EOL> of the current buffer, which is used for
+
+
+
+fileformat
+
+string (Windows default: "dos", Unix default: "unix")
+
+local to buffer
+
+This gives the <EOL> of the current buffer, which is used for
  reading/writing the buffer from/to a file:
   dos  <CR><NL>
   unix <NL>
@@ -97,12 +112,18 @@ au BufReadPost * if search('\S', 'w') == 0 |
  When this option is set, after starting to edit a file, the 'modified'
  option is set, because the file would be different when written.
  This option cannot be changed when 'modifiable' is off.
- 'fileformats' 'ffs'
-'fileformats' 'ffs' string (default:
+
+
+
+fileformats
+
+string (default:
  Win32: "dos,unix",
  Unix: "unix,dos")
- global
- This gives the end-of-line (<EOL>) formats that will be tried when
+
+global
+
+This gives the end-of-line (<EOL>) formats that will be tried when
  starting to edit a new buffer and when reading a file into an existing
  buffer:
 When empty, the format defined with 'fileformat' will be used always. It is not set automatically.
@@ -115,16 +136,27 @@ When more than one name is present, separated by commas, automatic <EOL> detecti
  done:
 When 'fileformats' is empty, there is no automatic detection. Dos format will be used.
 When 'fileformats' is set to one or more names, automatic detection is done. This is based on the first <NL> in the file: If there is a <CR> in front of it, Dos format is used, otherwise Unix format is used. Also see file-formats.
- 'fileignorecase' 'fic' 'nofileignorecase' 'nofic'
-'fileignorecase' 'fic' boolean (default on for systems where case in file
- names is normally ignored)
- global
- When set case is ignored when using file names and directories.
+
+
+
+fileignorecase
+
+boolean (default on for systems where case in file names is normally ignored)
+
+global
+
+When set case is ignored when using file names and directories.
  See 'wildignorecase' for only ignoring case when doing completion.
- 'filetype' 'ft'
-'filetype' 'ft' string (default: "")
- local to buffer
- When this option is set, the FileType autocommand event is triggered.
+
+
+
+filetype
+
+string (default: "")
+
+local to buffer
+
+When this option is set, the FileType autocommand event is triggered.
  All autocommands that match with the value of this option will be
  executed. Thus the value of 'filetype' is used in place of the file
  name.
@@ -145,10 +177,16 @@ When 'fileformats' is set to one or more names, automatic detection is done. Thi
  This option is not copied to another buffer, independent of the 's' or
  'S' flag in 'cpoptions'.
  Only normal file name characters can be used, "/\*?[|<>" are illegal.
- 'fillchars' 'fcs'
-'fillchars' 'fcs' string (default "")
- global or local to window global-local
- Characters to fill the statuslines, vertical separators and special
+
+
+
+fillchars
+
+string (default "")
+
+global or local to window global-local
+
+Characters to fill the statuslines, vertical separators and special
  lines in the window.
  It is a comma-separated list of items. Each item has a name, a colon
  and the value of that item:
@@ -204,46 +242,76 @@ When 'fileformats' is set to one or more names, automatic detection is done. Thi
   diff DiffDelete hl-DiffDelete
   eob EndOfBuffer hl-EndOfBuffer
   lastline NonText hl-NonText
- 'fixendofline' 'fixeol' 'nofixendofline' 'nofixeol'
-'fixendofline' 'fixeol' boolean (default on)
- local to buffer
- When writing a file and this option is on, <EOL> at the end of file
+
+
+
+fixendofline
+
+boolean (default on)
+
+local to buffer
+
+When writing a file and this option is on, <EOL> at the end of file
  will be restored if missing. Turn this option off if you want to
  preserve the situation from the original file.
  When the 'binary' option is set the value of this option doesn't
  matter.
  See the 'endofline' option.
  See eol-and-eof for example settings.
- 'foldclose' 'fcl'
-'foldclose' 'fcl' string (default "")
- global
- When set to "all", a fold is closed when the cursor isn't in it and
+
+
+
+foldclose
+
+string (default "")
+
+global
+
+When set to "all", a fold is closed when the cursor isn't in it and
  its level is higher than 'foldlevel'. Useful if you want folds to
  automatically close when moving out of them.
- 'foldcolumn' 'fdc'
-'foldcolumn' 'fdc' string (default "0")
- local to window
- When and how to draw the foldcolumn. Valid values are:
+
+
+
+foldcolumn
+
+string (default "0")
+
+local to window
+
+When and how to draw the foldcolumn. Valid values are:
   "auto":  resize to the minimum amount of folds to display.
   "auto:[1-9]": resize to accommodate multiple folds up to the
   selected level
  0: to disable foldcolumn
   "[1-9]": to display a fixed number of columns
  See folding.
- 'foldenable' 'fen' 'nofoldenable' 'nofen'
-'foldenable' 'fen' boolean (default on)
- local to window
- When off, all folds are open. This option can be used to quickly
+
+
+
+foldenable
+
+boolean (default on)
+
+local to window
+
+When off, all folds are open. This option can be used to quickly
  switch between showing all text unfolded and viewing the text with
  folds (including manually opened or closed folds). It can be toggled
  with the zi command. The 'foldcolumn' will remain blank when
  'foldenable' is off.
  This option is set by commands that create a new fold or close a fold.
  See folding.
- 'foldexpr' 'fde'
-'foldexpr' 'fde' string (default: "0")
- local to window
- The expression used for when 'foldmethod' is "expr". It is evaluated
+
+
+
+foldexpr
+
+string (default: "0")
+
+local to window
+
+The expression used for when 'foldmethod' is "expr". It is evaluated
  for each line to obtain its fold level. The context is set to the
  script where 'foldexpr' was set, script-local items can be accessed.
  See fold-expr for the usage.
@@ -253,25 +321,43 @@ When 'fileformats' is set to one or more names, automatic detection is done. Thi
  on or the 'modelineexpr' option is off.
  It is not allowed to change text or jump to another window while
  evaluating 'foldexpr' textlock.
- 'foldignore' 'fdi'
-'foldignore' 'fdi' string (default: "#")
- local to window
- Used only when 'foldmethod' is "indent". Lines starting with
+
+
+
+foldignore
+
+string (default: "#")
+
+local to window
+
+Used only when 'foldmethod' is "indent". Lines starting with
  characters in 'foldignore' will get their fold level from surrounding
  lines. White space is skipped before checking for this character.
  The default "#" works well for C programs. See fold-indent.
- 'foldlevel' 'fdl'
-'foldlevel' 'fdl' number (default: 0)
- local to window
- Sets the fold level: Folds with a higher level will be closed.
+
+
+
+foldlevel
+
+number (default: 0)
+
+local to window
+
+Sets the fold level: Folds with a higher level will be closed.
  Setting this option to zero will close all folds. Higher numbers will
  close fewer folds.
  This option is set by commands like zm, zM and zR.
  See fold-foldlevel.
- 'foldlevelstart' 'fdls'
-'foldlevelstart' 'fdls' number (default: -1)
- global
- Sets 'foldlevel' when starting to edit another buffer in a window.
+
+
+
+foldlevelstart
+
+number (default: -1)
+
+global
+
+Sets 'foldlevel' when starting to edit another buffer in a window.
  Useful to always start editing with all folds closed (value zero),
  some folds closed (one) or no folds closed (99).
  This is done before reading any modeline, thus a setting in a modeline
@@ -280,44 +366,73 @@ When 'fileformats' is set to one or more names, automatic detection is done. Thi
  It is also done before BufReadPre autocommands, to allow an autocmd to
  overrule the 'foldlevel' value for specific files.
  When the value is negative, it is not used.
- 'foldmarker' 'fmr' E536
-'foldmarker' 'fmr' string (default: "{{{,}}}")
- local to window
- The start and end marker used when 'foldmethod' is "marker". There
+
+
+
+foldmarker
+
+string (default: "{{{,}}}")
+
+local to window
+
+The start and end marker used when 'foldmethod' is "marker". There
  must be one comma, which separates the start and end marker. The
  marker is a literal string (a regular expression would be too slow).
  See fold-marker.
- 'foldmethod' 'fdm'
-'foldmethod' 'fdm' string (default: "manual")
- local to window
- The kind of folding used for the current window. Possible values:
+
+
+
+foldmethod
+
+string (default: "manual")
+
+local to window
+
+The kind of folding used for the current window. Possible values:
  fold-manual  manual  Folds are created manually.
  fold-indent  indent  Lines with equal indent form a fold.
  fold-expr  expr  'foldexpr' gives the fold level of a line.
  fold-marker  marker  Markers are used to specify folds.
  fold-syntax  syntax  Syntax highlighting items specify folds.
  fold-diff  diff  Fold text that is not changed.
- 'foldminlines' 'fml'
-'foldminlines' 'fml' number (default: 1)
- local to window
- Sets the number of screen lines above which a fold can be displayed
+
+
+
+foldminlines
+
+number (default: 1)
+
+local to window
+
+Sets the number of screen lines above which a fold can be displayed
  closed. Also for manually closed folds. With the default value of
  one a fold can only be closed if it takes up two or more screen lines.
  Set to zero to be able to close folds of just one screen line.
  Note that this only has an effect on what is displayed. After using
  "zc" to close a fold, which is displayed open because it's smaller
  than 'foldminlines', a following "zc" may close a containing fold.
- 'foldnestmax' 'fdn'
-'foldnestmax' 'fdn' number (default: 20)
- local to window
- Sets the maximum nesting of folds for the "indent" and "syntax"
+
+
+
+foldnestmax
+
+number (default: 20)
+
+local to window
+
+Sets the maximum nesting of folds for the "indent" and "syntax"
  methods. This avoids that too many folds will be created. Using more
  than 20 doesn't work, because the internal limit is 20.
- 'foldopen' 'fdo'
-'foldopen' 'fdo' string (default: "block,hor,mark,percent,quickfix,
- search,tag,undo")
- global
- Specifies for which type of commands folds will be opened, if the
+
+
+
+foldopen
+
+string (default: "block,hor,mark,percent,quickfix,search,tag,undo")
+
+global
+
+Specifies for which type of commands folds will be opened, if the
  command moves the cursor into a closed fold. It is a comma-separated
  list of items.
  NOTE: When the command is part of a mapping this option is not used.
@@ -346,10 +461,16 @@ When 'fileformats' is set to one or more names, automatic detection is done. Thi
  when text is inserted.
  To close folds you can re-apply 'foldlevel' with the zx command or
  set the 'foldclose' option to "all".
- 'foldtext' 'fdt'
-'foldtext' 'fdt' string (default: "foldtext()")
- local to window
- An expression which is used to specify the text displayed for a closed
+
+
+
+foldtext
+
+string (default: "foldtext()")
+
+local to window
+
+An expression which is used to specify the text displayed for a closed
  fold. The context is set to the script where 'foldexpr' was set,
  script-local items can be accessed. See fold-foldtext for the
  usage.
@@ -358,10 +479,16 @@ When 'fileformats' is set to one or more names, automatic detection is done. Thi
  This option cannot be set in a modeline when 'modelineexpr' is off.
  It is not allowed to change text or jump to another window while
  evaluating 'foldtext' textlock.
- 'formatexpr' 'fex'
-'formatexpr' 'fex' string (default "")
- local to buffer
- Expression which is evaluated to format a range of lines for the gq
+
+
+
+formatexpr
+
+string (default "")
+
+local to buffer
+
+Expression which is evaluated to format a range of lines for the gq
  operator or automatic formatting (see 'formatoptions'). When this
  option is empty 'formatprg' is used.
  The v:lnum variable holds the first line to be formatted.
@@ -392,10 +519,16 @@ set formatexpr=<SID>SomeFormatExpr()
  since changing the buffer text is not allowed.
  This option cannot be set in a modeline when 'modelineexpr' is off.
  NOTE: This option is set to "" when 'compatible' is set.
- 'formatlistpat' 'flp'
-'formatlistpat' 'flp' string (default: "^\s*\d\+[\]:.)}\t ]\s*")
- local to buffer
- A pattern that is used to recognize a list header. This is used for
+
+
+
+formatlistpat
+
+string (default: "^\s*\d\+[\]:.)}\t ]\s*")
+
+local to buffer
+
+A pattern that is used to recognize a list header. This is used for
  the "n" flag in 'formatoptions'.
  The pattern must match exactly the text that will be the indent for
  the line below it. You can use /\ze to mark the end of the match
@@ -404,10 +537,16 @@ set formatexpr=<SID>SomeFormatExpr()
  like there is no match.
  The default recognizes a number, followed by an optional punctuation
  character and white space.
- 'formatoptions' 'fo'
-'formatoptions' 'fo' string (default: "tcqj")
- local to buffer
- This is a sequence of letters which describes how automatic
+
+
+
+formatoptions
+
+string (default: "tcqj")
+
+local to buffer
+
+This is a sequence of letters which describes how automatic
  formatting is to be done. See fo-table. Commas can be inserted for
  readability.
  To avoid problems with flags that are added in the future, use the
@@ -426,10 +565,16 @@ set formatexpr=<SID>SomeFormatExpr()
  about including spaces and backslashes.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'fsync' 'fs' 'nofsync' 'nofs'
-'fsync' 'fs' boolean (default off)
- global
- When on, the OS function fsync() will be called after saving a file
+
+
+
+fsync
+
+boolean (default off)
+
+global
+
+When on, the OS function fsync() will be called after saving a file
  (:write, writefile(), …), swap-file, undo-persistence and shada-file.
  This flushes the file to disk, ensuring that it is safely written.
  Slow on some systems: writing buffers, quitting Nvim, and other

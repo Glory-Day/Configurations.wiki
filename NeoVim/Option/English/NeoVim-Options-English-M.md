@@ -1,16 +1,26 @@
-'magic' boolean (default on)
- global
- Changes the special characters that can be used in search patterns.
+magic
+
+boolean (default on)
+
+global
+
+Changes the special characters that can be used in search patterns.
  See pattern.
  WARNING: Switching this option off most likely breaks plugins! That
  is because many patterns assume it's on and will fail when it's off.
  Only switch it off when working with old Vi scripts. In any other
  situation write patterns that work when 'magic' is on. Include "\M"
  when you want to /\M.
- 'makeef' 'mef'
-'makeef' 'mef' string (default: "")
- global
- Name of the errorfile for the :make command (see :make_makeprg)
+
+
+
+makeef
+
+string (default: "")
+
+global
+
+Name of the errorfile for the :make command (see :make_makeprg)
  and the :grep command.
  When it is empty, an internally generated temp file will be used.
  When "##" is included, it is replaced by a number to make the name
@@ -21,10 +31,16 @@
  See option-backslash about including spaces and backslashes.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'makeencoding' 'menc'
-'makeencoding' 'menc' string (default "")
- global or local to buffer global-local
- Encoding used for reading the output of external commands. When empty,
+
+
+
+makeencoding
+
+string (default "")
+
+global or local to buffer global-local
+
+Encoding used for reading the output of external commands. When empty,
  encoding is not converted.
  This is used for :make, :lmake, :grep, :lgrep, :grepadd,
  :lgrepadd, :cfile, :cgetfile, :caddfile, :lfile, :lgetfile,
@@ -33,10 +49,16 @@
  enabled, setting 'makeencoding' to "char" has the same effect as
  setting to the system locale encoding. Example:
 :set makeencoding=char " system locale is used
- 'makeprg' 'mp'
-'makeprg' 'mp' string (default "make")
- global or local to buffer global-local
- Program to use for the ":make" command. See :make_makeprg.
+
+
+
+makeprg
+
+string (default "make")
+
+global or local to buffer global-local
+
+Program to use for the ":make" command. See :make_makeprg.
  This option may contain '%' and '#' characters (see :_% and :_#),
  which are expanded to the current and alternate file name. Use ::S
  to escape file names in case they contain special characters.
@@ -51,10 +73,16 @@
 :set makeprg=latex\ \\\\nonstopmode\ \\\\input\\{$*}
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'matchpairs' 'mps'
-'matchpairs' 'mps' string (default "(:),{:},[:]")
- local to buffer
- Characters that form pairs. The % command jumps from one to the
+
+
+
+matchpairs
+
+string (default "(:),{:},[:]")
+
+local to buffer
+
+Characters that form pairs. The % command jumps from one to the
  other.
  Only character pairs are allowed that are different, thus you cannot
  jump between two double quotes.
@@ -67,34 +95,58 @@
 :au FileType c,cpp,java set mps+==:;
  For a more advanced way of using "%", see the matchit.vim plugin in
  the $VIMRUNTIME/plugin directory. add-local-help
- 'matchtime' 'mat'
-'matchtime' 'mat' number (default 5)
- global
- Tenths of a second to show the matching paren, when 'showmatch' is
+
+
+
+matchtime
+
+number (default 5)
+
+global
+
+Tenths of a second to show the matching paren, when 'showmatch' is
  set. Note that this is not in milliseconds, like other options that
  set a time. This is to be compatible with Nvi.
- 'maxfuncdepth' 'mfd'
-'maxfuncdepth' 'mfd' number (default 100)
- global
- Maximum depth of function calls for user functions. This normally
+
+
+
+maxfuncdepth
+
+number (default 100)
+
+global
+
+Maximum depth of function calls for user functions. This normally
  catches endless recursion. When using a recursive function with
  more depth, set 'maxfuncdepth' to a bigger number. But this will use
  more memory, there is the danger of failing when memory is exhausted.
  Increasing this limit above 200 also changes the maximum for Ex
  command recursion, see E169.
  See also :function.
- 'maxmapdepth' 'mmd' E223
-'maxmapdepth' 'mmd' number (default 1000)
- global
- Maximum number of times a mapping is done without resulting in a
+
+
+
+maxmapdepth
+
+number (default 1000)
+
+global
+
+Maximum number of times a mapping is done without resulting in a
  character to be used. This normally catches endless mappings, like
  ":map x y" with ":map y x". It still does not catch ":map g wg",
  because the 'w' is used before the next mapping is done. See also
  key-mapping.
- 'maxmempattern' 'mmp'
-'maxmempattern' 'mmp' number (default 1000)
- global
- Maximum amount of memory (in Kbyte) to use for pattern matching.
+
+
+
+maxmempattern
+
+number (default 1000)
+
+global
+
+Maximum amount of memory (in Kbyte) to use for pattern matching.
  The maximum value is about 2000000. Use this to work without a limit.
  E363
  When Vim runs into the limit it gives an error message and mostly
@@ -106,16 +158,28 @@
  text structure.
  Vim may run out of memory before hitting the 'maxmempattern' limit, in
  which case you get an "Out of memory" error instead.
- 'menuitems' 'mis'
-'menuitems' 'mis' number (default 25)
- global
- Maximum number of items to use in a menu. Used for menus that are
+
+
+
+menuitems
+
+number (default 25)
+
+global
+
+Maximum number of items to use in a menu. Used for menus that are
  generated from a list of items, e.g., the Buffers menu. Changing this
  option has no direct effect, the menu must be refreshed first.
- 'mkspellmem' 'msm'
-'mkspellmem' 'msm' string (default "460000,2000,500")
- global
- Parameters for :mkspell. This tunes when to start compressing the
+
+
+
+mkspellmem
+
+string (default "460000,2000,500")
+
+global
+
+Parameters for :mkspell. This tunes when to start compressing the
  word tree. Compression can be slow when there are many words, but
  it's needed to avoid running out of memory. The amount of memory used
  per word depends very much on how similar the words are, that's why
@@ -143,44 +207,73 @@
  If you have less than 512 Mbyte :mkspell may fail for some
  languages, no matter what you set 'mkspellmem' to.
  This option cannot be set from a modeline or in the sandbox.
- 'modeline' 'ml' 'nomodeline' 'noml'
-'modeline' 'ml' boolean (default: on (off for root))
- local to buffer
- If 'modeline' is on 'modelines' gives the number of lines that is
+
+
+
+modeline
+
+boolean (default: on (off for root))
+
+local to buffer
+
+If 'modeline' is on 'modelines' gives the number of lines that is
  checked for set commands. If 'modeline' is off or 'modelines' is zero
  no lines are checked. See modeline.
- 'modelineexpr' 'mle' 'nomodelineexpr' 'nomle'
-'modelineexpr' 'mle' boolean (default: off)
- global
- When on allow some options that are an expression to be set in the
+
+
+
+modelineexpr
+
+boolean (default: off)
+
+global
+
+When on allow some options that are an expression to be set in the
  modeline. Check the option for whether it is affected by
  'modelineexpr'. Also see modeline.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'modelines' 'mls'
-'modelines' 'mls' number (default 5)
- global
- If 'modeline' is on 'modelines' gives the number of lines that is
+
+
+
+modelines
+
+number (default 5)
+
+global
+
+If 'modeline' is on 'modelines' gives the number of lines that is
  checked for set commands. If 'modeline' is off or 'modelines' is zero
  no lines are checked. See modeline.
- 'modifiable' 'ma' 'nomodifiable' 'noma'
- E21
-'modifiable' 'ma' boolean (default on)
- local to buffer
- When off the buffer contents cannot be changed. The 'fileformat' and
+
+
+
+modifiable
+
+boolean (default on)
+
+local to buffer
+
+When off the buffer contents cannot be changed. The 'fileformat' and
  'fileencoding' options also can't be changed.
  Can be reset on startup with the -M command line argument.
- 'modified' 'mod' 'nomodified' 'nomod'
-'modified' 'mod' boolean (default off)
- local to buffer
- When on, the buffer is considered to be modified. This option is set
+
+
+
+modified
+
+boolean (default off)
+
+local to buffer
+
+When on, the buffer is considered to be modified. This option is set
  when:
  1. A change was made to the text since it was last written. Using the
  undo command to go back to the original text will reset the
  option. But undoing changes that were made before writing the
  buffer will set the option again, since the text is different from
  when it was written.
- 2. 'fileformat' or 'fileencoding' is different from its original
+ 1. 'fileformat' or 'fileencoding' is different from its original
  value. The original value is set when the buffer is read or
  written. A ":set nomodified" command also resets the original
  values to the current values and the 'modified' option will be
@@ -194,16 +287,28 @@
  will be ignored.
  Note that the text may actually be the same, e.g. 'modified' is set
  when using "rA" on an "A".
- 'more' 'nomore'
-'more' boolean (default: on)
- global
- When on, listings pause when the whole screen is filled. You will get
+
+
+
+more
+
+boolean (default: on)
+
+global
+
+When on, listings pause when the whole screen is filled. You will get
  the more-prompt. When this option is off there are no pauses, the
  listing continues until finished.
- 'mouse'
-'mouse' string (default "nvi")
- global
- Enables mouse support. For example, to enable the mouse in Normal mode
+
+
+
+mouse
+
+string (default "nvi")
+
+global
+
+Enables mouse support. For example, to enable the mouse in Normal mode
  and Visual mode:
 :set mouse=nv
  To temporarily disable mouse support, hold the shift key while using
@@ -231,24 +336,42 @@
  'mousemodel' what mouse button does which action
  'mousehide' hide mouse pointer while typing text
  'selectmode' whether to start Select mode or Visual mode
- 'mousefocus' 'mousef' 'nomousefocus' 'nomousef'
-'mousefocus' 'mousef' boolean (default off)
- global
- The window that the mouse pointer is on is automatically activated.
+
+
+
+mousefocus
+
+boolean (default off)
+
+global
+
+The window that the mouse pointer is on is automatically activated.
  When changing the window layout or window focus in another way, the
  mouse pointer is moved to the window with keyboard focus. Off is the
  default because it makes using the pull down menus a little goofy, as
  a pointer transit may activate a window unintentionally.
- 'mousehide' 'mh' 'nomousehide' 'nomh'
-'mousehide' 'mh' boolean (default on)
- global
+
+
+
+mousehide
+
+boolean (default on)
+
+global
  {only works in the GUI}
- When on, the mouse pointer is hidden when characters are typed.
+
+When on, the mouse pointer is hidden when characters are typed.
  The mouse pointer is restored when the mouse is moved.
- 'mousemodel' 'mousem'
-'mousemodel' 'mousem' string (default "popup_setpos")
- global
- Sets the model to use for the mouse. The name mostly specifies what
+
+
+
+mousemodel
+
+string (default "popup_setpos")
+
+global
+
+Sets the model to use for the mouse. The name mostly specifies what
  the right mouse button is used for:
  extend Right mouse button extends a selection. This works
  like in an xterm.
@@ -291,18 +414,30 @@
  the "g" key before using the mouse:
  "g<LeftMouse>" is "<C-LeftMouse> (jump to tag under mouse click)
  "g<RightMouse>" is "<C-RightMouse> ("CTRL-T")
- 'mousemoveevent' 'mousemev' 'nomousemoveevent' 'nomousemev'
-'mousemoveevent' 'mousemev' boolean (default off)
- global
- When on, mouse move events are delivered to the input queue and are
+
+
+
+mousemoveevent
+
+boolean (default off)
+
+global
+
+When on, mouse move events are delivered to the input queue and are
  available for mapping. The default, off, avoids the mouse movement
  overhead except when needed.
  Warning: Setting this option can make pending mappings to be aborted
  when the mouse is moved.
- 'mousescroll' E5080
-'mousescroll' string (default "ver:3,hor:6")
- global
- This option controls the number of lines / columns to scroll by when
+
+
+
+mousescroll
+
+string (default "ver:3,hor:6")
+
+global
+
+This option controls the number of lines / columns to scroll by when
  scrolling with a mouse. The option is a comma separated list of parts.
  Each part consists of a direction and a count as follows:
  direction:count,direction:count
@@ -317,11 +452,17 @@
 :set mousescroll=ver:5,hor:2
  Will make Nvim scroll 5 lines at a time when scrolling vertically, and
  scroll 2 columns at a time when scrolling horizontally.
- 'mouseshape' 'mouses' E547
-'mouseshape' 'mouses' string (default "i:beam,r:beam,s:updown,sd:cross,
+
+
+
+mouseshape
+
+string (default "i:beam,r:beam,s:updown,sd:cross,
  m:no,ml:up-arrow,v:rightup-arrow")
- global
- This option tells Vim what the mouse pointer should look like in
+
+global
+
+This option tells Vim what the mouse pointer should look like in
  different modes. The option is a comma-separated list of parts, much
  like used for 'guicursor'. Each part consist of a mode/location-list
  and an argument-list:
@@ -375,8 +516,14 @@
  will make the mouse turn to a sizing arrow over the status lines and
  indicate no input when the hit-enter prompt is displayed (since
  clicking the mouse has no effect in this state.)
- 'mousetime' 'mouset'
-'mousetime' 'mouset' number (default 500)
- global
- Defines the maximum time in msec between two mouse clicks for the
+
+
+
+mousetime
+
+number (default 500)
+
+global
+
+Defines the maximum time in msec between two mouse clicks for the
  second click to be recognized as a multi click.

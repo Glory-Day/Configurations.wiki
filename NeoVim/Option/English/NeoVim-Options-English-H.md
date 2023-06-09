@@ -1,7 +1,11 @@
-'helpfile' 'hf' string (default (MS-Windows) "$VIMRUNTIME\doc\help.txt"
+helpfile
+
+string (default (MS-Windows) "$VIMRUNTIME\doc\help.txt"
  (others) "$VIMRUNTIME/doc/help.txt")
- global
- Name of the main help file. All distributed help files should be
+
+global
+
+Name of the main help file. All distributed help files should be
  placed together in one directory. Additionally, all "doc" directories
  in 'runtimepath' will be used.
  Environment variables are expanded :set_env. For example:
@@ -10,18 +14,30 @@
  spaces and backslashes.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'helpheight' 'hh'
-'helpheight' 'hh' number (default 20)
- global
- Minimal initial height of the help window when it is opened with the
+
+
+
+helpheight
+
+number (default 20)
+
+global
+
+Minimal initial height of the help window when it is opened with the
  ":help" command. The initial height of the help window is half of the
  current window, or (when the 'ea' option is on) the same as other
  windows. When the height is less than 'helpheight', the height is
  set to 'helpheight'. Set to zero to disable.
- 'helplang' 'hlg'
-'helplang' 'hlg' string (default: messages language or empty)
- global
- Comma-separated list of languages. Vim will use the first language
+
+
+
+helplang
+
+string (default: messages language or empty)
+
+global
+
+Comma-separated list of languages. Vim will use the first language
  for which the desired help can be found. The English help will always
  be used as a last resort. You can add "en" to prefer English over
  another language, but that will only find tags that exist in that
@@ -33,10 +49,16 @@
  When using CTRL-] and ":help!" in a non-English help file Vim will
  try to find the tag in the current language before using this option.
  See help-translated.
- 'hidden' 'hid' 'nohidden' 'nohid'
-'hidden' 'hid' boolean (default on)
- global
- When off a buffer is unloaded (including loss of undo information)
+
+
+
+hidden
+
+boolean (default on)
+
+global
+
+When off a buffer is unloaded (including loss of undo information)
  when it is abandoned. When on a buffer becomes hidden when it is
  abandoned. A buffer displayed in another window does not become
  hidden, of course.
@@ -47,17 +69,29 @@ the buffer is modified
 the '!' flag was used Also see windows.
  To hide a specific buffer use the 'bufhidden' option.
  'hidden' is set for one command with ":hide {command}" :hide.
- 'history' 'hi'
-'history' 'hi' number (default: 10000)
- global
- A history of ":" commands, and a history of previous search patterns
+
+
+
+history
+
+number (default: 10000)
+
+global
+
+A history of ":" commands, and a history of previous search patterns
  is remembered. This option decides how many entries may be stored in
  each of these histories (see cmdline-editing).
  The maximum value is 10000.
- 'hlsearch' 'hls' 'nohlsearch' 'nohls'
-'hlsearch' 'hls' boolean (default on)
- global
- When there is a previous search pattern, highlight all its matches.
+
+
+
+hlsearch
+
+boolean (default on)
+
+global
+
+When there is a previous search pattern, highlight all its matches.
  The hl-Search highlight group determines the highlighting for all
  matches not under the cursor while the hl-CurSearch highlight group
  (if defined) determines the highlighting for the match under the

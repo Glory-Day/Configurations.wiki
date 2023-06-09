@@ -1,25 +1,41 @@
-'scroll' 'scr' number (default: half the window height)
- local to window
- Number of lines to scroll with CTRL-U and CTRL-D commands. Will be
+scroll
+
+number (default: half the window height)
+
+local to window
+
+Number of lines to scroll with CTRL-U and CTRL-D commands. Will be
  set to half the number of lines in the window when the window size
  changes. This may happen when enabling the status-line or
  'tabline' option after setting the 'scroll' option.
  If you give a count to the CTRL-U or CTRL-D command it will
  be used as the new value for 'scroll'. Reset to half the window
  height with ":set scroll=0".
- 'scrollback' 'scbk'
-'scrollback' 'scbk' number (default: 10000)
- local to buffer
- Maximum number of lines kept beyond the visible screen. Lines at the
+
+
+
+scrollback
+
+number (default: 10000)
+
+local to buffer
+
+Maximum number of lines kept beyond the visible screen. Lines at the
  top are deleted if new lines exceed this limit.
  Minimum is 1, maximum is 100000.
  Only in terminal buffers.
  Note: Lines that are not visible and kept in scrollback are not
  reflown when the terminal buffer is resized horizontally.
- 'scrollbind' 'scb' 'noscrollbind' 'noscb'
-'scrollbind' 'scb' boolean (default off)
- local to window
- See also scroll-binding. When this option is set, the current
+
+
+
+scrollbind
+
+boolean (default off)
+
+local to window
+
+See also scroll-binding. When this option is set, the current
  window scrolls as other scrollbind windows (windows that also have
  this option set) scroll. This option is useful for viewing the
  differences between two versions of a file, see 'diff'.
@@ -28,19 +44,31 @@
  This option is mostly reset when splitting a window to edit another
  file. This means that ":split | edit file" results in two windows
  with scroll-binding, but ":split file" does not.
- 'scrolljump' 'sj'
-'scrolljump' 'sj' number (default 1)
- global
- Minimal number of lines to scroll when the cursor gets off the
+
+
+
+scrolljump
+
+number (default 1)
+
+global
+
+Minimal number of lines to scroll when the cursor gets off the
  screen (e.g., with "j"). Not used for scroll commands (e.g., CTRL-E,
  CTRL-D). Useful if your terminal scrolls very slowly.
  When set to a negative number from -1 to -100 this is used as the
  percentage of the window height. Thus -50 scrolls half the window
  height.
- 'scrolloff' 'so'
-'scrolloff' 'so' number (default 0)
- global or local to window global-local
- Minimal number of screen lines to keep above and below the cursor.
+
+
+
+scrolloff
+
+number (default 0)
+
+global or local to window global-local
+
+Minimal number of screen lines to keep above and below the cursor.
  This will make some context visible around where you are working. If
  you set it to a very large value (999) the cursor line will always be
  in the middle of the window (except at the start or end of the file or
@@ -73,23 +101,35 @@ setlocal scrolloff=-1
  adjusted for the scroll position in the new current
  window. When going back to the other window, the
  new relative offset will be used.
- 2. When "jump" is included, the other windows are
+ 1. When "jump" is included, the other windows are
  scrolled to keep the same relative offset. When
  going back to the other window, it still uses the
  same relative offset.
  Also see scroll-binding.
  When 'diff' mode is active there always is vertical scroll binding,
  even when "ver" isn't there.
- 'sections' 'sect'
-'sections' 'sect' string (default "SHNHH HUnhsh")
- global
- Specifies the nroff macros that separate sections. These are pairs of
+
+
+
+sections
+
+string (default "SHNHH HUnhsh")
+
+global
+
+Specifies the nroff macros that separate sections. These are pairs of
  two letters (See object-motions). The default makes a section start
  at the nroff macros ".SH", ".NH", ".H", ".HU", ".nh" and ".sh".
- 'selection' 'sel'
-'selection' 'sel' string (default "inclusive")
- global
- This option defines the behavior of the selection. It is only used
+
+
+
+selection
+
+string (default "inclusive")
+
+global
+
+This option defines the behavior of the selection. It is only used
  in Visual and Select mode.
  Possible values:
  value past line  inclusive
@@ -106,21 +146,33 @@ setlocal scrolloff=-1
  Note that when "exclusive" is used and selecting from the end
  backwards, you cannot include the last character of a line, when
  starting in Normal mode and 'virtualedit' empty.
- 'selectmode' 'slm'
-'selectmode' 'slm' string (default "")
- global
- This is a comma-separated list of words, which specifies when to start
+
+
+
+selectmode
+
+string (default "")
+
+global
+
+This is a comma-separated list of words, which specifies when to start
  Select mode instead of Visual mode, when a selection is started.
  Possible values:
  mouse when using the mouse
  key when using shifted special keys
  cmd when using "v", "V" or CTRL-V
  See Select-mode.
- 'sessionoptions' 'ssop'
-'sessionoptions' 'ssop' string (default: "blank,buffers,curdir,folds,
+
+
+
+sessionoptions
+
+string (default: "blank,buffers,curdir,folds,
   help,tabpages,winsize,terminal")
- global
- Changes the effect of the :mksession command. It is a comma-
+
+global
+
+Changes the effect of the :mksession command. It is a comma-
  separated list of words. Each word enables saving and restoring
  something:
  word save and restore
@@ -156,12 +208,18 @@ setlocal scrolloff=-1
  filenames are stored as absolute paths.
  If you leave out "options" many things won't work well after restoring
  the session.
- 'shada' 'sd' E526 E527 E528
-'shada' 'sd' string (default for
+
+
+
+shada
+
+string (default for
  Win32: !,'100,<50,s10,h,rA:,rB:
  others: !,'100,<50,s10,h)
- global
- When non-empty, the shada file is read upon startup and written
+
+global
+
+When non-empty, the shada file is read upon startup and written
  when exiting Vim (see shada-file). The string should be a comma-
  separated list of parameters, each consisting of a single character
  identifying the particular parameter, followed by a number or string
@@ -267,19 +325,30 @@ setlocal scrolloff=-1
  load the contents of the file, this is not done automatically.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shadafile' 'sdf'
-'shadafile' 'sdf' string (default: "")
- global
+
+
+
+shadafile
+
+string (default: "")
+
+global
  When non-empty, overrides the file name used for shada (viminfo).
  When equal to "NONE" no shada file will be read or written.
  This option can be set with the -i command line flag. The --clean
  command line flag sets it to "NONE".
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shell' 'sh' E91
-'shell' 'sh' string (default $SHELL or "sh", Win32: "cmd.exe")
- global
- Name of the shell to use for ! and :! commands. When changing the
+
+
+
+shell
+
+string (default $SHELL or "sh", Win32: "cmd.exe")
+
+global
+
+Name of the shell to use for ! and :! commands. When changing the
  value also check these options: 'shellpipe', 'shellslash'
  'shellredir', 'shellquote', 'shellxquote' and 'shellcmdflag'.
  It is allowed to give an argument to the command, e.g. "csh -f".
@@ -301,15 +370,15 @@ setlocal scrolloff=-1
  "def", '"abc def"' runs shell named "abc def" with no additional
  arguments (here and below: additional means “additional to
  'shellcmdflag'”).
- 2. Quotes in option may be present in any position and any number:
+ 1. Quotes in option may be present in any position and any number:
  '"abc"', '"a"bc', 'a"b"c', 'ab"c"' and '"a"b"c"' are all equivalent
  to just "abc".
- 3. Inside quotes backslash preceding backslash means one backslash.
+ 1. Inside quotes backslash preceding backslash means one backslash.
  Backslash preceding quote means one quote. Backslash preceding
  anything else means backslash and next character literally:
  '"a\\b"' is the same as "a\b", '"a\\"b"' runs shell named literally
  'a"b', '"a\b"' is the same as "a\b" again.
- 4. Outside of quotes backslash always means itself, it cannot be used
+ 1. Outside of quotes backslash always means itself, it cannot be used
  to escape quote: 'a\"b"' is the same as "a\b".
  Note that such processing is done after :set did its own round of
  unescaping, so to keep yourself sane use :let-& like shown above.
@@ -322,10 +391,16 @@ let &shellpipe = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
 set shellquote= shellxquote=
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shellcmdflag' 'shcf'
-'shellcmdflag' 'shcf' string (default: "-c"; Windows: "/s /c")
- global
- Flag passed to the shell to execute "!" and ":!" commands; e.g.,
+
+
+
+shellcmdflag
+
+string (default: "-c"; Windows: "/s /c")
+
+global
+
+Flag passed to the shell to execute "!" and ":!" commands; e.g.,
  bash.exe -c ls or cmd.exe /s /c "dir". For MS-Windows, the
  default is set according to the value of 'shell', to reduce the need
  to set this option by the user.
@@ -336,10 +411,16 @@ set shellquote= shellxquote=
  multiple arguments.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shellpipe' 'sp'
-'shellpipe' 'sp' string (default ">", "| tee", "|& tee" or "2>&1| tee")
- global
- String to be used to put the output of the ":make" command in the
+
+
+
+shellpipe
+
+string (default ">", "| tee", "|& tee" or "2>&1| tee")
+
+global
+
+String to be used to put the output of the ":make" command in the
  error file. See also :make_makeprg. See option-backslash about
  including spaces and backslashes.
  The name of the temporary file can be represented by "%s" if necessary
@@ -367,11 +448,17 @@ set shellquote= shellxquote=
  become obsolete (at least for Unix).
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shellquote' 'shq'
-'shellquote' 'shq' string (default: ""; Windows, when 'shell'
+
+
+
+shellquote
+
+string (default: ""; Windows, when 'shell'
  contains "sh" somewhere: "\"")
- global
- Quoting character(s), put around the command passed to the shell, for
+
+global
+
+Quoting character(s), put around the command passed to the shell, for
  the "!" and ":!" commands. The redirection is kept outside of the
  quoting. See 'shellxquote' to include the redirection. It's
  probably not useful to set both options.
@@ -382,10 +469,16 @@ set shellquote= shellxquote=
  user.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shellredir' 'srr'
-'shellredir' 'srr' string (default ">", ">&" or ">%s 2>&1")
- global
- String to be used to put the output of a filter command in a temporary
+
+
+
+shellredir
+
+string (default ">", ">&" or ">%s 2>&1")
+
+global
+
+String to be used to put the output of a filter command in a temporary
  file. See also :!. See option-backslash about including spaces
  and backslashes.
  The name of the temporary file can be represented by "%s" if necessary
@@ -406,11 +499,17 @@ set shellquote= shellxquote=
  become obsolete (at least for Unix).
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shellslash' 'ssl' 'noshellslash' 'nossl'
-'shellslash' 'ssl' boolean (default off)
- global
+
+
+
+shellslash
+
+boolean (default off)
+
+global
  {only for MS-Windows}
- When set, a forward slash is used when expanding file names. This is
+
+When set, a forward slash is used when expanding file names. This is
  useful when a Unix-like shell is used instead of cmd.exe. Backward
  slashes can still be typed, but they are changed to forward slashes by
  Vim.
@@ -421,10 +520,16 @@ set shellquote= shellxquote=
  separator. To test if this is so use:
 if exists('+shellslash')
  Also see 'completeslash'.
- 'shelltemp' 'stmp' 'noshelltemp' 'nostmp'
-'shelltemp' 'stmp' boolean (default on)
- global
- When on, use temp files for shell commands. When off use a pipe.
+
+
+
+shelltemp
+
+boolean (default on)
+
+global
+
+When on, use temp files for shell commands. When off use a pipe.
  When using a pipe is not possible temp files are used anyway.
  The advantage of using a pipe is that nobody can read the temp file
  and the 'shell' command does not need to support redirection.
@@ -434,16 +539,28 @@ if exists('+shellslash')
  FilterWritePost autocommands event are not triggered when
  'shelltemp' is off.
  system() does not respect this option, it always uses pipes.
- 'shellxescape' 'sxe'
-'shellxescape' 'sxe' string (default: "")
- global
- When 'shellxquote' is set to "(" then the characters listed in this
+
+
+
+shellxescape
+
+string (default: "")
+
+global
+
+When 'shellxquote' is set to "(" then the characters listed in this
  option will be escaped with a '^' character. This makes it possible
  to execute most external commands with cmd.exe.
- 'shellxquote' 'sxq'
-'shellxquote' 'sxq' string (default: "", Windows: "\"")
- global
- Quoting character(s), put around the command passed to the shell, for
+
+
+
+shellxquote
+
+string (default: "", Windows: "\"")
+
+global
+
+Quoting character(s), put around the command passed to the shell, for
  the "!" and ":!" commands. Includes the redirection. See
  'shellquote' to exclude the redirection. It's probably not useful
  to set both options.
@@ -452,23 +569,41 @@ if exists('+shellslash')
  When the value is '(' then also see 'shellxescape'.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'shiftround' 'sr' 'noshiftround' 'nosr'
-'shiftround' 'sr' boolean (default off)
- global
- Round indent to multiple of 'shiftwidth'. Applies to > and <
+
+
+
+shiftround
+
+boolean (default off)
+
+global
+
+Round indent to multiple of 'shiftwidth'. Applies to > and <
  commands. CTRL-T and CTRL-D in Insert mode always round the indent to
  a multiple of 'shiftwidth' (this is Vi compatible).
- 'shiftwidth' 'sw'
-'shiftwidth' 'sw' number (default 8)
- local to buffer
- Number of spaces to use for each step of (auto)indent. Used for
+
+
+
+shiftwidth
+
+number (default 8)
+
+local to buffer
+
+Number of spaces to use for each step of (auto)indent. Used for
  'cindent', >>, <<, etc.
  When zero the 'ts' value will be used. Use the shiftwidth()
  function to get the effective shiftwidth value.
- 'shortmess' 'shm'
-'shortmess' 'shm' string (default "filnxtToOCF")
- global
- This option helps to avoid all the hit-enter prompts caused by file
+
+
+
+shortmess
+
+string (default "filnxtToOCF")
+
+global
+
+This option helps to avoid all the hit-enter prompts caused by file
  messages, for example with CTRL-G, and to avoid some other messages.
  It is a list of flags:
  flag meaning when present
@@ -522,10 +657,16 @@ if exists('+shellslash')
   shm= No abbreviation of message.
   shm=a Abbreviation, but no loss of information.
   shm=at Abbreviation, and truncate message when necessary.
- 'showbreak' 'sbr' E595
-'showbreak' 'sbr' string (default "")
- global or local to window global-local
- String to put at the start of lines that have been wrapped. Useful
+
+
+
+showbreak
+
+string (default "")
+
+global or local to window global-local
+
+String to put at the start of lines that have been wrapped. Useful
  values are "> " or "+++ ":
 :set showbreak=>\
  Note the backslash to escape the trailing space. It's easier like
@@ -541,19 +682,31 @@ if exists('+shellslash')
  A window-local value overrules a global value. If the global value is
  set and you want no value in the current window use NONE:
 :setlocal showbreak=NONE
- 'showcmd' 'sc' 'noshowcmd' 'nosc'
-'showcmd' 'sc' boolean (default: on)
- global
- Show (partial) command in the last line of the screen. Set this
+
+
+
+showcmd
+
+boolean (default: on)
+
+global
+
+Show (partial) command in the last line of the screen. Set this
  option off if your terminal is slow.
  In Visual mode the size of the selected area is shown:
 When selecting characters within a line, the number of characters. If the number of bytes is different it is also displayed: "2-6" means two characters and six bytes.
 When selecting more than one line, the number of lines.
 When selecting a block, the size in screen characters: {lines}x{columns}. This information can be displayed in an alternative location using the 'showcmdloc' option, useful when 'cmdheight' is 0.
- 'showcmdloc' 'sloc'
-'showcmdloc' 'sloc' string (default "last")
- global
- This option can be used to display the (partially) entered command in
+
+
+
+showcmdloc
+
+string (default "last")
+
+global
+
+This option can be used to display the (partially) entered command in
  another location. Possible values are:
  last Last line of the screen (default).
  statusline Status line of the current window.
@@ -564,10 +717,16 @@ When selecting a block, the size in screen characters: {lines}x{columns}. This i
  The %S 'statusline' item can be used in 'statusline' or 'tabline' to
  place the text. Without a custom 'statusline' or 'tabline' it will be
  displayed in a convenient location.
- 'showfulltag' 'sft' 'noshowfulltag' 'nosft'
-'showfulltag' 'sft' boolean (default off)
- global
- When completing a word in insert mode (see ins-completion) from the
+
+
+
+showfulltag
+
+boolean (default off)
+
+global
+
+When completing a word in insert mode (see ins-completion) from the
  tags file, show both the tag name and a tidied-up form of the search
  pattern (if there is one) as possible matches. Thus, if you have
  matched a C function, you can see a template for what arguments are
@@ -575,10 +734,16 @@ When selecting a block, the size in screen characters: {lines}x{columns}. This i
  Note that this doesn't work well together with having "longest" in
  'completeopt', because the completion from the search pattern may not
  match the typed text.
- 'showmatch' 'sm' 'noshowmatch' 'nosm'
-'showmatch' 'sm' boolean (default off)
- global
- When a bracket is inserted, briefly jump to the matching one. The
+
+
+
+showmatch
+
+boolean (default off)
+
+global
+
+When a bracket is inserted, briefly jump to the matching one. The
  jump is only done if the match can be seen on the screen. The time to
  show the match can be set with 'matchtime'.
  A Beep is given if there is no match (no matter if the match can be
@@ -593,16 +758,28 @@ When selecting a block, the size in screen characters: {lines}x{columns}. This i
  Also see the matchparen plugin for highlighting the match when moving
  around pi_paren.txt.
  Note: Use of the short form is rated PG.
- 'showmode' 'smd' 'noshowmode' 'nosmd'
-'showmode' 'smd' boolean (default: on)
- global
- If in Insert, Replace or Visual mode put a message on the last line.
+
+
+
+showmode
+
+boolean (default: on)
+
+global
+
+If in Insert, Replace or Visual mode put a message on the last line.
  The hl-ModeMsg highlight group determines the highlighting.
  The option has no effect when 'cmdheight' is zero.
- 'showtabline' 'stal'
-'showtabline' 'stal' number (default 1)
- global
- The value of this option specifies when the line with tab page labels
+
+
+
+showtabline
+
+number (default 1)
+
+global
+
+The value of this option specifies when the line with tab page labels
  will be displayed:
  0: never
  1: only if there are at least two tab pages
@@ -610,18 +787,30 @@ When selecting a block, the size in screen characters: {lines}x{columns}. This i
  This is both for the GUI and non-GUI implementation of the tab pages
  line.
  See tab-page for more information about tab pages.
- 'sidescroll' 'ss'
-'sidescroll' 'ss' number (default 1)
- global
- The minimal number of columns to scroll horizontally. Used only when
+
+
+
+sidescroll
+
+number (default 1)
+
+global
+
+The minimal number of columns to scroll horizontally. Used only when
  the 'wrap' option is off and the cursor is moved off of the screen.
  When it is zero the cursor will be put in the middle of the screen.
  When using a slow terminal set it to a large number or 0. Not used
  for "zh" and "zl" commands.
- 'sidescrolloff' 'siso'
-'sidescrolloff' 'siso' number (default 0)
- global or local to window global-local
- The minimal number of screen columns to keep to the left and to the
+
+
+
+sidescrolloff
+
+number (default 0)
+
+global or local to window global-local
+
+The minimal number of screen columns to keep to the left and to the
  right of the cursor if 'nowrap' is set. Setting this option to a
  value greater than 0 while having 'sidescroll' also at a non-zero
  value makes some context visible in the line you are scrolling in
@@ -638,10 +827,16 @@ setlocal sidescrolloff=-1
  onto the "extends" character:
 :set nowrap sidescroll=1 listchars=extends:>,precedes:<
 :set sidescrolloff=1
- 'signcolumn' 'scl'
-'signcolumn' 'scl' string (default "auto")
- local to window
- When and how to draw the signcolumn. Valid values are:
+
+
+
+signcolumn
+
+string (default "auto")
+
+local to window
+
+When and how to draw the signcolumn. Valid values are:
  "auto" only when there is a sign to display
  "auto:[1-9]" resize to accommodate multiple signs up to the
   given number (maximum 9), e.g. "auto:4"
@@ -662,19 +857,31 @@ setlocal sidescrolloff=-1
  in contrast to the default Vim behavior of keeping and grouping them.
  This is done in order for the signcolumn appearance not appear weird
  during line deletion.
- 'smartcase' 'scs' 'nosmartcase' 'noscs'
-'smartcase' 'scs' boolean (default off)
- global
- Override the 'ignorecase' option if the search pattern contains upper
+
+
+
+smartcase
+
+boolean (default off)
+
+global
+
+Override the 'ignorecase' option if the search pattern contains upper
  case characters. Only used when the search pattern is typed and
  'ignorecase' option is on. Used for the commands "/", "?", "n", "N",
  ":g" and ":s". Not used for "*", "#", "gd", tag search, etc. After
  "*" and "#" you can make 'smartcase' used by doing a "/" command,
  recalling the search pattern from history and hitting <Enter>.
- 'smartindent' 'si' 'nosmartindent' 'nosi'
-'smartindent' 'si' boolean (default off)
- local to buffer
- Do smart autoindenting when starting a new line. Works for C-like
+
+
+
+smartindent
+
+boolean (default off)
+
+local to buffer
+
+Do smart autoindenting when starting a new line. Works for C-like
  programs, but can also be used for other languages. 'cindent' does
  something like this, works better in most cases, but is more strict,
  see C-indenting. When 'cindent' is on or 'indentexpr' is set,
@@ -685,10 +892,16 @@ setlocal sidescrolloff=-1
 After a line ending in "{".
 After a line starting with a keyword from 'cinwords'.
 Before a line starting with "}" (only with the "O" command). When typing '}' as the first character in a new line, that line is given the same indent as the matching "{". When typing '#' as the first character in a new line, the indent for that line is removed, the '#' is put in the first column. The indent is restored for the next line. If you don't want this, use this mapping: ":inoremap # X^H#", where ^H is entered with CTRL-V CTRL-H. When using the ">>" command, lines starting with '#' are not shifted right.
- 'smarttab' 'sta' 'nosmarttab' 'nosta'
-'smarttab' 'sta' boolean (default on)
- global
- When on, a <Tab> in front of a line inserts blanks according to
+
+
+
+smarttab
+
+boolean (default on)
+
+global
+
+When on, a <Tab> in front of a line inserts blanks according to
  'shiftwidth'. 'tabstop' or 'softtabstop' is used in other places. A
  <BS> will delete a 'shiftwidth' worth of space at the start of the
  line.
@@ -698,19 +911,31 @@ Before a line starting with "}" (only with the "O" command). When typing '}' as 
  What gets inserted (a <Tab> or spaces) depends on the 'expandtab'
  option. Also see ins-expandtab. When 'expandtab' is not set, the
  number of spaces is minimized by using <Tab>s.
- 'smoothscroll' 'sms' 'nosmoothscroll' 'nosms'
-'smoothscroll' 'sms' boolean (default off)
- local to window
- Scrolling works with screen lines. When 'wrap' is set and the first
+
+
+
+smoothscroll
+
+boolean (default off)
+
+local to window
+
+Scrolling works with screen lines. When 'wrap' is set and the first
  line in the window wraps part of it may not be visible, as if it is
  above the window. "<<<" is displayed at the start of the first line,
  highlighted with hl-NonText.
  NOTE: only partly implemented, currently works with CTRL-E, CTRL-Y
  and scrolling with the mouse.
- 'softtabstop' 'sts'
-'softtabstop' 'sts' number (default 0)
- local to buffer
- Number of spaces that a <Tab> counts for while performing editing
+
+
+
+softtabstop
+
+number (default 0)
+
+local to buffer
+
+Number of spaces that a <Tab> counts for while performing editing
  operations, like inserting a <Tab> or using <BS>. It "feels" like
  <Tab>s are being inserted, while in fact a mix of spaces and <Tab>s is
  used. This is useful to keep the 'ts' setting at its standard value
@@ -724,15 +949,27 @@ Before a line starting with "}" (only with the "O" command). When typing '}' as 
  set.
  The value of 'softtabstop' will be ignored if 'varsofttabstop' is set
  to anything other than an empty string.
- 'spell' 'nospell'
-'spell' boolean (default off)
- local to window
- When on spell checking will be done. See spell.
+
+
+
+spell
+
+boolean (default off)
+
+local to window
+
+When on spell checking will be done. See spell.
  The languages are specified with 'spelllang'.
- 'spellcapcheck' 'spc'
-'spellcapcheck' 'spc' string (default "[.?!]\_[\])'" \t]\+")
- local to buffer
- Pattern to locate the end of a sentence. The following word will be
+
+
+
+spellcapcheck
+
+string (default "[.?!]\_[\])'" \t]\+")
+
+local to buffer
+
+Pattern to locate the end of a sentence. The following word will be
  checked to start with a capital letter. If not then it is highlighted
  with SpellCap hl-SpellCap (unless the word is also badly spelled).
  When this check is not wanted make this option empty.
@@ -741,10 +978,16 @@ Before a line starting with "}" (only with the "O" command). When typing '}' as 
  including spaces and backslashes.
  To set this option automatically depending on the language, see
  set-spc-auto.
- 'spellfile' 'spf'
-'spellfile' 'spf' string (default empty)
- local to buffer
- Name of the word list file where words are added for the zg and zw
+
+
+
+spellfile
+
+string (default empty)
+
+local to buffer
+
+Name of the word list file where words are added for the zg and zw
  commands. It must end in ".{encoding}.add". You need to include the
  path, otherwise the file is placed in the current directory.
  The path may include characters from 'isfname', space, comma and '@'.
@@ -765,10 +1008,16 @@ Before a line starting with "}" (only with the "O" command). When typing '}' as 
  without region name will be found.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'spelllang' 'spl'
-'spelllang' 'spl' string (default "en")
- local to buffer
- A comma-separated list of word list names. When the 'spell' option is
+
+
+
+spelllang
+
+string (default "en")
+
+local to buffer
+
+A comma-separated list of word list names. When the 'spell' option is
  on spellchecking will be done for these languages. Example:
 set spelllang=en_us,nl,medical
  This means US English, Dutch and medical words are recognized. Words
@@ -802,10 +1051,16 @@ set spelllang=en_us,nl,medical
  "spell/LANG.vim" in 'runtimepath'. "LANG" is the value of 'spelllang'
  up to the first character that is not an ASCII letter or number and
  not a dash. Also see set-spc-auto.
- 'spelloptions' 'spo'
-'spelloptions' 'spo' string (default "")
- local to buffer
- A comma-separated list of options for spell checking:
+
+
+
+spelloptions
+
+string (default "")
+
+local to buffer
+
+A comma-separated list of options for spell checking:
  camel When a word is CamelCased, assume "Cased" is a
  separate word: every upper-case character in a word
  that comes after a lower case character indicates the
@@ -814,10 +1069,16 @@ set spelllang=en_us,nl,medical
  or when extmarks are set within the buffer. Only
  designated regions of the buffer are spellchecked in
  this case.
- 'spellsuggest' 'sps'
-'spellsuggest' 'sps' string (default "best")
- global
- Methods used for spelling suggestions. Both for the z= command and
+
+
+
+spellsuggest
+
+string (default "best")
+
+global
+
+Methods used for spelling suggestions. Both for the z= command and
  the spellsuggest() function. This is a comma-separated list of
  items:
  best Internal method that works best for English. Finds
@@ -871,15 +1132,27 @@ set spelllang=en_us,nl,medical
 :set sps=file:~/.config/nvim/sugg,best,expr:MySuggest()
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'splitbelow' 'sb' 'nosplitbelow' 'nosb'
-'splitbelow' 'sb' boolean (default off)
- global
- When on, splitting a window will put the new window below the current
+
+
+
+splitbelow
+
+boolean (default off)
+
+global
+
+When on, splitting a window will put the new window below the current
  one. :split
- 'splitkeep' 'spk'
-'splitkeep' 'spk' string (default "cursor")
- global
- The value of this option determines the scroll behavior when opening,
+
+
+
+splitkeep
+
+string (default "cursor")
+
+global
+
+The value of this option determines the scroll behavior when opening,
  closing or resizing horizontal splits.
  Possible values are:
  cursor Keep the same relative cursor position.
@@ -889,15 +1162,27 @@ set spelllang=en_us,nl,medical
  changed when necessary. In this case, the jumplist will be populated
  with the previous cursor position. For "screen", the text cannot always
  be kept on the same screen line when 'wrap' is enabled.
- 'splitright' 'spr' 'nosplitright' 'nospr'
-'splitright' 'spr' boolean (default off)
- global
- When on, splitting a window will put the new window right of the
+
+
+
+splitright
+
+boolean (default off)
+
+global
+
+When on, splitting a window will put the new window right of the
  current one. :vsplit
- 'startofline' 'sol' 'nostartofline' 'nosol'
-'startofline' 'sol' boolean (default off)
- global
- When "on" the commands listed below move the cursor to the first
+
+
+
+startofline
+
+boolean (default off)
+
+global
+
+When "on" the commands listed below move the cursor to the first
  non-blank of the line. When off the cursor is kept in the same column
  (if possible). This applies to the commands:
 CTRL-D, CTRL-U, CTRL-B, CTRL-F, "G", "H", "M", "L", "gg"
@@ -905,10 +1190,16 @@ CTRL-D, CTRL-U, CTRL-B, CTRL-F, "G", "H", "M", "L", "gg"
 "%" with a count
 buffer changing commands (CTRL-^, :bnext, :bNext, etc.)
 Ex commands that only have a line number, e.g., ":25" or ":+". In case of buffer changing commands the cursor is placed at the column where it was the last time the buffer was edited.
- 'statuscolumn' 'stc'
-'statuscolumn' 'stc' string (default: empty)
- local to window
- EXPERIMENTAL
+
+
+
+statuscolumn
+
+string (default: empty)
+
+local to window
+
+EXPERIMENTAL
  When non-empty, this option determines the content of the area to the
  side of a window, normally containing the fold, sign and number columns.
  The format of this option is like that of 'statusline'.
@@ -947,10 +1238,16 @@ Ex commands that only have a line number, e.g., ":25" or ":+". In case of buffer
  '%#LineNr#%{&rnu&&!(v:lnum%2)?"\ ".v:relnum:""}'
  WARNING: this expression is evaluated for each screen line so defining
  an expensive expression can negatively affect render performance.
- 'statusline' 'stl' E540 E542
-'statusline' 'stl' string (default empty)
- global or local to window global-local
- When non-empty, this option determines the content of the status line.
+
+
+
+statusline
+
+string (default empty)
+
+global or local to window global-local
+
+When non-empty, this option determines the content of the status line.
  Also see status-line.
  The option consists of printf style '%' items interspersed with
  normal text. Each status line item is of the form:
@@ -1065,7 +1362,7 @@ endfunc
  being only "l", "r" or "m": any other non-empty string value
  that contains only ASCII lower case letters may be expected
  for other mouse buttons
- 4. modifiers pressed: string which contains "s" if shift
+ 1. modifiers pressed: string which contains "s" if shift
  modifier was pressed, "c" for control, "a" for alt and "m"
  for meta; currently if modifier is not pressed string
  contains space instead, but one should not rely on presence
@@ -1139,10 +1436,16 @@ endfunc
 :function VarExists(var, val)
 : if exists(a:var) | return a:val | else | return '' | endif
 :endfunction
- 'suffixes' 'su'
-'suffixes' 'su' string (default ".bak,~,.o,.h,.info,.swp,.obj")
- global
- Files with these suffixes get a lower priority when multiple files
+
+
+
+suffixes
+
+string (default ".bak,~,.o,.h,.info,.swp,.obj")
+
+global
+
+Files with these suffixes get a lower priority when multiple files
  match a wildcard. See suffixes. Commas can be used to separate the
  suffixes. Spaces after the comma are ignored. A dot is also seen as
  the start of a suffix. To avoid a dot or comma being recognized as a
@@ -1152,16 +1455,28 @@ endfunc
  The use of :set+= and :set-= is preferred when adding or removing
  suffixes from the list. This avoids problems when a future version
  uses another default.
- 'suffixesadd' 'sua'
-'suffixesadd' 'sua' string (default "")
- local to buffer
- Comma-separated list of suffixes, which are used when searching for a
+
+
+
+suffixesadd
+
+string (default "")
+
+local to buffer
+
+Comma-separated list of suffixes, which are used when searching for a
  file for the "gf", "[I", etc. commands. Example:
 :set suffixesadd=.java
- 'swapfile' 'swf' 'noswapfile' 'noswf'
-'swapfile' 'swf' boolean (default on)
- local to buffer
- Use a swapfile for the buffer. This option can be reset when a
+
+
+
+swapfile
+
+boolean (default on)
+
+local to buffer
+
+Use a swapfile for the buffer. This option can be reset when a
  swapfile is not wanted for a specific buffer. For example, with
  confidential information that even root must not be able to access.
  Careful: All text will be in memory:
@@ -1169,28 +1484,46 @@ Don't use this for big files.
 Recovery will be impossible! A swapfile will only be present when 'updatecount' is non-zero and 'swapfile' is set. When 'swapfile' is reset, the swap file for the current buffer is immediately deleted. When 'swapfile' is set, and 'updatecount' is non-zero, a swap file is immediately created. Also see swap-file. If you want to open a new buffer without creating a swap file for it, use the :noswapfile modifier. See 'directory' for where the swap file is created.
  This option is used together with 'bufhidden' and 'buftype' to
  specify special kinds of buffers. See special-buffers.
- 'switchbuf' 'swb'
-'switchbuf' 'swb' string (default "uselast")
- global
- This option controls the behavior when switching between buffers.
+
+
+
+switchbuf
+
+string (default "uselast")
+
+global
+
+This option controls the behavior when switching between buffers.
  This option is checked, when
 jumping to errors with the quickfix commands (:cc, :cn, :cp, etc.)
 jumping to a tag using the :stag command.
 opening a file using the CTRL-W_f or CTRL-W_F command.
 jumping to a buffer using a buffer split command (e.g. :sbuffer, :sbnext, or :sbrewind). Possible values (comma-separated list): useopen If included, jump to the first open window in the current tab page that contains the specified buffer (if there is one). Otherwise: Do not examine other windows. usetab Like "useopen", but also consider windows in other tab pages. split If included, split the current window before loading a buffer for a quickfix command that display errors. Otherwise: do not split, use current window (when used in the quickfix window: the previously used window or split if there is no other window). vsplit Just like "split" but split vertically. newtab Like "split", but open a new tab page. Overrules "split" when both are present. uselast If included, jump to the previously used window when jumping to errors with quickfix commands.
- 'synmaxcol' 'smc'
-'synmaxcol' 'smc' number (default 3000)
- local to buffer
- Maximum column in which to search for syntax items. In long lines the
+
+
+
+synmaxcol
+
+number (default 3000)
+
+local to buffer
+
+Maximum column in which to search for syntax items. In long lines the
  text after this column is not highlighted and following lines may not
  be highlighted correctly, because the syntax state is cleared.
  This helps to avoid very slow redrawing for an XML file that is one
  long line.
  Set to zero to remove the limit.
- 'syntax' 'syn'
-'syntax' 'syn' string (default empty)
- local to buffer
- When this option is set, the syntax with this name is loaded, unless
+
+
+
+syntax
+
+string (default empty)
+
+local to buffer
+
+When this option is set, the syntax with this name is loaded, unless
  syntax highlighting has been switched off with ":syntax off".
  Otherwise this option does not always reflect the current syntax (the
  b:current_syntax variable does).

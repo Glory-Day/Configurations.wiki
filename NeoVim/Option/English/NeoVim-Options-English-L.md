@@ -1,5 +1,8 @@
-'langmap' 'lmap' string (default "")
- global
+langmap
+
+string (default "")
+
+global
  This option allows switching your keyboard into a special language
  mode. When you are typing text in Insert mode the characters are
  inserted directly. When in Normal mode the 'langmap' option takes
@@ -20,7 +23,7 @@
  part can be in one of two forms:
  1. A list of pairs. Each pair is a "from" character immediately
   followed by the "to" character. Examples: "aA", "aAbBcC".
- 2. A list of "from" characters, a semi-colon and a list of "to"
+ 1. A list of "from" characters, a semi-colon and a list of "to"
   characters. Example: "abc;ABC"
  Example: "aA,fgh;FGH,cCdDeE"
  Special characters need to be preceded with a backslash. These are
@@ -36,10 +39,16 @@
  this option.  Note that this option can be changed at any time
  allowing to switch between mappings for different languages/encodings.
  Use a mapping to avoid having to type it each time!
- 'langmenu' 'lm'
-'langmenu' 'lm' string (default "")
- global
- Language to use for menu translation. Tells which file is loaded
+
+
+
+langmenu
+
+string (default "")
+
+global
+
+Language to use for menu translation. Tells which file is loaded
  from the "lang" directory in 'runtimepath':
 "lang/menu_" .. &langmenu .. ".vim"
  (without the spaces). For example, to always use the Dutch menus, no
@@ -57,16 +66,27 @@
 :set langmenu=de_DE.ISO_8859-1
 :source $VIMRUNTIME/menu.vim
  Warning: This deletes all menus that you defined yourself!
- 'langremap' 'lrm' 'nolangremap' 'nolrm'
-'langremap' 'lrm' boolean (default off)
- global
- When off, setting 'langmap' does not apply to characters resulting from
+
+
+langremap
+
+boolean (default off)
+
+global
+
+When off, setting 'langmap' does not apply to characters resulting from
  a mapping. If setting 'langmap' disables some of your mappings, make
  sure this option is off.
- 'laststatus' 'ls'
-'laststatus' 'ls' number (default 2)
- global
- The value of this option influences when the last window will have a
+
+
+
+laststatus
+
+number (default 2)
+
+global
+
+The value of this option influences when the last window will have a
  status line:
  0: never
  1: only if there are at least two windows
@@ -74,20 +94,32 @@
  3: always and ONLY the last window
  The screen looks nicer with a status line if you have several
  windows, but it takes another screen line. status-line
- 'lazyredraw' 'lz' 'nolazyredraw' 'nolz'
-'lazyredraw' 'lz' boolean (default off)
- global
- When this option is set, the screen will not be redrawn while
+
+
+
+lazyredraw
+
+boolean (default off)
+
+global
+
+When this option is set, the screen will not be redrawn while
  executing macros, registers and other commands that have not been
  typed. Also, updating the window title is postponed. To force an
  update use :redraw.
  This may occasionally cause display errors. It is only meant to be set
  temporarily when performing an operation where redrawing may cause
  flickering or cause a slow down.
- 'linebreak' 'lbr' 'nolinebreak' 'nolbr'
-'linebreak' 'lbr' boolean (default off)
- local to window
- If on, Vim will wrap long lines at a character in 'breakat' rather
+
+
+
+linebreak
+
+boolean (default off)
+
+local to window
+
+If on, Vim will wrap long lines at a character in 'breakat' rather
  than at the last character that fits on the screen. Unlike
  'wrapmargin' and 'textwidth', this does not insert <EOL>s in the file,
  it only affects the way the file is displayed, not its contents.
@@ -96,10 +128,16 @@
  is not used when the 'wrap' option is off.
  Note that <Tab> characters after an <EOL> are mostly not displayed
  with the right amount of white space.
- 'lines' E593
-'lines' number (default 24 or terminal height)
- global
- Number of lines of the Vim window.
+
+
+
+lines
+
+number (default 24 or terminal height)
+
+global
+
+Number of lines of the Vim window.
  Normally you don't need to set this. It is done automatically by the
  terminal initialization code.
  When Vim is running in the GUI or in a resizable window, setting this
@@ -109,21 +147,32 @@
  use this command to get the tallest window possible:
 :set lines=999
  Minimum value is 2, maximum value is 1000.
- 'linespace' 'lsp'
-'linespace' 'lsp' number (default 0)
- global
- {only in the GUI}
- Number of pixel lines inserted between characters. Useful if the font
+
+
+
+linespace
+
+number (default 0)
+
+global {only in the GUI}
+
+Number of pixel lines inserted between characters. Useful if the font
  uses the full character cell height, making lines touch each other.
  When non-zero there is room for underlining.
  With some fonts there can be too much room between lines (to have
  space for ascents and descents). Then it makes sense to set
  'linespace' to a negative value. This may cause display problems
  though!
- 'lisp' 'nolisp'
-'lisp' boolean (default off)
- local to buffer
- Lisp mode: When <Enter> is typed in insert mode set the indent for
+
+
+
+lisp
+
+boolean (default off)
+
+local to buffer
+
+Lisp mode: When <Enter> is typed in insert mode set the indent for
  the next line to Lisp standards (well, sort of). Also happens with
  "cc" or "S". 'autoindent' must also be on for this to work. The 'p'
  flag in 'cpoptions' changes the method of indenting: Vi compatible or
@@ -131,25 +180,43 @@
  The '-' character is included in keyword characters. Redefines the
  "=" operator to use this same indentation algorithm rather than
  calling an external program if 'equalprg' is empty.
- 'lispoptions' 'lop'
-'lispoptions' 'lop' string (default "")
- local to buffer
- Comma-separated list of items that influence the Lisp indenting when
+
+
+
+lispoptions
+
+string (default "")
+
+local to buffer
+
+Comma-separated list of items that influence the Lisp indenting when
  enabled with the 'lisp' option. Currently only one item is
  supported:
  expr:1 use 'indentexpr' for Lisp indenting when it is set
  expr:0 do not use 'indentexpr' for Lisp indenting (default)
  Note that when using 'indentexpr' the = operator indents all the
  lines, otherwise the first line is not indented (Vi-compatible).
- 'lispwords' 'lw'
-'lispwords' 'lw' string (default is very long)
- global or local to buffer global-local
- Comma-separated list of words that influence the Lisp indenting when
+
+
+
+lispwords
+
+string (default is very long)
+
+global or local to buffer global-local
+
+Comma-separated list of words that influence the Lisp indenting when
  enabled with the 'lisp' option.
- 'list' 'nolist'
-'list' boolean (default off)
- local to window
- List mode: By default, show tabs as ">", trailing spaces as "-", and
+
+
+
+list
+
+boolean (default off)
+
+local to window
+
+List mode: By default, show tabs as ">", trailing spaces as "-", and
  non-breakable space characters as "+". Useful to see the difference
  between tabs and spaces and for trailing blanks. Further changed by
  the 'listchars' option.
@@ -160,10 +227,16 @@
  Note that list mode will also affect formatting (set with 'textwidth'
  or 'wrapmargin') when 'cpoptions' includes 'L'. See 'listchars' for
  changing the way tabs are displayed.
- 'listchars' 'lcs'
-'listchars' 'lcs' string (default: "tab:> ,trail:-,nbsp:+")
- global or local to window global-local
- Strings to use in 'list' mode and for the :list command. It is a
+
+
+
+listchars
+
+string (default: "tab:> ,trail:-,nbsp:+")
+
+global or local to window global-local
+
+Strings to use in 'list' mode and for the :list command. It is a
  comma-separated list of string settings.
  lcs-eol
   eol:c Character to show at the end of each line. When
@@ -249,10 +322,16 @@ set listchars=eol:\\U000021b5
  hl-NonText highlighting will be used for "eol", "extends" and
  "precedes". hl-Whitespace for "nbsp", "space", "tab", "multispace",
  "lead" and "trail".
- 'lpl' 'nolpl' 'loadplugins' 'noloadplugins'
-'loadplugins' 'lpl' boolean (default on)
- global
- When on the plugin scripts are loaded when starting up load-plugins.
+
+
+
+loadplugins
+
+boolean (default on)
+
+global
+
+When on the plugin scripts are loaded when starting up load-plugins.
  This option can be reset in your vimrc file to disable the loading
  of plugins.
  Note that using the "-u NONE" and "--noplugin" command line arguments

@@ -1,6 +1,10 @@
-'tabline' 'tal' string (default empty)
- global
- When non-empty, this option determines the content of the tab pages
+tabline
+
+string (default empty)
+
+global
+
+When non-empty, this option determines the content of the tab pages
  line at the top of the Vim window. When empty Vim will use a default
  tab pages line. See setting-tabline for more info.
  The tab pages line only appears as specified with the 'showtabline'
@@ -16,15 +20,27 @@
  This option cannot be set in a modeline when 'modelineexpr' is off.
  Keep in mind that only one of the tab pages is the current one, others
  are invisible and you can't jump to their windows.
- 'tabpagemax' 'tpm'
-'tabpagemax' 'tpm' number (default 50)
- global
- Maximum number of tab pages to be opened by the -p command line
+
+
+
+tabpagemax
+
+number (default 50)
+
+global
+
+Maximum number of tab pages to be opened by the -p command line
  argument or the ":tab all" command. tabpage
- 'tabstop' 'ts'
-'tabstop' 'ts' number (default 8)
- local to buffer
- Number of spaces that a <Tab> in the file counts for. Also see
+
+
+
+tabstop
+
+number (default 8)
+
+local to buffer
+
+Number of spaces that a <Tab> in the file counts for. Also see
  the :retab command, and the 'softtabstop' option.
  Note: Setting 'tabstop' to any other value than 8 can make your file
  appear wrong in many places.
@@ -34,13 +50,13 @@
  (or 3 or whatever you prefer) and use 'noexpandtab'. Then Vim
  will use a mix of tabs and spaces, but typing <Tab> and <BS> will
  behave like a tab appears every 4 (or 3) characters.
- 2. Set 'tabstop' and 'shiftwidth' to whatever you prefer and use
+ 1. Set 'tabstop' and 'shiftwidth' to whatever you prefer and use
  'expandtab'. This way you will always insert spaces. The
  formatting will never be messed up when 'tabstop' is changed.
- 3. Set 'tabstop' and 'shiftwidth' to whatever you prefer and use a
+ 1. Set 'tabstop' and 'shiftwidth' to whatever you prefer and use a
  modeline to set these values when editing the file again. Only
  works when using Vim to edit the file.
- 4. Always set 'tabstop' and 'shiftwidth' to the same value, and
+ 1. Always set 'tabstop' and 'shiftwidth' to the same value, and
  'noexpandtab'. This should then work (for initial indents only)
  for any tabstop setting that people use. It might be nice to have
  tabs after the first non-blank inserted as spaces if you do this
@@ -48,10 +64,16 @@
  changed.
  The value of 'tabstop' will be ignored if 'vartabstop' is set to
  anything other than an empty string.
- 'tagbsearch' 'tbs' 'notagbsearch' 'notbs'
-'tagbsearch' 'tbs' boolean (default on)
- global
- When searching for a tag (e.g., for the :ta command), Vim can either
+
+
+
+tagbsearch
+
+boolean (default on)
+
+global
+
+When searching for a tag (e.g., for the :ta command), Vim can either
  use a binary search or a linear search in a tags file. Binary
  searching makes searching for a tag a LOT faster, but a linear search
  will find more tags if the tags file wasn't properly sorted.
@@ -93,38 +115,67 @@
  must be included in the tags file.
  This option doesn't affect commands that find all matching tags (e.g.,
  command-line completion and ":help").
- 'tagcase' 'tc'
-'tagcase' 'tc' string (default "followic")
- global or local to buffer global-local
- This option specifies how case is handled when searching the tags
+
+
+
+tagcase
+
+string (default "followic")
+
+global or local to buffer global-local
+
+This option specifies how case is handled when searching the tags
  file:
  followic Follow the 'ignorecase' option
  followscs Follow the 'smartcase' and 'ignorecase' options
  ignore Ignore case
  match Match case
  smart Ignore case unless an upper case letter is used
- 'tagfunc' 'tfu'
-'tagfunc' 'tfu' string (default: empty)
- local to buffer
+
+
+
+tagfunc
+
+string (default: empty)
+
+local to buffer
  This option specifies a function to be used to perform tag searches.
  The function gets the tag pattern and should return a List of matching
  tags. See tag-function for an explanation of how to write the
  function and an example. The value can be the name of a function, a
  lambda or a Funcref. See option-value-function for more
  information.
- 'taglength' 'tl'
-'taglength' 'tl' number (default 0)
- global
- If non-zero, tags are significant up to this number of characters.
- 'tagrelative' 'tr' 'notagrelative' 'notr'
-'tagrelative' 'tr' boolean (default: on)
- global
- If on and using a tags file in another directory, file names in that
+
+
+
+taglength
+
+number (default 0)
+
+global
+
+If non-zero, tags are significant up to this number of characters.
+
+
+
+tagrelative
+
+boolean (default: on)
+
+global
+
+If on and using a tags file in another directory, file names in that
  tags file are relative to the directory where the tags file is.
- 'tags' 'tag' E433
-'tags' 'tag' string (default "./tags;,tags")
- global or local to buffer global-local
- Filenames for the tag command, separated by spaces or commas. To
+
+
+
+tags
+
+string (default "./tags;,tags")
+
+global or local to buffer global-local
+
+Filenames for the tag command, separated by spaces or commas. To
  include a space or comma in a file name, precede it with a backslash
  (see option-backslash about including spaces and backslashes).
  When a file name starts with "./", the '.' is replaced with the path
@@ -141,21 +192,32 @@
  The use of :set+= and :set-= is preferred when adding or removing
  file names from the list. This avoids problems when a future version
  uses another default.
- 'tagstack' 'tgst' 'notagstack' 'notgst'
-'tagstack' 'tgst' boolean (default on)
- global
- When on, the tagstack is used normally. When off, a ":tag" or
+
+
+
+tagstack
+
+boolean (default on)
+
+global
+
+When on, the tagstack is used normally. When off, a ":tag" or
  ":tselect" command with an argument will not push the tag onto the
  tagstack. A following ":tag" without an argument, a ":pop" command or
  any other command that uses the tagstack will use the unmodified
  tagstack, but does change the pointer to the active entry.
  Resetting this option is useful when using a ":tag" command in a
  mapping which should not change the tagstack.
- 'termbidi' 'tbidi'
- 'notermbidi' 'notbidi'
-'termbidi' 'tbidi' boolean (default off)
- global
- The terminal is in charge of Bi-directionality of text (as specified
+
+
+
+termbidi
+
+boolean (default off)
+
+global
+
+The terminal is in charge of Bi-directionality of text (as specified
  by Unicode). The terminal is also expected to do the required shaping
  that some languages (such as Arabic) require.
  Setting this option implies that 'rightleft' will not be set when
@@ -163,16 +225,28 @@
  Note that setting 'termbidi' has the immediate effect that
  'arabicshape' is ignored, but 'rightleft' isn't changed automatically.
  For further details see arabic.txt.
- 'termguicolors' 'tgc' 'notermguicolors' 'notgc'
-'termguicolors' 'tgc' boolean (default off)
- global
- Enables 24-bit RGB color in the TUI. Uses "gui" :highlight
+
+
+
+termguicolors
+
+boolean (default off)
+
+global
+
+Enables 24-bit RGB color in the TUI. Uses "gui" :highlight
  attributes instead of "cterm" attributes. guifg
  Requires an ISO-8613-3 compatible terminal.
- 'termpastefilter' 'tpf'
-'termpastefilter' 'tpf' string (default: "BS,HT,ESC,DEL")
- global
- A comma-separated list of options for specifying control characters
+
+
+
+termpastefilter
+
+string (default: "BS,HT,ESC,DEL")
+
+global
+
+A comma-separated list of options for specifying control characters
  to be removed from the text pasted into the terminal window. The
  supported values are:
  BS  Backspace
@@ -183,19 +257,31 @@
  C0  Other control characters, excluding Line feed and
   Carriage return < ' '
  C1  Control characters 0x80...0x9F
- 'textwidth' 'tw'
-'textwidth' 'tw' number (default 0)
- local to buffer
- Maximum width of text that is being inserted. A longer line will be
+
+
+
+textwidth
+
+number (default 0)
+
+local to buffer
+
+Maximum width of text that is being inserted. A longer line will be
  broken after white space to get this width. A zero value disables
  this.
  When 'textwidth' is zero, 'wrapmargin' may be used. See also
  'formatoptions' and ins-textwidth.
  When 'formatexpr' is set it will be used to break the line.
- 'thesaurus' 'tsr'
-'thesaurus' 'tsr' string (default "")
- global or local to buffer global-local
- List of file names, separated by commas, that are used to lookup words
+
+
+
+thesaurus
+
+string (default "")
+
+global or local to buffer global-local
+
+List of file names, separated by commas, that are used to lookup words
  for thesaurus completion commands i_CTRL-X_CTRL-T. See
  compl-thesaurus.
  This option is not used if 'thesaurusfunc' is set, either for the
@@ -207,30 +293,54 @@
  from the list. This avoids problems when a future version uses
  another default. Backticks cannot be used in this option for security
  reasons.
- 'thesaurusfunc' 'tsrfu'
-'thesaurusfunc' 'tsrfu' string (default: empty)
- global or local to buffer global-local
- This option specifies a function to be used for thesaurus completion
+
+
+
+thesaurusfunc
+
+string (default: empty)
+
+global or local to buffer global-local
+
+This option specifies a function to be used for thesaurus completion
  with CTRL-X CTRL-T. i_CTRL-X_CTRL-T See compl-thesaurusfunc.
  The value can be the name of a function, a lambda or a Funcref.
  See option-value-function for more information.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'tildeop' 'top' 'notildeop' 'notop'
-'tildeop' 'top' boolean (default off)
- global
- When on: The tilde command "~" behaves like an operator.
- 'timeout' 'to' 'notimeout' 'noto'
-'timeout' 'to' boolean (default on)
- global
- This option and 'timeoutlen' determine the behavior when part of a
+
+
+
+tildeop
+
+boolean (default off)
+
+global
+
+When on: The tilde command "~" behaves like an operator.
+
+
+
+timeout
+
+boolean (default on)
+
+global
+
+This option and 'timeoutlen' determine the behavior when part of a
  mapped key sequence has been received. For example, if <c-f> is
  pressed and 'timeout' is set, Nvim will wait 'timeoutlen' milliseconds
  for any key that can follow <c-f> in a mapping.
- 'ttimeout' 'nottimeout'
-'ttimeout' boolean (default on)
- global
- This option and 'ttimeoutlen' determine the behavior when part of a
+
+
+
+ttimeout
+
+boolean (default on)
+
+global
+
+This option and 'ttimeoutlen' determine the behavior when part of a
  key code sequence has been received by the TUI.
  For example if <Esc> (the \x1b byte) is received and 'ttimeout' is
  set, Nvim waits 'ttimeoutlen' milliseconds for the terminal to
@@ -239,20 +349,38 @@
  On very slow systems this may fail, causing cursor keys not to work
  sometimes. If you discover this problem you can ":set ttimeoutlen=9999".
  Nvim will wait for the next character to arrive after an <Esc>.
- 'timeoutlen' 'tm'
-'timeoutlen' 'tm' number (default 1000)
- global
- Time in milliseconds to wait for a mapped sequence to complete.
- 'ttimeoutlen' 'ttm'
-'ttimeoutlen' 'ttm' number (default 50)
- global
- Time in milliseconds to wait for a key code sequence to complete. Also
+
+
+
+timeoutlen
+
+number (default 1000)
+
+global
+
+Time in milliseconds to wait for a mapped sequence to complete.
+
+
+
+ttimeoutlen
+
+number (default 50)
+
+global
+
+Time in milliseconds to wait for a key code sequence to complete. Also
  used for CTRL-\ CTRL-N and CTRL-\ CTRL-G when part of a command has
  been typed.
- 'title' 'notitle'
-'title' boolean (default off)
- global
- When on, the title of the window will be set to the value of
+
+
+
+title
+
+boolean (default off)
+
+global
+
+When on, the title of the window will be set to the value of
  'titlestring' (if it is not empty), or to:
  filename [+=-] (path) - NVIM
  Where:
@@ -263,10 +391,16 @@
  =+ indicates the file is read-only and modified
  (path) is the path of the file being edited
 NVIM the server name v:servername or "NVIM"
- 'titlelen'
-'titlelen' number (default 85)
- global
- Gives the percentage of 'columns' to use for the length of the window
+
+
+
+titlelen
+
+number (default 85)
+
+global
+
+Gives the percentage of 'columns' to use for the length of the window
  title. When the title is longer, only the end of the path name is
  shown. A '<' character before the path name is used to indicate this.
  Using a percentage makes this adapt to the width of the window. But
@@ -275,17 +409,29 @@ NVIM the server name v:servername or "NVIM"
  bar. When 'titlelen' is zero the full path is used. Otherwise,
  values from 1 to 30000 percent can be used.
  'titlelen' is also used for the 'titlestring' option.
- 'titleold'
-'titleold' string (default "")
- global
- If not empty, this option will be used to set the window title when
+
+
+
+titleold
+
+string (default "")
+
+global
+
+If not empty, this option will be used to set the window title when
  exiting. Only if 'title' is enabled.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
- 'titlestring'
-'titlestring' string (default "")
- global
- When this option is not empty, it will be used for the title of the
+
+
+
+titlestring
+
+string (default "")
+
+global
+
+When this option is not empty, it will be used for the title of the
  window. This happens only when the 'title' option is on.
  When this option contains printf-style '%' items, they will be
  expanded according to the rules used for 'statusline'.

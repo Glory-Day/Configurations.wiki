@@ -1,6 +1,10 @@
-'jumpoptions' 'jop' string (default "")
- global
- List of words that change the behavior of the jumplist.
+jumpoptions
+
+string (default "")
+
+global
+
+List of words that change the behavior of the jumplist.
  stack Make the jumplist behave like the tagstack or like a
  web browser. Relative location of entries in the
  jumplist is preserved at the cost of discarding
@@ -10,8 +14,14 @@
  view When moving through the jumplist, changelist,
  alternate-file or using mark-motions try to
  restore the mark-view in which the action occurred.
- 'joinspaces' 'js' 'nojoinspaces' 'nojs'
-'joinspaces' 'js' boolean (default off)
- global
- Insert two spaces after a '.', '?' and '!' with a join command.
+
+
+
+joinspaces
+
+boolean (default off)
+
+global
+
+Insert two spaces after a '.', '?' and '!' with a join command.
  Otherwise only one space is inserted.

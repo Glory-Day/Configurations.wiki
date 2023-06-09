@@ -1,6 +1,10 @@
-'gdefault' 'gd' boolean (default off)
- global
- When on, the ":substitute" flag 'g' is default on. This means that
+gdefault
+
+boolean (default off)
+
+global
+
+When on, the ":substitute" flag 'g' is default on. This means that
  all matches in a line are substituted instead of one. When a 'g' flag
  is given to a ":substitute" command, this will toggle the substitution
  of all or one match. See complex-change.
@@ -11,17 +15,29 @@
  DEPRECATED: Setting this option may break plugins that are not aware
  of this option. Also, many users get confused that adding the /g flag
  has the opposite effect of that it normally does.
- 'grepformat' 'gfm'
-'grepformat' 'gfm' string (default "%f:%l:%m,%f:%l%m,%f %l%m")
- global
- Format to recognize for the ":grep" command output.
+
+
+
+grepformat
+
+string (default "%f:%l:%m,%f:%l%m,%f %l%m")
+
+global
+
+Format to recognize for the ":grep" command output.
  This is a scanf-like string that uses the same format as the
  'errorformat' option: see errorformat.
- 'grepprg' 'gp'
-'grepprg' 'gp' string (default "grep -n ",
+
+
+
+grepprg
+
+string (default "grep -n ",
  Unix: "grep -n $* /dev/null")
- global or local to buffer global-local
- Program to use for the :grep command. This option may contain '%'
+
+global or local to buffer global-local
+
+Program to use for the :grep command. This option may contain '%'
  and '#' characters, which are expanded like when used in a command-
  line. The placeholder "$*" is allowed to specify where the arguments
  will be included. Environment variables are expanded :set_env. See
@@ -97,11 +113,16 @@ ctermfg and guifg are ignored. {group-name}/{group-name} Two highlight group nam
  Examples of cursor highlighting:
 :highlight Cursor gui=reverse guifg=NONE guibg=NONE
 :highlight Cursor gui=NONE guifg=bg guibg=fg
- 'guifont' 'gfn'
- E235 E596
-'guifont' 'gfn' string (default "")
- global
- This is a list of fonts which will be used for the GUI version of Vim.
+
+
+
+guifont
+
+string (default "")
+
+global
+
+This is a list of fonts which will be used for the GUI version of Vim.
  In its simplest form the value is just one font name. When
  the font cannot be found you will get an error message. To try other
  font names a list can be specified, font names separated with commas.
@@ -137,19 +158,31 @@ A '_' can be used in the place of a space, so you don't need to use backslashes 
 Examples:
 :set guifont=courier_new:h12:w5:b:cRUSSIAN
 :set guifont=Andale_Mono:h7.5:w4.5
- 'guifontwide' 'gfw' E231 E533 E534
-'guifontwide' 'gfw' string (default "")
- global
- Comma-separated list of fonts to be used for double-width characters.
+
+
+
+guifontwide
+
+string (default "")
+
+global
+
+Comma-separated list of fonts to be used for double-width characters.
  The first font that can be loaded is used.
  Note: The size of these fonts must be exactly twice as wide as the one
  specified with 'guifont' and the same height.
  When 'guifont' has a valid font and 'guifontwide' is empty Vim will
  attempt to set 'guifontwide' to a matching double-width font.
- 'guioptions' 'go'
-'guioptions' 'go' string (default "egmrLT"  (MS-Windows))
- global
- This option only has an effect in the GUI version of Vim. It is a
+
+
+
+guioptions
+
+string (default "egmrLT"  (MS-Windows))
+
+global
+
+This option only has an effect in the GUI version of Vim. It is a
  sequence of letters which describes what components and options of the
  GUI should be used.
  To avoid problems with flags that are added in the future, use the
@@ -243,10 +276,16 @@ Examples:
  'columns' to fit to the window. Without the 'k' flag Vim will
  try to keep 'lines' and 'columns' the same when adding and
  removing GUI components.
- 'guitablabel' 'gtl'
-'guitablabel' 'gtl' string (default empty)
- global
- When non-empty describes the text to use in a label of the GUI tab
+
+
+
+guitablabel
+
+string (default empty)
+
+global
+
+When non-empty describes the text to use in a label of the GUI tab
  pages line. When empty and when the result is empty Vim will use a
  default label. See setting-guitablabel for more info.
  The format of this option is like that of 'statusline'.
@@ -257,10 +296,16 @@ Examples:
  Only used when the GUI tab pages line is displayed. 'e' must be
  present in 'guioptions'. For the non-GUI tab pages line 'tabline' is
  used.
- 'guitabtooltip' 'gtt'
-'guitabtooltip' 'gtt' string (default empty)
- global
- When non-empty describes the text to use in a tooltip for the GUI tab
+
+
+
+guitabtooltip
+
+string (default empty)
+
+global
+
+When non-empty describes the text to use in a tooltip for the GUI tab
  pages line. When empty Vim will use a default tooltip.
  This option is otherwise just like 'guitablabel' above.
  You can include a line break. Simplest method is to use :let:

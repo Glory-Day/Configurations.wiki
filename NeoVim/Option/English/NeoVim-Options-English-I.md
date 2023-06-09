@@ -1,47 +1,80 @@
-'icon' boolean (default off, on when title can be restored)
- global
+icon
+
+boolean (default off, on when title can be restored)
+
+global
  When on, the icon text of the window will be set to the value of
  'iconstring' (if it is not empty), or to the name of the file
  currently being edited. Only the last part of the name is used.
  Overridden by the 'iconstring' option.
  Only works if the terminal supports setting window icons.
- 'iconstring'
-'iconstring' string (default "")
- global
- When this option is not empty, it will be used for the icon text of
+
+
+
+iconstring
+
+string (default "")
+
+global
+
+When this option is not empty, it will be used for the icon text of
  the window. This happens only when the 'icon' option is on.
  Only works if the terminal supports setting window icon text
  When this option contains printf-style '%' items, they will be
  expanded according to the rules used for 'statusline'. See
  'titlestring' for example settings.
  This option cannot be set in a modeline when 'modelineexpr' is off.
- 'ignorecase' 'ic' 'noignorecase' 'noic'
-'ignorecase' 'ic' boolean (default off)
- global
- Ignore case in search patterns. Also used when searching in the tags
+
+
+
+ignorecase
+
+boolean (default off)
+
+global
+
+Ignore case in search patterns. Also used when searching in the tags
  file.
  Also see 'smartcase' and 'tagcase'.
  Can be overruled by using "\c" or "\C" in the pattern, see
  /ignorecase.
- 'imcmdline' 'imc' 'noimcmdline' 'noimc'
-'imcmdline' 'imc' boolean (default off)
- global
- When set the Input Method is always on when starting to edit a command
+
+
+
+imcmdline
+
+boolean (default off)
+
+global
+
+When set the Input Method is always on when starting to edit a command
  line, unless entering a search pattern (see 'imsearch' for that).
  Setting this option is useful when your input method allows entering
  English characters directly, e.g., when it's used to type accented
  characters with dead keys.
- 'imdisable' 'imd' 'noimdisable' 'noimd'
-'imdisable' 'imd' boolean (default off, on for some systems (SGI))
- global
- When set the Input Method is never used. This is useful to disable
+
+
+
+imdisable
+
+boolean (default off, on for some systems (SGI))
+
+global
+
+When set the Input Method is never used. This is useful to disable
  the IM when it doesn't work properly.
  Currently this option is on by default for SGI/IRIX machines. This
  may change in later releases.
- 'iminsert' 'imi'
-'iminsert' 'imi' number (default 0)
- local to buffer
- Specifies whether :lmap or an Input Method (IM) is to be used in
+
+
+
+iminsert
+
+number (default 0)
+
+local to buffer
+
+Specifies whether :lmap or an Input Method (IM) is to be used in
  Insert mode. Valid values:
  0 :lmap is off and IM is off
  1 :lmap is ON and IM is off
@@ -55,10 +88,16 @@
  i_CTRL-^.
  The value is set to 1 when setting 'keymap' to a valid keymap name.
  It is also used for the argument of commands like "r" and "f".
- 'imsearch' 'ims'
-'imsearch' 'ims' number (default -1)
- local to buffer
- Specifies whether :lmap or an Input Method (IM) is to be used when
+
+
+
+imsearch
+
+number (default -1)
+
+local to buffer
+
+Specifies whether :lmap or an Input Method (IM) is to be used when
  entering a search pattern. Valid values:
  -1 the value of 'iminsert' is used, makes it look like
  'iminsert' is also used when typing a search pattern
@@ -69,10 +108,16 @@
  c_CTRL-^.
  The value is set to 1 when it is not -1 and setting the 'keymap'
  option to a valid keymap name.
- 'inccommand' 'icm'
-'inccommand' 'icm' string (default "nosplit")
- global
- When nonempty, shows the effects of :substitute, :smagic,
+
+
+
+inccommand
+
+string (default "nosplit")
+
+global
+
+When nonempty, shows the effects of :substitute, :smagic,
  :snomagic and user commands with the :command-preview flag as you
  type.
  Possible values:
@@ -83,10 +128,16 @@
  If the preview for built-in commands is too slow (exceeds
  'redrawtime') then 'inccommand' is automatically disabled until
  Command-line-mode is done.
- 'include' 'inc'
-'include' 'inc' string (default "")
- global or local to buffer global-local
- Pattern to be used to find an include command. It is a search
+
+
+
+include
+
+string (default "")
+
+global or local to buffer global-local
+
+Pattern to be used to find an include command. It is a search
  pattern, just like for the "/" command (See pattern). This option
  is used for the commands "[i", "]I", "[d", etc.
  Normally the 'isfname' option is used to recognize the file name that
@@ -96,10 +147,16 @@
  that are not in 'isfname', such as a space. You can then use
  'includeexpr' to process the matched text.
  See option-backslash about including spaces and backslashes.
- 'includeexpr' 'inex'
-'includeexpr' 'inex' string (default "")
- local to buffer
- Expression to be used to transform the string found with the 'include'
+
+
+
+includeexpr
+
+string (default "")
+
+local to buffer
+
+Expression to be used to transform the string found with the 'include'
  option to a file name. Mostly useful to change "." to "/" for Java:
 :setlocal includeexpr=substitute(v:fname,'\\.','/','g')
  The "v:fname" variable will be set to the file name that was detected.
@@ -121,10 +178,16 @@ setlocal includeexpr=<SID>SomeIncludeExpr(v:fname)
  This option cannot be set in a modeline when 'modelineexpr' is off.
  It is not allowed to change text or jump to another window while
  evaluating 'includeexpr' textlock.
- 'incsearch' 'is' 'noincsearch' 'nois'
-'incsearch' 'is' boolean (default on)
- global
- While typing a search command, show where the pattern, as it was typed
+
+
+
+incsearch
+
+boolean (default on)
+
+global
+
+While typing a search command, show where the pattern, as it was typed
  so far, matches. The matched string is highlighted. If the pattern
  is invalid or not found, nothing is shown. The screen will be updated
  often, this is only useful on fast terminals.
@@ -154,10 +217,16 @@ augroup END
  converted to lowercase.
  CTRL-R CTRL-W can be used to add the word at the end of the current
  match, excluding the characters that were already typed.
- 'indentexpr' 'inde'
-'indentexpr' 'inde' string (default "")
- local to buffer
- Expression which is evaluated to obtain the proper indent for a line.
+
+
+
+indentexpr
+
+string (default "")
+
+local to buffer
+
+Expression which is evaluated to obtain the proper indent for a line.
  It is used when a new line is created, for the = operator and
  in Insert mode as specified with the 'indentkeys' option.
  When this option is not empty, it overrules the 'cindent' and
@@ -190,17 +259,27 @@ set indentexpr=<SID>SomeIndentExpr()
  This option cannot be set in a modeline when 'modelineexpr' is off.
  It is not allowed to change text or jump to another window while
  evaluating 'indentexpr' textlock.
- 'indentkeys' 'indk'
-'indentkeys' 'indk' string (default "0{,0},0),0],:,0#,!^F,o,O,e")
- local to buffer
+
+
+
+indentkeys
+
+string (default "0{,0},0),0],:,0#,!^F,o,O,e")
+
+local to buffer
  A list of keys that, when typed in Insert mode, cause reindenting of
  the current line. Only happens if 'indentexpr' isn't empty.
  The format is identical to 'cinkeys', see indentkeys-format.
  See C-indenting and indent-expression.
- 'infercase' 'inf' 'noinfercase' 'noinf'
-'infercase' 'inf' boolean (default off)
- local to buffer
- When doing keyword completion in insert mode ins-completion, and
+
+
+infercase
+
+boolean (default off)
+
+local to buffer
+
+When doing keyword completion in insert mode ins-completion, and
  'ignorecase' is also on, the case of the match is adjusted depending
  on the typed text. If the typed text contains a lowercase letter
  where the match has an upper case letter, the completed part is made
@@ -208,12 +287,18 @@ set indentexpr=<SID>SomeIndentExpr()
  has a lowercase letter where the typed text has an uppercase letter,
  and there is a letter before it, the completed part is made uppercase.
  With 'noinfercase' the match is used as-is.
- 'isfname' 'isf'
-'isfname' 'isf' string (default for Windows:
+
+
+
+isfname
+
+string (default for Windows:
  "@,48-57,/,\,.,-,_,+,,,#,$,%,{,},[,],:,@-@,!,~,="
   otherwise: "@,48-57,/,.,-,_,+,,,#,$,%,~,=")
- global
- The characters specified by this option are included in file names and
+
+global
+
+The characters specified by this option are included in file names and
  path names. Filenames are used for commands like "gf", "[i" and in
  the tags file. It is also used for "\f" in a pattern.
  Multi-byte characters 256 and above are always included, only the
@@ -256,12 +341,18 @@ set indentexpr=<SID>SomeIndentExpr()
  " -~,^,,9" All characters from space to '~', excluding
  comma, plus <Tab>.
  See option-backslash about including spaces and backslashes.
- 'isident' 'isi'
-'isident' 'isi' string (default for Windows:
+
+
+
+isident
+
+string (default for Windows:
  "@,48-57,_,128-167,224-235"
  otherwise: "@,48-57,_,192-255")
- global
- The characters given by this option are included in identifiers.
+
+global
+
+The characters given by this option are included in identifiers.
  Identifiers are used in recognizing environment variables and after a
  match of the 'define' option. It is also used for "\i" in a
  pattern. See 'isfname' for a description of the format of this
@@ -270,10 +361,16 @@ set indentexpr=<SID>SomeIndentExpr()
  environment variables. E.g., when '/' is included and Vim tries to
  expand "$HOME/.local/state/nvim/shada/main.shada". Maybe you should
  change 'iskeyword' instead.
- 'iskeyword' 'isk'
-'iskeyword' 'isk' string (default: @,48-57,_,192-255)
- local to buffer
- Keywords are used in searching and recognizing with many commands:
+
+
+
+iskeyword
+
+string (default: @,48-57,_,192-255)
+
+local to buffer
+
+Keywords are used in searching and recognizing with many commands:
  "w", "*", "[i", etc. It is also used for "\k" in a pattern. See
  'isfname' for a description of the format of this option. For '@'
  characters above 255 check the "word" character class (any character
@@ -285,10 +382,16 @@ set indentexpr=<SID>SomeIndentExpr()
  When the 'lisp' option is on the '-' character is always included.
  This option also influences syntax highlighting, unless the syntax
  uses :syn-iskeyword.
- 'isprint' 'isp'
-'isprint' 'isp' string (default: "@,161-255")
- global
- The characters given by this option are displayed directly on the
+
+
+
+isprint
+
+string (default: "@,161-255")
+
+global
+
+The characters given by this option are displayed directly on the
  screen. It is also used for "\p" in a pattern. The characters from
  space (ASCII 32) to '~' (ASCII 126) are always displayed directly,
  even when they are not included in 'isprint' or excluded. See

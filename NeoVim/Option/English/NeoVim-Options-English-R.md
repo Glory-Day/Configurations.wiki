@@ -1,6 +1,10 @@
-'readonly' 'ro' boolean (default off)
- local to buffer
- If on, writes fail unless you use a '!'. Protects you from
+readonly
+
+boolean (default off)
+
+local to buffer
+
+If on, writes fail unless you use a '!'. Protects you from
  accidentally overwriting a file. Default on when Vim is started
  in read-only mode ("vim -R") or when the executable is called "view".
  When using ":w!" the 'readonly' option is reset for the current
@@ -8,10 +12,16 @@
  When using the ":view" command the 'readonly' option is set for the
  newly edited buffer.
  See 'modifiable' for disallowing changes to the buffer.
- 'redrawdebug' 'rdb'
-'redrawdebug' 'rdb' string (default '')
- global
- Flags to change the way redrawing works, for debugging purposes.
+
+
+
+redrawdebug
+
+string (default '')
+
+global
+
+Flags to change the way redrawing works, for debugging purposes.
  Most useful with 'writedelay' set to some reasonable value.
  Supports the following flags:
   compositor Indicate each redraw event handled by the compositor
@@ -41,10 +51,16 @@
  the test suite).
   nodelta Send all internally redrawn cells to the UI, even if
  they are unchanged from the already displayed state.
- 'redrawtime' 'rdt'
-'redrawtime' 'rdt' number (default 2000)
- global
- Time in milliseconds for redrawing the display. Applies to
+
+
+
+redrawtime
+
+number (default 2000)
+
+global
+
+Time in milliseconds for redrawing the display. Applies to
  'hlsearch', 'inccommand', :match highlighting and syntax
  highlighting.
  When redrawing takes more than this many milliseconds no further
@@ -53,10 +69,16 @@
  limit syntax highlighting is disabled until CTRL-L is used.
  This is used to avoid that Vim hangs when using a very complicated
  pattern.
- 'regexpengine' 're'
-'regexpengine' 're' number (default 0)
- global
- This selects the default regexp engine. two-engines
+
+
+
+regexpengine
+
+number (default 0)
+
+global
+
+This selects the default regexp engine. two-engines
  The possible values are:
  0 automatic selection
  1 old engine
@@ -68,10 +90,16 @@
  default engine becomes too costly. E.g., when the NFA engine uses too
  many states. This should prevent Vim from hanging on a combination of
  a complex pattern with long text.
- 'relativenumber' 'rnu' 'norelativenumber' 'nornu'
-'relativenumber' 'rnu' boolean (default off)
- local to window
- Show the line number relative to the line with the cursor in front of
+
+
+
+relativenumber
+
+boolean (default off)
+
+local to window
+
+Show the line number relative to the line with the cursor in front of
  each line. Relative line numbers help you use the count you can
  precede some vertical motion commands (e.g. j k + -) with, without
  having to calculate it yourself. Especially useful in combination with
@@ -87,24 +115,42 @@
  The number in front of the cursor line also depends on the value of
  'number', see number_relativenumber for all combinations of the two
  options.
- 'report'
-'report' number (default 2)
- global
- Threshold for reporting number of lines changed. When the number of
+
+
+
+report
+
+number (default 2)
+
+global
+
+Threshold for reporting number of lines changed. When the number of
  changed lines is more than 'report' a message will be given for most
  ":" commands. If you want it always, set 'report' to 0.
  For the ":substitute" command the number of substitutions is used
  instead of the number of lines.
- 'revins' 'ri' 'norevins' 'nori'
-'revins' 'ri' boolean (default off)
- global
- Inserting characters in Insert mode will work backwards. See "typing
+
+
+
+revins
+
+boolean (default off)
+
+global
+
+Inserting characters in Insert mode will work backwards. See "typing
  backwards" ins-reverse. This option can be toggled with the CTRL-_
  command in Insert mode, when 'allowrevins' is set.
- 'rightleft' 'rl' 'norightleft' 'norl'
-'rightleft' 'rl' boolean (default off)
- local to window
- When on, display orientation becomes right-to-left, i.e., characters
+
+
+
+rightleft
+
+boolean (default off)
+
+local to window
+
+When on, display orientation becomes right-to-left, i.e., characters
  that are stored in the file appear from the right to the left.
  Using this option, it is possible to edit files for languages that
  are written from the right to the left such as Hebrew and Arabic.
@@ -113,18 +159,30 @@
  useful whenever you have a mixed text file with both right-to-left
  and left-to-right strings so that both sets are displayed properly
  in different windows). Also see rileft.txt.
- 'rightleftcmd' 'rlc'
-'rightleftcmd' 'rlc' string (default "search")
- local to window
- Each word in this option enables the command line editing to work in
+
+
+
+rightleftcmd
+
+string (default "search")
+
+local to window
+
+Each word in this option enables the command line editing to work in
  right-to-left mode for a group of commands:
  search "/" and "?" commands
  This is useful for languages such as Hebrew, Arabic and Farsi.
  The 'rightleft' option must be set for 'rightleftcmd' to take effect.
- 'ruler' 'ru' 'noruler' 'noru'
-'ruler' 'ru' boolean (default on)
- global
- Show the line and column number of the cursor position, separated by a
+
+
+
+ruler
+
+boolean (default on)
+
+global
+
+Show the line and column number of the cursor position, separated by a
  comma. When there is room, the relative position of the displayed
  text in the file is shown on the far right:
  Top first line is visible
@@ -146,10 +204,16 @@
  For an empty buffer the line number will also be zero: "0,0-1".
  If you don't want to see the ruler all the time but want to know where
  you are, use "g CTRL-G" g_CTRL-G.
- 'rulerformat' 'ruf'
-'rulerformat' 'ruf' string (default empty)
- global
- When this option is not empty, it determines the content of the ruler
+
+
+
+rulerformat
+
+string (default empty)
+
+global
+
+When this option is not empty, it determines the content of the ruler
  string, as displayed for the 'ruler' option.
  The format of this option is like that of 'statusline'.
  This option cannot be set in a modeline when 'modelineexpr' is off.
@@ -157,8 +221,12 @@
  characters wide, put "%15(" at the start and "%)" at the end.
  Example:
 :set rulerformat=%15(%c%V\ %p%%%)
- 'runtimepath' 'rtp' vimfiles
-'runtimepath' 'rtp' string (default:  "$XDG_CONFIG_HOME/nvim,
+
+
+
+runtimepath
+
+string (default:  "$XDG_CONFIG_HOME/nvim,
  $XDG_CONFIG_DIRS[1]/nvim,
  $XDG_CONFIG_DIRS[2]/nvim,
  …
@@ -175,8 +243,10 @@
  $XDG_CONFIG_DIRS[2]/nvim/after,
  $XDG_CONFIG_DIRS[1]/nvim/after,
  $XDG_CONFIG_HOME/nvim/after")
- global
- List of directories to be searched for these runtime files:
+
+global
+
+List of directories to be searched for these runtime files:
   filetype.lua filetypes new-filetype
   autoload/ automatically loaded scripts autoload-functions
   colors/ color scheme files :colorscheme
@@ -200,20 +270,20 @@
  Defaults are setup to search these locations:
  1. Your home directory, for personal preferences.
  Given by stdpath("config"). $XDG_CONFIG_HOME
- 2. Directories which must contain configuration files according to
+ 1. Directories which must contain configuration files according to
  xdg ($XDG_CONFIG_DIRS, defaults to /etc/xdg). This also contains
  preferences from system administrator.
- 3. Data home directory, for plugins installed by user.
+ 1. Data home directory, for plugins installed by user.
  Given by stdpath("data")/site. $XDG_DATA_HOME
- 4. nvim/site subdirectories for each directory in $XDG_DATA_DIRS.
+ 1. nvim/site subdirectories for each directory in $XDG_DATA_DIRS.
  This is for plugins which were installed by system administrator,
  but are not part of the Nvim distribution. XDG_DATA_DIRS defaults
  to /usr/local/share/:/usr/share/, so system administrators are
  expected to install site plugins to /usr/share/nvim/site.
- 5. Session state directory, for state data such as swap, backupdir,
+ 1. Session state directory, for state data such as swap, backupdir,
  viewdir, undodir, etc.
  Given by stdpath("state"). $XDG_STATE_HOME
- 6. $VIMRUNTIME, for files distributed with Nvim.
+ 1. $VIMRUNTIME, for files distributed with Nvim.
  after-directory
  7, 8, 9, 10. In after/ subdirectories of 1, 2, 3 and 4, with reverse
  ordering. This is for preferences to overrule or add to the

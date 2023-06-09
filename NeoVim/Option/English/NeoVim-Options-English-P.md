@@ -1,19 +1,40 @@
-'packpath' 'pp' string (default: see 'runtimepath')
- Directories used to find packages. See packages andrtp-packages.
- 'paragraphs' 'para'
-'paragraphs' 'para' string (default "IPLPPPQPP TPHPLIPpLpItpplpipbp")
- global
- Specifies the nroff macros that separate paragraphs. These are pairs
+packpath
+
+string (default: see 'runtimepath')
+
+Directories used to find packages. See packages andrtp-packages.
+
+
+
+paragraphs
+
+string (default "IPLPPPQPP TPHPLIPpLpItpplpipbp")
+
+global
+
+Specifies the nroff macros that separate paragraphs. These are pairs
  of two letters (see object-motions).
- 'pex' 'patchexpr'
-'patchexpr' 'pex' string (default "")
- global
- Expression which is evaluated to apply a patch to a file and generate
+
+
+
+patchexpr
+
+string (default "")
+
+global
+
+Expression which is evaluated to apply a patch to a file and generate
  the resulting new version of the file. See diff-patchexpr.
- 'patchmode' 'pm' E205 E206
-'patchmode' 'pm' string (default "")
- global
- When non-empty the oldest version of a file is kept. This can be used
+
+
+
+patchmode
+
+string (default "")
+
+global
+
+When non-empty the oldest version of a file is kept. This can be used
  to keep the original version of a file if you are changing files in a
  source distribution. Only the first time that a file is written a
  copy of the original file will be kept. The name of the copy is the
@@ -29,10 +50,16 @@
  end (e.g., "file.gz.orig"), thus the resulting name isn't always
  recognized as a compressed file.
  Only normal file name characters can be used, "/\*?[|<>" are illegal.
- 'path' 'pa' E343 E345 E347 E854
-'path' 'pa' string (default: ".,,")
- global or local to buffer global-local
- This is a list of directories which will be searched when using the
+
+
+
+path
+
+string (default: ".,,")
+
+global or local to buffer global-local
+
+This is a list of directories which will be searched when using the
  gf, [f, ]f, ^Wf, :find, :sfind, :tabfind and other commands,
  provided that the file being searched for has a relative path (not
  starting with "/", "./" or "../"). The directories in the 'path'
@@ -73,10 +100,16 @@ Careful with '\' characters, type two to get one in the option:
 :let &path = &path .. "," .. substitute($INCL, ';', ',', 'g')
  Replace the ';' with a ':' or whatever separator is used. Note that
  this doesn't work when $INCL contains a comma or white space.
- 'preserveindent' 'pi' 'nopreserveindent' 'nopi'
-'preserveindent' 'pi' boolean (default off)
- local to buffer
- When changing the indent of the current line, preserve as much of the
+
+
+
+preserveindent
+
+boolean (default off)
+
+local to buffer
+
+When changing the indent of the current line, preserve as much of the
  indent structure as possible. Normally the indent is replaced by a
  series of tabs followed by spaces as required (unless 'expandtab' is
  enabled, in which case only spaces are used). Enabling this option
@@ -88,22 +121,39 @@ Careful with '\' characters, type two to get one in the option:
  tabs and spaces. You might not like this.
  Also see 'copyindent'.
  Use :retab to clean up white space.
- 'previewheight' 'pvh'
-'previewheight' 'pvh' number (default 12)
- global
- Default height for a preview window. Used for :ptag and associated
+
+
+
+previewheight
+
+number (default 12)
+
+global
+
+Default height for a preview window. Used for :ptag and associated
  commands. Used for CTRL-W_} when no count is given.
- 'previewwindow' 'nopreviewwindow'
- 'pvw' 'nopvw' E590
-'previewwindow' 'pvw' boolean (default off)
- local to window
- Identifies the preview window. Only one window can have this option
+
+
+
+previewwindow
+
+boolean (default off)
+
+local to window
+
+Identifies the preview window. Only one window can have this option
  set. It's normally not set directly, but by using one of the commands
  :ptag, :pedit, etc.
- 'pumblend' 'pb'
-'pumblend' 'pb' number (default 0)
- global
- Enables pseudo-transparency for the popup-menu. Valid values are in
+
+
+
+pumblend
+
+number (default 0)
+
+global
+
+Enables pseudo-transparency for the popup-menu. Valid values are in
  the range of 0 for fully opaque popupmenu (disabled) to 100 for fully
  transparent background. Values between 0-30 are typically most useful.
  It is possible to override the level for individual highlights within
@@ -112,22 +162,40 @@ Careful with '\' characters, type two to get one in the option:
 :set pumblend=15
 :hi PmenuSel blend=0
  UI-dependent. Works best with RGB colors. 'termguicolors'
- 'pumheight' 'ph'
-'pumheight' 'ph' number (default 0)
- global
- Maximum number of items to show in the popup menu
+
+
+
+pumheight
+
+number (default 0)
+
+global
+
+Maximum number of items to show in the popup menu
  (ins-completion-menu). Zero means "use available screen space".
- 'pumwidth' 'pw'
-'pumwidth' 'pw' number (default 15)
- global
- Minimum width for the popup menu (ins-completion-menu). If the
+
+
+
+pumwidth
+
+number (default 15)
+
+global
+
+Minimum width for the popup menu (ins-completion-menu). If the
  cursor column + 'pumwidth' exceeds screen width, the popup menu is
  nudged to fit on the screen.
- 'pyxversion' 'pyx'
-'pyxversion' 'pyx' number (default 3)
- global
- Specifies the python version used for pyx* functions and commands
+
+
+
+pyxversion
+
+number (default 3)
+
+global
+
+Specifies the python version used for pyx* functions and commands
  python_x. As only Python 3 is supported, this always has the value
- 3. Setting any other value is an error.
+ 1. Setting any other value is an error.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
