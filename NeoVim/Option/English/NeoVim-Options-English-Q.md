@@ -1,9 +1,9 @@
-quickfixtextfunc
-
+# quickfixtextfunc
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 This option specifies a function to be used to get the text to display
  in the quickfix and location list windows. This can be used to
  customize the information displayed in the quickfix or location window
@@ -15,14 +15,14 @@ This option specifies a function to be used to get the text to display
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-quoteescape
-
+# quoteescape
+### Type
 string (default "\")
-
+### Scope
 local to buffer
-
+### Description
 The characters that are used to escape quotes in a string. Used for
  objects like a', a" and a` a'.
  When one of the characters in this option is found inside a string,

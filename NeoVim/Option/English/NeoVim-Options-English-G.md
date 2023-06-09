@@ -1,9 +1,9 @@
-gdefault
-
+# gdefault
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 When on, the ":substitute" flag 'g' is default on. This means that
  all matches in a line are substituted instead of one. When a 'g' flag
  is given to a ":substitute" command, this will toggle the substitution
@@ -16,27 +16,27 @@ When on, the ":substitute" flag 'g' is default on. This means that
  of this option. Also, many users get confused that adding the /g flag
  has the opposite effect of that it normally does.
 
+<br>
 
-
-grepformat
-
+# grepformat
+### Type
 string (default "%f:%l:%m,%f:%l%m,%f %l%m")
-
+### Scope
 global
-
+### Description
 Format to recognize for the ":grep" command output.
  This is a scanf-like string that uses the same format as the
  'errorformat' option: see errorformat.
 
+<br>
 
-
-grepprg
-
+# grepprg
+### Type
 string (default "grep -n ",
  Unix: "grep -n $* /dev/null")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 Program to use for the :grep command. This option may contain '%'
  and '#' characters, which are expanded like when used in a command-
  line. The placeholder "$*" is allowed to specify where the arguments
@@ -114,14 +114,14 @@ ctermfg and guifg are ignored. {group-name}/{group-name} Two highlight group nam
 :highlight Cursor gui=reverse guifg=NONE guibg=NONE
 :highlight Cursor gui=NONE guifg=bg guibg=fg
 
+<br>
 
-
-guifont
-
+# guifont
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 This is a list of fonts which will be used for the GUI version of Vim.
  In its simplest form the value is just one font name. When
  the font cannot be found you will get an error message. To try other
@@ -159,14 +159,14 @@ Examples:
 :set guifont=courier_new:h12:w5:b:cRUSSIAN
 :set guifont=Andale_Mono:h7.5:w4.5
 
+<br>
 
-
-guifontwide
-
+# guifontwide
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 Comma-separated list of fonts to be used for double-width characters.
  The first font that can be loaded is used.
  Note: The size of these fonts must be exactly twice as wide as the one
@@ -174,14 +174,14 @@ Comma-separated list of fonts to be used for double-width characters.
  When 'guifont' has a valid font and 'guifontwide' is empty Vim will
  attempt to set 'guifontwide' to a matching double-width font.
 
+<br>
 
-
-guioptions
-
+# guioptions
+### Type
 string (default "egmrLT"  (MS-Windows))
-
+### Scope
 global
-
+### Description
 This option only has an effect in the GUI version of Vim. It is a
  sequence of letters which describes what components and options of the
  GUI should be used.
@@ -277,14 +277,14 @@ This option only has an effect in the GUI version of Vim. It is a
  try to keep 'lines' and 'columns' the same when adding and
  removing GUI components.
 
+<br>
 
-
-guitablabel
-
+# guitablabel
+### Type
 string (default empty)
-
+### Scope
 global
-
+### Description
 When non-empty describes the text to use in a label of the GUI tab
  pages line. When empty and when the result is empty Vim will use a
  default label. See setting-guitablabel for more info.
@@ -297,14 +297,14 @@ When non-empty describes the text to use in a label of the GUI tab
  present in 'guioptions'. For the non-GUI tab pages line 'tabline' is
  used.
 
+<br>
 
-
-guitabtooltip
-
+# guitabtooltip
+### Type
 string (default empty)
-
+### Scope
 global
-
+### Description
 When non-empty describes the text to use in a tooltip for the GUI tab
  pages line. When empty Vim will use a default tooltip.
  This option is otherwise just like 'guitablabel' above.

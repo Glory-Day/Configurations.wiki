@@ -1,22 +1,23 @@
-icon
-
+# icon
+### Type
 boolean (default off, on when title can be restored)
-
+### Scope
 global
+### Description
  When on, the icon text of the window will be set to the value of
  'iconstring' (if it is not empty), or to the name of the file
  currently being edited. Only the last part of the name is used.
  Overridden by the 'iconstring' option.
  Only works if the terminal supports setting window icons.
 
+<br>
 
-
-iconstring
-
+# iconstring
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 When this option is not empty, it will be used for the icon text of
  the window. This happens only when the 'icon' option is on.
  Only works if the terminal supports setting window icon text
@@ -25,55 +26,55 @@ When this option is not empty, it will be used for the icon text of
  'titlestring' for example settings.
  This option cannot be set in a modeline when 'modelineexpr' is off.
 
+<br>
 
-
-ignorecase
-
+# ignorecase
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 Ignore case in search patterns. Also used when searching in the tags
  file.
  Also see 'smartcase' and 'tagcase'.
  Can be overruled by using "\c" or "\C" in the pattern, see
  /ignorecase.
 
+<br>
 
-
-imcmdline
-
+# imcmdline
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 When set the Input Method is always on when starting to edit a command
  line, unless entering a search pattern (see 'imsearch' for that).
  Setting this option is useful when your input method allows entering
  English characters directly, e.g., when it's used to type accented
  characters with dead keys.
 
+<br>
 
-
-imdisable
-
+# imdisable
+### Type
 boolean (default off, on for some systems (SGI))
-
+### Scope
 global
-
+### Description
 When set the Input Method is never used. This is useful to disable
  the IM when it doesn't work properly.
  Currently this option is on by default for SGI/IRIX machines. This
  may change in later releases.
 
+<br>
 
-
-iminsert
-
+# iminsert
+### Type
 number (default 0)
-
+### Scope
 local to buffer
-
+### Description
 Specifies whether :lmap or an Input Method (IM) is to be used in
  Insert mode. Valid values:
  0 :lmap is off and IM is off
@@ -89,14 +90,14 @@ Specifies whether :lmap or an Input Method (IM) is to be used in
  The value is set to 1 when setting 'keymap' to a valid keymap name.
  It is also used for the argument of commands like "r" and "f".
 
+<br>
 
-
-imsearch
-
+# imsearch
+### Type
 number (default -1)
-
+### Scope
 local to buffer
-
+### Description
 Specifies whether :lmap or an Input Method (IM) is to be used when
  entering a search pattern. Valid values:
  -1 the value of 'iminsert' is used, makes it look like
@@ -109,14 +110,14 @@ Specifies whether :lmap or an Input Method (IM) is to be used when
  The value is set to 1 when it is not -1 and setting the 'keymap'
  option to a valid keymap name.
 
+<br>
 
-
-inccommand
-
+# inccommand
+### Type
 string (default "nosplit")
-
+### Scope
 global
-
+### Description
 When nonempty, shows the effects of :substitute, :smagic,
  :snomagic and user commands with the :command-preview flag as you
  type.
@@ -129,14 +130,14 @@ When nonempty, shows the effects of :substitute, :smagic,
  'redrawtime') then 'inccommand' is automatically disabled until
  Command-line-mode is done.
 
+<br>
 
-
-include
-
+# include
+### Type
 string (default "")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 Pattern to be used to find an include command. It is a search
  pattern, just like for the "/" command (See pattern). This option
  is used for the commands "[i", "]I", "[d", etc.
@@ -148,14 +149,14 @@ Pattern to be used to find an include command. It is a search
  'includeexpr' to process the matched text.
  See option-backslash about including spaces and backslashes.
 
+<br>
 
-
-includeexpr
-
+# includeexpr
+### Type
 string (default "")
-
+### Scope
 local to buffer
-
+### Description
 Expression to be used to transform the string found with the 'include'
  option to a file name. Mostly useful to change "." to "/" for Java:
 :setlocal includeexpr=substitute(v:fname,'\\.','/','g')
@@ -179,14 +180,14 @@ setlocal includeexpr=<SID>SomeIncludeExpr(v:fname)
  It is not allowed to change text or jump to another window while
  evaluating 'includeexpr' textlock.
 
+<br>
 
-
-incsearch
-
+# incsearch
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 While typing a search command, show where the pattern, as it was typed
  so far, matches. The matched string is highlighted. If the pattern
  is invalid or not found, nothing is shown. The screen will be updated
@@ -218,14 +219,14 @@ augroup END
  CTRL-R CTRL-W can be used to add the word at the end of the current
  match, excluding the characters that were already typed.
 
+<br>
 
-
-indentexpr
-
+# indentexpr
+### Type
 string (default "")
-
+### Scope
 local to buffer
-
+### Description
 Expression which is evaluated to obtain the proper indent for a line.
  It is used when a new line is created, for the = operator and
  in Insert mode as specified with the 'indentkeys' option.
@@ -260,25 +261,27 @@ set indentexpr=<SID>SomeIndentExpr()
  It is not allowed to change text or jump to another window while
  evaluating 'indentexpr' textlock.
 
+<br>
 
-
-indentkeys
-
+# indentkeys
+### Type
 string (default "0{,0},0),0],:,0#,!^F,o,O,e")
-
+### Scope
 local to buffer
- A list of keys that, when typed in Insert mode, cause reindenting of
+### Description
+A list of keys that, when typed in Insert mode, cause reindenting of
  the current line. Only happens if 'indentexpr' isn't empty.
  The format is identical to 'cinkeys', see indentkeys-format.
  See C-indenting and indent-expression.
 
+<br>
 
-infercase
-
+# infercase
+### Type
 boolean (default off)
-
+### Scope
 local to buffer
-
+### Description
 When doing keyword completion in insert mode ins-completion, and
  'ignorecase' is also on, the case of the match is adjusted depending
  on the typed text. If the typed text contains a lowercase letter
@@ -288,16 +291,16 @@ When doing keyword completion in insert mode ins-completion, and
  and there is a letter before it, the completed part is made uppercase.
  With 'noinfercase' the match is used as-is.
 
+<br>
 
-
-isfname
-
+# isfname
+### Type
 string (default for Windows:
  "@,48-57,/,\,.,-,_,+,,,#,$,%,{,},[,],:,@-@,!,~,="
   otherwise: "@,48-57,/,.,-,_,+,,,#,$,%,~,=")
-
+### Scope
 global
-
+### Description
 The characters specified by this option are included in file names and
  path names. Filenames are used for commands like "gf", "[i" and in
  the tags file. It is also used for "\f" in a pattern.
@@ -342,16 +345,16 @@ The characters specified by this option are included in file names and
  comma, plus <Tab>.
  See option-backslash about including spaces and backslashes.
 
+<br>
 
-
-isident
-
+# isident
+### Type
 string (default for Windows:
  "@,48-57,_,128-167,224-235"
  otherwise: "@,48-57,_,192-255")
-
+### Scope
 global
-
+### Description
 The characters given by this option are included in identifiers.
  Identifiers are used in recognizing environment variables and after a
  match of the 'define' option. It is also used for "\i" in a
@@ -362,14 +365,14 @@ The characters given by this option are included in identifiers.
  expand "$HOME/.local/state/nvim/shada/main.shada". Maybe you should
  change 'iskeyword' instead.
 
+<br>
 
-
-iskeyword
-
+# iskeyword
+### Type
 string (default: @,48-57,_,192-255)
-
+### Scope
 local to buffer
-
+### Description
 Keywords are used in searching and recognizing with many commands:
  "w", "*", "[i", etc. It is also used for "\k" in a pattern. See
  'isfname' for a description of the format of this option. For '@'
@@ -383,14 +386,14 @@ Keywords are used in searching and recognizing with many commands:
  This option also influences syntax highlighting, unless the syntax
  uses :syn-iskeyword.
 
+<br>
 
-
-isprint
-
+# isprint
+### Type
 string (default: "@,161-255")
-
+### Scope
 global
-
+### Description
 The characters given by this option are displayed directly on the
  screen. It is also used for "\p" in a pattern. The characters from
  space (ASCII 32) to '~' (ASCII 126) are always displayed directly,

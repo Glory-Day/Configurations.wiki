@@ -1,9 +1,9 @@
-magic
-
+# magic
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 Changes the special characters that can be used in search patterns.
  See pattern.
  WARNING: Switching this option off most likely breaks plugins! That
@@ -12,14 +12,14 @@ Changes the special characters that can be used in search patterns.
  situation write patterns that work when 'magic' is on. Include "\M"
  when you want to /\M.
 
+<br>
 
-
-makeef
-
+# makeef
+### Type
 string (default: "")
-
+### Scope
 global
-
+### Description
 Name of the errorfile for the :make command (see :make_makeprg)
  and the :grep command.
  When it is empty, an internally generated temp file will be used.
@@ -32,14 +32,14 @@ Name of the errorfile for the :make command (see :make_makeprg)
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-makeencoding
-
+# makeencoding
+### Type
 string (default "")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 Encoding used for reading the output of external commands. When empty,
  encoding is not converted.
  This is used for :make, :lmake, :grep, :lgrep, :grepadd,
@@ -50,14 +50,14 @@ Encoding used for reading the output of external commands. When empty,
  setting to the system locale encoding. Example:
 :set makeencoding=char " system locale is used
 
+<br>
 
-
-makeprg
-
+# makeprg
+### Type
 string (default "make")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 Program to use for the ":make" command. See :make_makeprg.
  This option may contain '%' and '#' characters (see :_% and :_#),
  which are expanded to the current and alternate file name. Use ::S
@@ -74,14 +74,14 @@ Program to use for the ":make" command. See :make_makeprg.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-matchpairs
-
+# matchpairs
+### Type
 string (default "(:),{:},[:]")
-
+### Scope
 local to buffer
-
+### Description
 Characters that form pairs. The % command jumps from one to the
  other.
  Only character pairs are allowed that are different, thus you cannot
@@ -96,26 +96,26 @@ Characters that form pairs. The % command jumps from one to the
  For a more advanced way of using "%", see the matchit.vim plugin in
  the $VIMRUNTIME/plugin directory. add-local-help
 
+<br>
 
-
-matchtime
-
+# matchtime
+### Type
 number (default 5)
-
+### Scope
 global
-
+### Description
 Tenths of a second to show the matching paren, when 'showmatch' is
  set. Note that this is not in milliseconds, like other options that
  set a time. This is to be compatible with Nvi.
 
+<br>
 
-
-maxfuncdepth
-
+# maxfuncdepth
+### Type
 number (default 100)
-
+### Scope
 global
-
+### Description
 Maximum depth of function calls for user functions. This normally
  catches endless recursion. When using a recursive function with
  more depth, set 'maxfuncdepth' to a bigger number. But this will use
@@ -124,28 +124,28 @@ Maximum depth of function calls for user functions. This normally
  command recursion, see E169.
  See also :function.
 
+<br>
 
-
-maxmapdepth
-
+# maxmapdepth
+### Type
 number (default 1000)
-
+### Scope
 global
-
+### Description
 Maximum number of times a mapping is done without resulting in a
  character to be used. This normally catches endless mappings, like
  ":map x y" with ":map y x". It still does not catch ":map g wg",
  because the 'w' is used before the next mapping is done. See also
  key-mapping.
 
+<br>
 
-
-maxmempattern
-
+# maxmempattern
+### Type
 number (default 1000)
-
+### Scope
 global
-
+### Description
 Maximum amount of memory (in Kbyte) to use for pattern matching.
  The maximum value is about 2000000. Use this to work without a limit.
  E363
@@ -159,26 +159,26 @@ Maximum amount of memory (in Kbyte) to use for pattern matching.
  Vim may run out of memory before hitting the 'maxmempattern' limit, in
  which case you get an "Out of memory" error instead.
 
+<br>
 
-
-menuitems
-
+# menuitems
+### Type
 number (default 25)
-
+### Scope
 global
-
+### Description
 Maximum number of items to use in a menu. Used for menus that are
  generated from a list of items, e.g., the Buffers menu. Changing this
  option has no direct effect, the menu must be refreshed first.
 
+<br>
 
-
-mkspellmem
-
+# mkspellmem
+### Type
 string (default "460000,2000,500")
-
+### Scope
 global
-
+### Description
 Parameters for :mkspell. This tunes when to start compressing the
  word tree. Compression can be slow when there are many words, but
  it's needed to avoid running out of memory. The amount of memory used
@@ -208,64 +208,64 @@ Parameters for :mkspell. This tunes when to start compressing the
  languages, no matter what you set 'mkspellmem' to.
  This option cannot be set from a modeline or in the sandbox.
 
+<br>
 
-
-modeline
-
+# modeline
+### Type
 boolean (default: on (off for root))
-
+### Scope
 local to buffer
-
+### Description
 If 'modeline' is on 'modelines' gives the number of lines that is
  checked for set commands. If 'modeline' is off or 'modelines' is zero
  no lines are checked. See modeline.
 
+<br>
 
-
-modelineexpr
-
+# modelineexpr
+### Type
 boolean (default: off)
-
+### Scope
 global
-
+### Description
 When on allow some options that are an expression to be set in the
  modeline. Check the option for whether it is affected by
  'modelineexpr'. Also see modeline.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-modelines
-
+# modelines
+### Type
 number (default 5)
-
+### Scope
 global
-
+### Description
 If 'modeline' is on 'modelines' gives the number of lines that is
  checked for set commands. If 'modeline' is off or 'modelines' is zero
  no lines are checked. See modeline.
 
+<br>
 
-
-modifiable
-
+# modifiable
+### Type
 boolean (default on)
-
+### Scope
 local to buffer
-
+### Description
 When off the buffer contents cannot be changed. The 'fileformat' and
  'fileencoding' options also can't be changed.
  Can be reset on startup with the -M command line argument.
 
+<br>
 
-
-modified
-
+# modified
+### Type
 boolean (default off)
-
+### Scope
 local to buffer
-
+### Description
 When on, the buffer is considered to be modified. This option is set
  when:
  1. A change was made to the text since it was last written. Using the
@@ -288,26 +288,26 @@ When on, the buffer is considered to be modified. This option is set
  Note that the text may actually be the same, e.g. 'modified' is set
  when using "rA" on an "A".
 
+<br>
 
-
-more
-
+# more
+### Type
 boolean (default: on)
-
+### Scope
 global
-
+### Description
 When on, listings pause when the whole screen is filled. You will get
  the more-prompt. When this option is off there are no pauses, the
  listing continues until finished.
 
+<br>
 
-
-mouse
-
+# mouse
+### Type
 string (default "nvi")
-
+### Scope
 global
-
+### Description
 Enables mouse support. For example, to enable the mouse in Normal mode
  and Visual mode:
 :set mouse=nv
@@ -337,40 +337,40 @@ Enables mouse support. For example, to enable the mouse in Normal mode
  'mousehide' hide mouse pointer while typing text
  'selectmode' whether to start Select mode or Visual mode
 
+<br>
 
-
-mousefocus
-
+# mousefocus
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 The window that the mouse pointer is on is automatically activated.
  When changing the window layout or window focus in another way, the
  mouse pointer is moved to the window with keyboard focus. Off is the
  default because it makes using the pull down menus a little goofy, as
  a pointer transit may activate a window unintentionally.
 
+<br>
 
-
-mousehide
-
+# mousehide
+### Type
 boolean (default on)
-
+### Scope
 global
  {only works in the GUI}
-
+### Description
 When on, the mouse pointer is hidden when characters are typed.
  The mouse pointer is restored when the mouse is moved.
 
+<br>
 
-
-mousemodel
-
+# mousemodel
+### Type
 string (default "popup_setpos")
-
+### Scope
 global
-
+### Description
 Sets the model to use for the mouse. The name mostly specifies what
  the right mouse button is used for:
  extend Right mouse button extends a selection. This works
@@ -415,28 +415,28 @@ Sets the model to use for the mouse. The name mostly specifies what
  "g<LeftMouse>" is "<C-LeftMouse> (jump to tag under mouse click)
  "g<RightMouse>" is "<C-RightMouse> ("CTRL-T")
 
+<br>
 
-
-mousemoveevent
-
+# mousemoveevent
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 When on, mouse move events are delivered to the input queue and are
  available for mapping. The default, off, avoids the mouse movement
  overhead except when needed.
  Warning: Setting this option can make pending mappings to be aborted
  when the mouse is moved.
 
+<br>
 
-
-mousescroll
-
+# mousescroll
+### Type
 string (default "ver:3,hor:6")
-
+### Scope
 global
-
+### Description
 This option controls the number of lines / columns to scroll by when
  scrolling with a mouse. The option is a comma separated list of parts.
  Each part consists of a direction and a count as follows:
@@ -453,15 +453,15 @@ This option controls the number of lines / columns to scroll by when
  Will make Nvim scroll 5 lines at a time when scrolling vertically, and
  scroll 2 columns at a time when scrolling horizontally.
 
+<br>
 
-
-mouseshape
-
+# mouseshape
+### Type
 string (default "i:beam,r:beam,s:updown,sd:cross,
  m:no,ml:up-arrow,v:rightup-arrow")
-
+### Scope
 global
-
+### Description
 This option tells Vim what the mouse pointer should look like in
  different modes. The option is a comma-separated list of parts, much
  like used for 'guicursor'. Each part consist of a mode/location-list
@@ -517,13 +517,13 @@ This option tells Vim what the mouse pointer should look like in
  indicate no input when the hit-enter prompt is displayed (since
  clicking the mouse has no effect in this state.)
 
+<br>
 
-
-mousetime
-
+# mousetime
+### Type
 number (default 500)
-
+### Scope
 global
-
+### Description
 Defines the maximum time in msec between two mouse clicks for the
  second click to be recognized as a multi click.

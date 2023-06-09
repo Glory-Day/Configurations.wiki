@@ -1,9 +1,9 @@
-readonly
-
+# readonly
+### Type
 boolean (default off)
-
+### Scope
 local to buffer
-
+### Description
 If on, writes fail unless you use a '!'. Protects you from
  accidentally overwriting a file. Default on when Vim is started
  in read-only mode ("vim -R") or when the executable is called "view".
@@ -13,14 +13,14 @@ If on, writes fail unless you use a '!'. Protects you from
  newly edited buffer.
  See 'modifiable' for disallowing changes to the buffer.
 
+<br>
 
-
-redrawdebug
-
+# redrawdebug
+### Type
 string (default '')
-
+### Scope
 global
-
+### Description
 Flags to change the way redrawing works, for debugging purposes.
  Most useful with 'writedelay' set to some reasonable value.
  Supports the following flags:
@@ -52,14 +52,14 @@ Flags to change the way redrawing works, for debugging purposes.
   nodelta Send all internally redrawn cells to the UI, even if
  they are unchanged from the already displayed state.
 
+<br>
 
-
-redrawtime
-
+# redrawtime
+### Type
 number (default 2000)
-
+### Scope
 global
-
+### Description
 Time in milliseconds for redrawing the display. Applies to
  'hlsearch', 'inccommand', :match highlighting and syntax
  highlighting.
@@ -70,14 +70,14 @@ Time in milliseconds for redrawing the display. Applies to
  This is used to avoid that Vim hangs when using a very complicated
  pattern.
 
+<br>
 
-
-regexpengine
-
+# regexpengine
+### Type
 number (default 0)
-
+### Scope
 global
-
+### Description
 This selects the default regexp engine. two-engines
  The possible values are:
  0 automatic selection
@@ -91,14 +91,14 @@ This selects the default regexp engine. two-engines
  many states. This should prevent Vim from hanging on a combination of
  a complex pattern with long text.
 
+<br>
 
-
-relativenumber
-
+# relativenumber
+### Type
 boolean (default off)
-
+### Scope
 local to window
-
+### Description
 Show the line number relative to the line with the cursor in front of
  each line. Relative line numbers help you use the count you can
  precede some vertical motion commands (e.g. j k + -) with, without
@@ -116,40 +116,40 @@ Show the line number relative to the line with the cursor in front of
  'number', see number_relativenumber for all combinations of the two
  options.
 
+<br>
 
-
-report
-
+# report
+### Type
 number (default 2)
-
+### Scope
 global
-
+### Description
 Threshold for reporting number of lines changed. When the number of
  changed lines is more than 'report' a message will be given for most
  ":" commands. If you want it always, set 'report' to 0.
  For the ":substitute" command the number of substitutions is used
  instead of the number of lines.
 
+<br>
 
-
-revins
-
+# revins
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 Inserting characters in Insert mode will work backwards. See "typing
  backwards" ins-reverse. This option can be toggled with the CTRL-_
  command in Insert mode, when 'allowrevins' is set.
 
+<br>
 
-
-rightleft
-
+# rightleft
+### Type
 boolean (default off)
-
+### Scope
 local to window
-
+### Description
 When on, display orientation becomes right-to-left, i.e., characters
  that are stored in the file appear from the right to the left.
  Using this option, it is possible to edit files for languages that
@@ -160,28 +160,28 @@ When on, display orientation becomes right-to-left, i.e., characters
  and left-to-right strings so that both sets are displayed properly
  in different windows). Also see rileft.txt.
 
+<br>
 
-
-rightleftcmd
-
+# rightleftcmd
+### Type
 string (default "search")
-
+### Scope
 local to window
-
+### Description
 Each word in this option enables the command line editing to work in
  right-to-left mode for a group of commands:
  search "/" and "?" commands
  This is useful for languages such as Hebrew, Arabic and Farsi.
  The 'rightleft' option must be set for 'rightleftcmd' to take effect.
 
+<br>
 
-
-ruler
-
+# ruler
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 Show the line and column number of the cursor position, separated by a
  comma. When there is room, the relative position of the displayed
  text in the file is shown on the far right:
@@ -205,14 +205,14 @@ Show the line and column number of the cursor position, separated by a
  If you don't want to see the ruler all the time but want to know where
  you are, use "g CTRL-G" g_CTRL-G.
 
+<br>
 
-
-rulerformat
-
+# rulerformat
+### Type
 string (default empty)
-
+### Scope
 global
-
+### Description
 When this option is not empty, it determines the content of the ruler
  string, as displayed for the 'ruler' option.
  The format of this option is like that of 'statusline'.
@@ -222,10 +222,10 @@ When this option is not empty, it determines the content of the ruler
  Example:
 :set rulerformat=%15(%c%V\ %p%%%)
 
+<br>
 
-
-runtimepath
-
+# runtimepath
+### Type
 string (default:  "$XDG_CONFIG_HOME/nvim,
  $XDG_CONFIG_DIRS[1]/nvim,
  $XDG_CONFIG_DIRS[2]/nvim,
@@ -243,9 +243,9 @@ string (default:  "$XDG_CONFIG_HOME/nvim,
  $XDG_CONFIG_DIRS[2]/nvim/after,
  $XDG_CONFIG_DIRS[1]/nvim/after,
  $XDG_CONFIG_HOME/nvim/after")
-
+### Scope
 global
-
+### Description
 List of directories to be searched for these runtime files:
   filetype.lua filetypes new-filetype
   autoload/ automatically loaded scripts autoload-functions

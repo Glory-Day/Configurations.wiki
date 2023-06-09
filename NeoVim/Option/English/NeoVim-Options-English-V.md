@@ -1,9 +1,9 @@
-varsofttabstop
-
+# varsofttabstop
+### Type
 string (default "")
-
+### Scope
 local to buffer
-
+### Description
 A list of the number of spaces that a <Tab> counts for while editing,
  such as inserting a <Tab> or using <BS>. It "feels" like variable-
  width <Tab>s are being inserted, while in fact a mixture of spaces
@@ -18,14 +18,14 @@ A list of the number of spaces that a <Tab> counts for while editing,
  Note that the value of 'softtabstop' will be ignored while
  'varsofttabstop' is set.
 
+<br>
 
-
-vartabstop
-
+# vartabstop
+### Type
 string (default "")
-
+### Scope
 local to buffer
-
+### Description
 A list of the number of spaces that a <Tab> in the file counts for,
  separated by commas. Each value corresponds to one tab, with the
  final value applying to all subsequent tabs. For example:
@@ -35,14 +35,14 @@ A list of the number of spaces that a <Tab> in the file counts for,
  Note that the value of 'tabstop' will be ignored while 'vartabstop'
  is set.
 
+<br>
 
-
-verbose
-
+# verbose
+### Type
 number (default 0)
-
+### Scope
 global
-
+### Description
 Sets the verbosity level. Also set by -V and :verbose.
  Tracing of options in Lua scripts is activated at level 1; Lua scripts
  are not traced with verbose=0, for performance.
@@ -65,14 +65,14 @@ Sets the verbosity level. Also set by -V and :verbose.
  16 Ex commands.
  If 'verbosefile' is set then the verbose messages are not displayed.
 
+<br>
 
-
-verbosefile
-
+# verbosefile
+### Type
 string (default empty)
-
+### Scope
 global
-
+### Description
 When not empty all messages are written in a file with this name.
  When the file exists messages are appended.
  Writing to the file ends when Vim exits or when 'verbosefile' is made
@@ -81,26 +81,26 @@ When not empty all messages are written in a file with this name.
  The difference with :redir is that verbose messages are not
  displayed when 'verbosefile' is set.
 
+<br>
 
-
-viewdir
-
+# viewdir
+### Type
 string (default: "$XDG_STATE_HOME/nvim/view//")
-
+### Scope
 global
-
+### Description
 Name of the directory where to store files for :mkview.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-viewoptions
-
+# viewoptions
+### Type
 string (default: "folds,cursor,curdir")
-
+### Scope
 global
-
+### Description
 Changes the effect of the :mkview command. It is a comma-separated
  list of words. Each word enables saving and restoring something:
  word save and restore
@@ -114,14 +114,14 @@ Changes the effect of the :mkview command. It is a comma-separated
  slash deprecated Always enabled. Uses "/" in filenames.
  unix deprecated Always enabled. Uses "\n" line endings.
 
+<br>
 
-
-virtualedit
-
+# virtualedit
+### Type
 string (default "")
-
+### Scope
 global or local to window global-local
-
+### Description
 A comma-separated list of these words:
  block Allow virtual editing in Visual block mode.
  insert Allow virtual editing in Insert mode.
@@ -148,12 +148,12 @@ A comma-separated list of these words:
  not get a warning for it.
  When combined with other words, "none" is ignored.
 
+<br>
 
-
-visualbell
-
+# visualbell
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 Use visual bell instead of beeping. Also see 'errorbells'.

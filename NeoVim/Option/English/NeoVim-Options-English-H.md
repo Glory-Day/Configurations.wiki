@@ -1,10 +1,10 @@
-helpfile
-
+# helpfile
+### Type
 string (default (MS-Windows) "$VIMRUNTIME\doc\help.txt"
  (others) "$VIMRUNTIME/doc/help.txt")
-
+### Scope
 global
-
+### Description
 Name of the main help file. All distributed help files should be
  placed together in one directory. Additionally, all "doc" directories
  in 'runtimepath' will be used.
@@ -15,28 +15,28 @@ Name of the main help file. All distributed help files should be
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-helpheight
-
+# helpheight
+### Type
 number (default 20)
-
+### Scope
 global
-
+### Description
 Minimal initial height of the help window when it is opened with the
  ":help" command. The initial height of the help window is half of the
  current window, or (when the 'ea' option is on) the same as other
  windows. When the height is less than 'helpheight', the height is
  set to 'helpheight'. Set to zero to disable.
 
+<br>
 
-
-helplang
-
+# helplang
+### Type
 string (default: messages language or empty)
-
+### Scope
 global
-
+### Description
 Comma-separated list of languages. Vim will use the first language
  for which the desired help can be found. The English help will always
  be used as a last resort. You can add "en" to prefer English over
@@ -50,14 +50,14 @@ Comma-separated list of languages. Vim will use the first language
  try to find the tag in the current language before using this option.
  See help-translated.
 
+<br>
 
-
-hidden
-
+# hidden
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 When off a buffer is unloaded (including loss of undo information)
  when it is abandoned. When on a buffer becomes hidden when it is
  abandoned. A buffer displayed in another window does not become
@@ -70,27 +70,27 @@ the '!' flag was used Also see windows.
  To hide a specific buffer use the 'bufhidden' option.
  'hidden' is set for one command with ":hide {command}" :hide.
 
+<br>
 
-
-history
-
+# history
+### Type
 number (default: 10000)
-
+### Scope
 global
-
+### Description
 A history of ":" commands, and a history of previous search patterns
  is remembered. This option decides how many entries may be stored in
  each of these histories (see cmdline-editing).
  The maximum value is 10000.
 
+<br>
 
-
-hlsearch
-
+# hlsearch
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 When there is a previous search pattern, highlight all its matches.
  The hl-Search highlight group determines the highlighting for all
  matches not under the cursor while the hl-CurSearch highlight group

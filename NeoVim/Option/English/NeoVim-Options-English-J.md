@@ -1,9 +1,9 @@
-jumpoptions
-
+# jumpoptions
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 List of words that change the behavior of the jumplist.
  stack Make the jumplist behave like the tagstack or like a
  web browser. Relative location of entries in the
@@ -15,13 +15,13 @@ List of words that change the behavior of the jumplist.
  alternate-file or using mark-motions try to
  restore the mark-view in which the action occurred.
 
+<br>
 
-
-joinspaces
-
+# joinspaces
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 Insert two spaces after a '.', '?' and '!' with a join command.
  Otherwise only one space is inserted.

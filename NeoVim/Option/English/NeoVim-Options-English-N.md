@@ -1,9 +1,9 @@
-nrformats
-
+# nrformats
+### Type
 string (default "bin,hex")
-
+### Scope
 local to buffer
-
+### Description
 This defines what bases Vim will consider for numbers when using the
  CTRL-A and CTRL-X commands for adding to and subtracting from a number
  respectively; see CTRL-A for more info on these commands.
@@ -31,14 +31,14 @@ This defines what bases Vim will consider for numbers when using the
  considered decimal. This also happens for numbers that are not
  recognized as octal or hex.
 
+<br>
 
-
-number
-
+# number
+### Type
 boolean (default off)
-
+### Scope
 local to window
-
+### Description
 Print the line number in front of each line. When the 'n' option is
  excluded from 'cpoptions' a wrapped line will not use the column of
  line numbers.
@@ -58,14 +58,14 @@ Print the line number in front of each line. When the 'n' option is
 |nobody | 3 nobody | 0 nobody |3 nobody
 |there | 4 there | 1 there | 1 there
 
+<br>
 
-
-numberwidth
-
+# numberwidth
+### Type
 number (default: 4)
-
+### Scope
 local to window
-
+### Description
 Minimal number of columns to use for the line number. Only relevant
  when the 'number' or 'relativenumber' option is set or printing lines
  with a line number. Since one space is always between the number and

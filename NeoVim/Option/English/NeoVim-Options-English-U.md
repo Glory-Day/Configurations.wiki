@@ -1,9 +1,9 @@
-undodir
-
+# undodir
+### Type
 string (default "$XDG_STATE_HOME/nvim/undo//")
-
+### Scope
 global
-
+### Description
 List of directory names for undo files, separated with commas.
  See 'backupdir' for details of the format.
  "." means using the directory of the file. The undo file name for
@@ -24,14 +24,14 @@ List of directory names for undo files, separated with commas.
  though the trailing slashes are present (see 'backupdir' for what this
  means).
 
+<br>
 
-
-undofile
-
+# undofile
+### Type
 boolean (default off)
-
+### Scope
 local to buffer
-
+### Description
 When on, Vim automatically saves undo history to an undo file when
  writing a buffer to a file, and restores undo history from the same
  file on buffer read.
@@ -41,14 +41,14 @@ When on, Vim automatically saves undo history to an undo file when
  before a reload to be saved for undo.
  When 'undofile' is turned off the undo file is NOT deleted.
 
+<br>
 
-
-undolevels
-
+# undolevels
+### Type
 number (default 1000)
-
+### Scope
 global or local to buffer global-local
-
+### Description
 Maximum number of changes that can be undone. Since undo information
  is kept in memory, higher numbers will cause more memory to be used.
  Nevertheless, a single change can already use a large amount of memory.
@@ -65,14 +65,14 @@ setlocal ul=-1
  The local value is set to -123456 when the global value is to be used.
  Also see clear-undo.
 
+<br>
 
-
-undoreload
-
+# undoreload
+### Type
 number (default 10000)
-
+### Scope
 global
-
+### Description
 Save the whole buffer for undo when reloading it. This applies to the
  ":e!" command and reloading for when the buffer changed outside of
  Vim. FileChangedShell
@@ -83,14 +83,14 @@ Save the whole buffer for undo when reloading it. This applies to the
  Note that this causes the whole buffer to be stored in memory. Set
  this option to a lower value if you run out of memory.
 
+<br>
 
-
-updatecount
-
+# updatecount
+### Type
 number (default: 200)
-
+### Scope
 global
-
+### Description
 After typing this many characters the swap file will be written to
  disk. When zero, no swap file will be created at all (see chapter on
  recovery crash-recovery). 'updatecount' is set to zero by starting
@@ -103,14 +103,14 @@ After typing this many characters the swap file will be written to
  This option has no meaning in buffers where 'buftype' is "nofile"
  or "nowrite".
 
+<br>
 
-
-updatetime
-
+# updatetime
+### Type
 number (default 4000)
-
+### Scope
 global
-
+### Description
 If this many milliseconds nothing is typed the swap file will be
  written to disk (see crash-recovery). Also used for the
  CursorHold autocommand event.

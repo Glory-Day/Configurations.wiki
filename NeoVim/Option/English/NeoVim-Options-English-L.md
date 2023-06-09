@@ -1,9 +1,10 @@
-langmap
-
+# langmap
+### Type
 string (default "")
-
+### Scope
 global
- This option allows switching your keyboard into a special language
+### Description
+This option allows switching your keyboard into a special language
  mode. When you are typing text in Insert mode the characters are
  inserted directly. When in Normal mode the 'langmap' option takes
  care of translating these special characters to the original meaning
@@ -40,14 +41,14 @@ global
  allowing to switch between mappings for different languages/encodings.
  Use a mapping to avoid having to type it each time!
 
+<br>
 
-
-langmenu
-
+# langmenu
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 Language to use for menu translation. Tells which file is loaded
  from the "lang" directory in 'runtimepath':
 "lang/menu_" .. &langmenu .. ".vim"
@@ -67,25 +68,26 @@ Language to use for menu translation. Tells which file is loaded
 :source $VIMRUNTIME/menu.vim
  Warning: This deletes all menus that you defined yourself!
 
+<br>
 
-langremap
-
+# langremap
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 When off, setting 'langmap' does not apply to characters resulting from
  a mapping. If setting 'langmap' disables some of your mappings, make
  sure this option is off.
 
+<br>
 
-
-laststatus
-
+# laststatus
+### Type
 number (default 2)
-
+### Scope
 global
-
+### Description
 The value of this option influences when the last window will have a
  status line:
  0: never
@@ -95,14 +97,14 @@ The value of this option influences when the last window will have a
  The screen looks nicer with a status line if you have several
  windows, but it takes another screen line. status-line
 
+<br>
 
-
-lazyredraw
-
+# lazyredraw
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 When this option is set, the screen will not be redrawn while
  executing macros, registers and other commands that have not been
  typed. Also, updating the window title is postponed. To force an
@@ -111,14 +113,14 @@ When this option is set, the screen will not be redrawn while
  temporarily when performing an operation where redrawing may cause
  flickering or cause a slow down.
 
+<br>
 
-
-linebreak
-
+# linebreak
+### Type
 boolean (default off)
-
+### Scope
 local to window
-
+### Description
 If on, Vim will wrap long lines at a character in 'breakat' rather
  than at the last character that fits on the screen. Unlike
  'wrapmargin' and 'textwidth', this does not insert <EOL>s in the file,
@@ -129,14 +131,14 @@ If on, Vim will wrap long lines at a character in 'breakat' rather
  Note that <Tab> characters after an <EOL> are mostly not displayed
  with the right amount of white space.
 
+<br>
 
-
-lines
-
+# lines
+### Type
 number (default 24 or terminal height)
-
+### Scope
 global
-
+### Description
 Number of lines of the Vim window.
  Normally you don't need to set this. It is done automatically by the
  terminal initialization code.
@@ -148,14 +150,14 @@ Number of lines of the Vim window.
 :set lines=999
  Minimum value is 2, maximum value is 1000.
 
+<br>
 
-
-linespace
-
+# linespace
+### Type
 number (default 0)
-
+### Scope
 global {only in the GUI}
-
+### Description
 Number of pixel lines inserted between characters. Useful if the font
  uses the full character cell height, making lines touch each other.
  When non-zero there is room for underlining.
@@ -164,14 +166,14 @@ Number of pixel lines inserted between characters. Useful if the font
  'linespace' to a negative value. This may cause display problems
  though!
 
+<br>
 
-
-lisp
-
+# lisp
+### Type
 boolean (default off)
-
+### Scope
 local to buffer
-
+### Description
 Lisp mode: When <Enter> is typed in insert mode set the indent for
  the next line to Lisp standards (well, sort of). Also happens with
  "cc" or "S". 'autoindent' must also be on for this to work. The 'p'
@@ -181,14 +183,14 @@ Lisp mode: When <Enter> is typed in insert mode set the indent for
  "=" operator to use this same indentation algorithm rather than
  calling an external program if 'equalprg' is empty.
 
+<br>
 
-
-lispoptions
-
+# lispoptions
+### Type
 string (default "")
-
+### Scope
 local to buffer
-
+### Description
 Comma-separated list of items that influence the Lisp indenting when
  enabled with the 'lisp' option. Currently only one item is
  supported:
@@ -197,25 +199,25 @@ Comma-separated list of items that influence the Lisp indenting when
  Note that when using 'indentexpr' the = operator indents all the
  lines, otherwise the first line is not indented (Vi-compatible).
 
+<br>
 
-
-lispwords
-
+# lispwords
+### Type
 string (default is very long)
-
+### Scope
 global or local to buffer global-local
-
+### Description
 Comma-separated list of words that influence the Lisp indenting when
  enabled with the 'lisp' option.
 
+<br>
 
-
-list
-
+# list
+### Type
 boolean (default off)
-
+### Scope
 local to window
-
+### Description
 List mode: By default, show tabs as ">", trailing spaces as "-", and
  non-breakable space characters as "+". Useful to see the difference
  between tabs and spaces and for trailing blanks. Further changed by
@@ -228,14 +230,14 @@ List mode: By default, show tabs as ">", trailing spaces as "-", and
  or 'wrapmargin') when 'cpoptions' includes 'L'. See 'listchars' for
  changing the way tabs are displayed.
 
+<br>
 
-
-listchars
-
+# listchars
+### Type
 string (default: "tab:> ,trail:-,nbsp:+")
-
+### Scope
 global or local to window global-local
-
+### Description
 Strings to use in 'list' mode and for the :list command. It is a
  comma-separated list of string settings.
  lcs-eol
@@ -323,14 +325,14 @@ set listchars=eol:\\U000021b5
  "precedes". hl-Whitespace for "nbsp", "space", "tab", "multispace",
  "lead" and "trail".
 
+<br>
 
-
-loadplugins
-
+# loadplugins
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 When on the plugin scripts are loaded when starting up load-plugins.
  This option can be reset in your vimrc file to disable the loading
  of plugins.

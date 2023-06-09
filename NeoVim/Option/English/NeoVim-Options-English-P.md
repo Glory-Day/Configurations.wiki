@@ -1,39 +1,39 @@
-packpath
-
+# packpath
+### Type
 string (default: see 'runtimepath')
-
+### Description
 Directories used to find packages. See packages andrtp-packages.
 
+<br>
 
-
-paragraphs
-
+# paragraphs
+### Type
 string (default "IPLPPPQPP TPHPLIPpLpItpplpipbp")
-
+### Scope
 global
-
+### Description
 Specifies the nroff macros that separate paragraphs. These are pairs
  of two letters (see object-motions).
 
+<br>
 
-
-patchexpr
-
+# patchexpr
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 Expression which is evaluated to apply a patch to a file and generate
  the resulting new version of the file. See diff-patchexpr.
 
+<br>
 
-
-patchmode
-
+# patchmode
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 When non-empty the oldest version of a file is kept. This can be used
  to keep the original version of a file if you are changing files in a
  source distribution. Only the first time that a file is written a
@@ -51,14 +51,14 @@ When non-empty the oldest version of a file is kept. This can be used
  recognized as a compressed file.
  Only normal file name characters can be used, "/\*?[|<>" are illegal.
 
+<br>
 
-
-path
-
+# path
+### Type
 string (default: ".,,")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 This is a list of directories which will be searched when using the
  gf, [f, ]f, ^Wf, :find, :sfind, :tabfind and other commands,
  provided that the file being searched for has a relative path (not
@@ -101,14 +101,14 @@ Careful with '\' characters, type two to get one in the option:
  Replace the ';' with a ':' or whatever separator is used. Note that
  this doesn't work when $INCL contains a comma or white space.
 
+<br>
 
-
-preserveindent
-
+# preserveindent
+### Type
 boolean (default off)
-
+### Scope
 local to buffer
-
+### Description
 When changing the indent of the current line, preserve as much of the
  indent structure as possible. Normally the indent is replaced by a
  series of tabs followed by spaces as required (unless 'expandtab' is
@@ -122,37 +122,37 @@ When changing the indent of the current line, preserve as much of the
  Also see 'copyindent'.
  Use :retab to clean up white space.
 
+<br>
 
-
-previewheight
-
+# previewheight
+### Type
 number (default 12)
-
+### Scope
 global
-
+### Description
 Default height for a preview window. Used for :ptag and associated
  commands. Used for CTRL-W_} when no count is given.
 
+<br>
 
-
-previewwindow
-
+# previewwindow
+### Type
 boolean (default off)
-
+### Scope
 local to window
-
+### Description
 Identifies the preview window. Only one window can have this option
  set. It's normally not set directly, but by using one of the commands
  :ptag, :pedit, etc.
 
+<br>
 
-
-pumblend
-
+# pumblend
+### Type
 number (default 0)
-
+### Scope
 global
-
+### Description
 Enables pseudo-transparency for the popup-menu. Valid values are in
  the range of 0 for fully opaque popupmenu (disabled) to 100 for fully
  transparent background. Values between 0-30 are typically most useful.
@@ -163,37 +163,37 @@ Enables pseudo-transparency for the popup-menu. Valid values are in
 :hi PmenuSel blend=0
  UI-dependent. Works best with RGB colors. 'termguicolors'
 
+<br>
 
-
-pumheight
-
+# pumheight
+### Type
 number (default 0)
-
+### Scope
 global
-
+### Description
 Maximum number of items to show in the popup menu
  (ins-completion-menu). Zero means "use available screen space".
 
+<br>
 
-
-pumwidth
-
+# pumwidth
+### Type
 number (default 15)
-
+### Scope
 global
-
+### Description
 Minimum width for the popup menu (ins-completion-menu). If the
  cursor column + 'pumwidth' exceeds screen width, the popup menu is
  nudged to fit on the screen.
 
+<br>
 
-
-pyxversion
-
+# pyxversion
+### Type
 number (default 3)
-
+### Scope
 global
-
+### Description
 Specifies the python version used for pyx* functions and commands
  python_x. As only Python 3 is supported, this always has the value
  1. Setting any other value is an error.

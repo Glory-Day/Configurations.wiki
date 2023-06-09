@@ -1,9 +1,9 @@
-tabline
-
+# tabline
+### Type
 string (default empty)
-
+### Scope
 global
-
+### Description
 When non-empty, this option determines the content of the tab pages
  line at the top of the Vim window. When empty Vim will use a default
  tab pages line. See setting-tabline for more info.
@@ -21,25 +21,25 @@ When non-empty, this option determines the content of the tab pages
  Keep in mind that only one of the tab pages is the current one, others
  are invisible and you can't jump to their windows.
 
+<br>
 
-
-tabpagemax
-
+# tabpagemax
+### Type
 number (default 50)
-
+### Scope
 global
-
+### Description
 Maximum number of tab pages to be opened by the -p command line
  argument or the ":tab all" command. tabpage
 
+<br>
 
-
-tabstop
-
+# tabstop
+### Type
 number (default 8)
-
+### Scope
 local to buffer
-
+### Description
 Number of spaces that a <Tab> in the file counts for. Also see
  the :retab command, and the 'softtabstop' option.
  Note: Setting 'tabstop' to any other value than 8 can make your file
@@ -65,14 +65,14 @@ Number of spaces that a <Tab> in the file counts for. Also see
  The value of 'tabstop' will be ignored if 'vartabstop' is set to
  anything other than an empty string.
 
+<br>
 
-
-tagbsearch
-
+# tagbsearch
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 When searching for a tag (e.g., for the :ta command), Vim can either
  use a binary search or a linear search in a tags file. Binary
  searching makes searching for a tag a LOT faster, but a linear search
@@ -116,14 +116,14 @@ When searching for a tag (e.g., for the :ta command), Vim can either
  This option doesn't affect commands that find all matching tags (e.g.,
  command-line completion and ":help").
 
+<br>
 
-
-tagcase
-
+# tagcase
+### Type
 string (default "followic")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 This option specifies how case is handled when searching the tags
  file:
  followic Follow the 'ignorecase' option
@@ -132,13 +132,14 @@ This option specifies how case is handled when searching the tags
  match Match case
  smart Ignore case unless an upper case letter is used
 
+<br>
 
-
-tagfunc
-
+# tagfunc
+### Type
 string (default: empty)
-
+### Scope
 local to buffer
+### Description
  This option specifies a function to be used to perform tag searches.
  The function gets the tag pattern and should return a List of matching
  tags. See tag-function for an explanation of how to write the
@@ -146,35 +147,35 @@ local to buffer
  lambda or a Funcref. See option-value-function for more
  information.
 
+<br>
 
-
-taglength
-
+# taglength
+### Type
 number (default 0)
-
+### Scope
 global
-
+### Description
 If non-zero, tags are significant up to this number of characters.
 
+<br>
 
-
-tagrelative
-
+# tagrelative
+### Type
 boolean (default: on)
-
+### Scope
 global
-
+### Description
 If on and using a tags file in another directory, file names in that
  tags file are relative to the directory where the tags file is.
 
+<br>
 
-
-tags
-
+# tags
+### Type
 string (default "./tags;,tags")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 Filenames for the tag command, separated by spaces or commas. To
  include a space or comma in a file name, precede it with a backslash
  (see option-backslash about including spaces and backslashes).
@@ -193,14 +194,14 @@ Filenames for the tag command, separated by spaces or commas. To
  file names from the list. This avoids problems when a future version
  uses another default.
 
+<br>
 
-
-tagstack
-
+# tagstack
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 When on, the tagstack is used normally. When off, a ":tag" or
  ":tselect" command with an argument will not push the tag onto the
  tagstack. A following ":tag" without an argument, a ":pop" command or
@@ -209,14 +210,14 @@ When on, the tagstack is used normally. When off, a ":tag" or
  Resetting this option is useful when using a ":tag" command in a
  mapping which should not change the tagstack.
 
+<br>
 
-
-termbidi
-
+# termbidi
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 The terminal is in charge of Bi-directionality of text (as specified
  by Unicode). The terminal is also expected to do the required shaping
  that some languages (such as Arabic) require.
@@ -226,26 +227,26 @@ The terminal is in charge of Bi-directionality of text (as specified
  'arabicshape' is ignored, but 'rightleft' isn't changed automatically.
  For further details see arabic.txt.
 
+<br>
 
-
-termguicolors
-
+# termguicolors
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 Enables 24-bit RGB color in the TUI. Uses "gui" :highlight
  attributes instead of "cterm" attributes. guifg
  Requires an ISO-8613-3 compatible terminal.
 
+<br>
 
-
-termpastefilter
-
+# termpastefilter
+### Type
 string (default: "BS,HT,ESC,DEL")
-
+### Scope
 global
-
+### Description
 A comma-separated list of options for specifying control characters
  to be removed from the text pasted into the terminal window. The
  supported values are:
@@ -258,14 +259,14 @@ A comma-separated list of options for specifying control characters
   Carriage return < ' '
  C1  Control characters 0x80...0x9F
 
+<br>
 
-
-textwidth
-
+# textwidth
+### Type
 number (default 0)
-
+### Scope
 local to buffer
-
+### Description
 Maximum width of text that is being inserted. A longer line will be
  broken after white space to get this width. A zero value disables
  this.
@@ -273,14 +274,14 @@ Maximum width of text that is being inserted. A longer line will be
  'formatoptions' and ins-textwidth.
  When 'formatexpr' is set it will be used to break the line.
 
+<br>
 
-
-thesaurus
-
+# thesaurus
+### Type
 string (default "")
-
+### Scope
 global or local to buffer global-local
-
+### Description
 List of file names, separated by commas, that are used to lookup words
  for thesaurus completion commands i_CTRL-X_CTRL-T. See
  compl-thesaurus.
@@ -294,14 +295,14 @@ List of file names, separated by commas, that are used to lookup words
  another default. Backticks cannot be used in this option for security
  reasons.
 
+<br>
 
-
-thesaurusfunc
-
+# thesaurusfunc
+### Type
 string (default: empty)
-
+### Scope
 global or local to buffer global-local
-
+### Description
 This option specifies a function to be used for thesaurus completion
  with CTRL-X CTRL-T. i_CTRL-X_CTRL-T See compl-thesaurusfunc.
  The value can be the name of a function, a lambda or a Funcref.
@@ -309,37 +310,37 @@ This option specifies a function to be used for thesaurus completion
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-tildeop
-
+# tildeop
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 When on: The tilde command "~" behaves like an operator.
 
+<br>
 
-
-timeout
-
+# timeout
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 This option and 'timeoutlen' determine the behavior when part of a
  mapped key sequence has been received. For example, if <c-f> is
  pressed and 'timeout' is set, Nvim will wait 'timeoutlen' milliseconds
  for any key that can follow <c-f> in a mapping.
 
+<br>
 
-
-ttimeout
-
+# ttimeout
+### Type
 boolean (default on)
-
+### Scope
 global
-
+### Description
 This option and 'ttimeoutlen' determine the behavior when part of a
  key code sequence has been received by the TUI.
  For example if <Esc> (the \x1b byte) is received and 'ttimeout' is
@@ -350,36 +351,36 @@ This option and 'ttimeoutlen' determine the behavior when part of a
  sometimes. If you discover this problem you can ":set ttimeoutlen=9999".
  Nvim will wait for the next character to arrive after an <Esc>.
 
+<br>
 
-
-timeoutlen
-
+# timeoutlen
+### Type
 number (default 1000)
-
+### Scope
 global
-
+### Description
 Time in milliseconds to wait for a mapped sequence to complete.
 
+<br>
 
-
-ttimeoutlen
-
+# ttimeoutlen
+### Type
 number (default 50)
-
+### Scope
 global
-
+### Description
 Time in milliseconds to wait for a key code sequence to complete. Also
  used for CTRL-\ CTRL-N and CTRL-\ CTRL-G when part of a command has
  been typed.
 
+<br>
 
-
-title
-
+# title
+### Type
 boolean (default off)
-
+### Scope
 global
-
+### Description
 When on, the title of the window will be set to the value of
  'titlestring' (if it is not empty), or to:
  filename [+=-] (path) - NVIM
@@ -392,14 +393,14 @@ When on, the title of the window will be set to the value of
  (path) is the path of the file being edited
 NVIM the server name v:servername or "NVIM"
 
+<br>
 
-
-titlelen
-
+# titlelen
+### Type
 number (default 85)
-
+### Scope
 global
-
+### Description
 Gives the percentage of 'columns' to use for the length of the window
  title. When the title is longer, only the end of the path name is
  shown. A '<' character before the path name is used to indicate this.
@@ -410,27 +411,27 @@ Gives the percentage of 'columns' to use for the length of the window
  values from 1 to 30000 percent can be used.
  'titlelen' is also used for the 'titlestring' option.
 
+<br>
 
-
-titleold
-
+# titleold
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 If not empty, this option will be used to set the window title when
  exiting. Only if 'title' is enabled.
  This option cannot be set from a modeline or in the sandbox, for
  security reasons.
 
+<br>
 
-
-titlestring
-
+# titlestring
+### Type
 string (default "")
-
+### Scope
 global
-
+### Description
 When this option is not empty, it will be used for the title of the
  window. This happens only when the 'title' option is on.
  When this option contains printf-style '%' items, they will be
