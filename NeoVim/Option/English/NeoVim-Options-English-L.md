@@ -1,0 +1,259 @@
+'langmap' 'lmap' string (default "")
+ global
+ This option allows switching your keyboard into a special language
+ mode. When you are typing text in Insert mode the characters are
+ inserted directly. When in Normal mode the 'langmap' option takes
+ care of translating these special characters to the original meaning
+ of the key. This means you don't have to change the keyboard mode to
+ be able to execute Normal mode commands.
+ This is the opposite of the 'keymap' option, where characters are
+ mapped in Insert mode.
+ Also consider setting 'langremap' to off, to prevent 'langmap' from
+ applying to characters resulting from a mapping.
+ This option cannot be set from a modeline or in the sandbox, for
+ security reasons.
+ Example (for Greek, in UTF-8): greek
+:set langmap=ΑA,ΒB,ΨC,ΔD,ΕE,ΦF,ΓG,ΗH,ΙI,ΞJ,ΚK,ΛL,ΜM,ΝN,ΟO,ΠP,QQ,ΡR,ΣS,ΤT,ΘU,ΩV,WW,ΧX,ΥY,ΖZ,αa,βb,ψc,δd,εe,φf,γg,ηh,ιi,ξj,κk,λl,μm,νn,οo,πp,qq,ρr,σs,τt,θu,ωv,ςw,χx,υy,ζz
+ Example (exchanges meaning of z and y for commands):
+:set langmap=zy,yz,ZY,YZ
+ The 'langmap' option is a list of parts, separated with commas. Each
+ part can be in one of two forms:
+ 1. A list of pairs. Each pair is a "from" character immediately
+  followed by the "to" character. Examples: "aA", "aAbBcC".
+ 2. A list of "from" characters, a semi-colon and a list of "to"
+  characters. Example: "abc;ABC"
+ Example: "aA,fgh;FGH,cCdDeE"
+ Special characters need to be preceded with a backslash. These are
+ ";", ',', '"', '|' and backslash itself.
+ This will allow you to activate vim actions without having to switch
+ back and forth between the languages. Your language characters will
+ be understood as normal vim English characters (according to the
+ langmap mappings) in the following cases:
+ o Normal/Visual mode (commands, buffer/register names, user mappings)
+ o Insert/Replace Mode: Register names after CTRL-R
+ o Insert/Replace Mode: Mappings
+ Characters entered in Command-line mode will NOT be affected by
+ this option.  Note that this option can be changed at any time
+ allowing to switch between mappings for different languages/encodings.
+ Use a mapping to avoid having to type it each time!
+ 'langmenu' 'lm'
+'langmenu' 'lm' string (default "")
+ global
+ Language to use for menu translation. Tells which file is loaded
+ from the "lang" directory in 'runtimepath':
+"lang/menu_" .. &langmenu .. ".vim"
+ (without the spaces). For example, to always use the Dutch menus, no
+ matter what $LANG is set to:
+:set langmenu=nl_NL.ISO_8859-1
+ When 'langmenu' is empty, v:lang is used.
+ Only normal file name characters can be used, "/\*?[|<>" are illegal.
+ If your $LANG is set to a non-English language but you do want to use
+ the English menus:
+:set langmenu=none
+ This option must be set before loading menus, switching on filetype
+ detection or syntax highlighting. Once the menus are defined setting
+ this option has no effect. But you could do this:
+:source $VIMRUNTIME/delmenu.vim
+:set langmenu=de_DE.ISO_8859-1
+:source $VIMRUNTIME/menu.vim
+ Warning: This deletes all menus that you defined yourself!
+ 'langremap' 'lrm' 'nolangremap' 'nolrm'
+'langremap' 'lrm' boolean (default off)
+ global
+ When off, setting 'langmap' does not apply to characters resulting from
+ a mapping. If setting 'langmap' disables some of your mappings, make
+ sure this option is off.
+ 'laststatus' 'ls'
+'laststatus' 'ls' number (default 2)
+ global
+ The value of this option influences when the last window will have a
+ status line:
+ 0: never
+ 1: only if there are at least two windows
+ 2: always
+ 3: always and ONLY the last window
+ The screen looks nicer with a status line if you have several
+ windows, but it takes another screen line. status-line
+ 'lazyredraw' 'lz' 'nolazyredraw' 'nolz'
+'lazyredraw' 'lz' boolean (default off)
+ global
+ When this option is set, the screen will not be redrawn while
+ executing macros, registers and other commands that have not been
+ typed. Also, updating the window title is postponed. To force an
+ update use :redraw.
+ This may occasionally cause display errors. It is only meant to be set
+ temporarily when performing an operation where redrawing may cause
+ flickering or cause a slow down.
+ 'linebreak' 'lbr' 'nolinebreak' 'nolbr'
+'linebreak' 'lbr' boolean (default off)
+ local to window
+ If on, Vim will wrap long lines at a character in 'breakat' rather
+ than at the last character that fits on the screen. Unlike
+ 'wrapmargin' and 'textwidth', this does not insert <EOL>s in the file,
+ it only affects the way the file is displayed, not its contents.
+ If 'breakindent' is set, line is visually indented. Then, the value
+ of 'showbreak' is used to put in front of wrapped lines. This option
+ is not used when the 'wrap' option is off.
+ Note that <Tab> characters after an <EOL> are mostly not displayed
+ with the right amount of white space.
+ 'lines' E593
+'lines' number (default 24 or terminal height)
+ global
+ Number of lines of the Vim window.
+ Normally you don't need to set this. It is done automatically by the
+ terminal initialization code.
+ When Vim is running in the GUI or in a resizable window, setting this
+ option will cause the window size to be changed. When you only want
+ to use the size for the GUI, put the command in your gvimrc file.
+ Vim limits the number of lines to what fits on the screen. You can
+ use this command to get the tallest window possible:
+:set lines=999
+ Minimum value is 2, maximum value is 1000.
+ 'linespace' 'lsp'
+'linespace' 'lsp' number (default 0)
+ global
+ {only in the GUI}
+ Number of pixel lines inserted between characters. Useful if the font
+ uses the full character cell height, making lines touch each other.
+ When non-zero there is room for underlining.
+ With some fonts there can be too much room between lines (to have
+ space for ascents and descents). Then it makes sense to set
+ 'linespace' to a negative value. This may cause display problems
+ though!
+ 'lisp' 'nolisp'
+'lisp' boolean (default off)
+ local to buffer
+ Lisp mode: When <Enter> is typed in insert mode set the indent for
+ the next line to Lisp standards (well, sort of). Also happens with
+ "cc" or "S". 'autoindent' must also be on for this to work. The 'p'
+ flag in 'cpoptions' changes the method of indenting: Vi compatible or
+ better. Also see 'lispwords'.
+ The '-' character is included in keyword characters. Redefines the
+ "=" operator to use this same indentation algorithm rather than
+ calling an external program if 'equalprg' is empty.
+ 'lispoptions' 'lop'
+'lispoptions' 'lop' string (default "")
+ local to buffer
+ Comma-separated list of items that influence the Lisp indenting when
+ enabled with the 'lisp' option. Currently only one item is
+ supported:
+ expr:1 use 'indentexpr' for Lisp indenting when it is set
+ expr:0 do not use 'indentexpr' for Lisp indenting (default)
+ Note that when using 'indentexpr' the = operator indents all the
+ lines, otherwise the first line is not indented (Vi-compatible).
+ 'lispwords' 'lw'
+'lispwords' 'lw' string (default is very long)
+ global or local to buffer global-local
+ Comma-separated list of words that influence the Lisp indenting when
+ enabled with the 'lisp' option.
+ 'list' 'nolist'
+'list' boolean (default off)
+ local to window
+ List mode: By default, show tabs as ">", trailing spaces as "-", and
+ non-breakable space characters as "+". Useful to see the difference
+ between tabs and spaces and for trailing blanks. Further changed by
+ the 'listchars' option.
+ The cursor is displayed at the start of the space a Tab character
+ occupies, not at the end as usual in Normal mode. To get this cursor
+ position while displaying Tabs with spaces, use:
+:set list lcs=tab:\ \
+ Note that list mode will also affect formatting (set with 'textwidth'
+ or 'wrapmargin') when 'cpoptions' includes 'L'. See 'listchars' for
+ changing the way tabs are displayed.
+ 'listchars' 'lcs'
+'listchars' 'lcs' string (default: "tab:> ,trail:-,nbsp:+")
+ global or local to window global-local
+ Strings to use in 'list' mode and for the :list command. It is a
+ comma-separated list of string settings.
+ lcs-eol
+  eol:c Character to show at the end of each line. When
+ omitted, there is no extra character at the end of the
+ line.
+ lcs-tab
+  tab:xy[z] Two or three characters to be used to show a tab.
+ The third character is optional.
+  tab:xy The 'x' is always used, then 'y' as many times as will
+ fit. Thus "tab:>-" displays:
+>
+>-
+>--
+etc.
+  tab:xyz The 'z' is always used, then 'x' is prepended, and
+ then 'y' is used as many times as will fit. Thus
+ "tab:<->" displays:
+>
+<>
+<->
+<-->
+etc.
+ When "tab:" is omitted, a tab is shown as ^I.
+ lcs-space
+  space:c Character to show for a space. When omitted, spaces
+ are left blank.
+ lcs-multispace
+  multispace:c...
+ One or more characters to use cyclically to show for
+ multiple consecutive spaces. Overrides the "space"
+ setting, except for single spaces. When omitted, the
+ "space" setting is used. For example,
+ :set listchars=multispace:---+ shows ten consecutive
+ spaces as:
+---+---+--
+ lcs-lead
+  lead:c Character to show for leading spaces. When omitted,
+ leading spaces are blank. Overrides the "space" and
+ "multispace" settings for leading spaces. You can
+ combine it with "tab:", for example:
+:set listchars+=tab:>-,lead:.
+ lcs-leadmultispace
+  leadmultispace:c...
+ Like the lcs-multispace value, but for leading
+ spaces only. Also overrides lcs-lead for leading
+ multiple spaces.
+ :set listchars=leadmultispace:---+ shows ten
+ consecutive leading spaces as:
+---+---+--XXX
+ Where "XXX" denotes the first non-blank characters in
+ the line.
+ lcs-trail
+  trail:c Character to show for trailing spaces. When omitted,
+ trailing spaces are blank. Overrides the "space" and
+ "multispace" settings for trailing spaces.
+ lcs-extends
+  extends:c Character to show in the last column, when 'wrap' is
+ off and the line continues beyond the right of the
+ screen.
+ lcs-precedes
+  precedes:c Character to show in the first visible column of the
+ physical line, when there is text preceding the
+ character visible in the first column.
+ lcs-conceal
+  conceal:c Character to show in place of concealed text, when
+ 'conceallevel' is set to 1. A space when omitted.
+ lcs-nbsp
+  nbsp:c Character to show for a non-breakable space character
+ (0xA0 (160 decimal) and U+202F). Left blank when
+ omitted.
+ The characters ':' and ',' should not be used. UTF-8 characters can
+ be used. All characters must be single width.
+ Each character can be specified as hex:
+set listchars=eol:\\x24
+set listchars=eol:\\u21b5
+set listchars=eol:\\U000021b5
+ Note that a double backslash is used. The number of hex characters
+ must be exactly 2 for \\x, 4 for \\u and 8 for \\U.
+ Examples:
+:set lcs=tab:>-,trail:-
+:set lcs=tab:>-,eol:<,nbsp:%
+:set lcs=extends:>,precedes:<
+ hl-NonText highlighting will be used for "eol", "extends" and
+ "precedes". hl-Whitespace for "nbsp", "space", "tab", "multispace",
+ "lead" and "trail".
+ 'lpl' 'nolpl' 'loadplugins' 'noloadplugins'
+'loadplugins' 'lpl' boolean (default on)
+ global
+ When on the plugin scripts are loaded when starting up load-plugins.
+ This option can be reset in your vimrc file to disable the loading
+ of plugins.
+ Note that using the "-u NONE" and "--noplugin" command line arguments
+ reset this option. -u --noplugin
