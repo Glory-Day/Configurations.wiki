@@ -137,7 +137,7 @@ All are optional. Items must be separated by a comma.
 <td align="center">iblank</td>
 <td>
 <p>Ignore changes where lines are all blank. Adds the "-B" flag to the "diff" command if ['diffexpr'](https://neovim.io/doc/user/options.html#'diffexpr') is empty. Check the documentation of the "diff" command for what this does exactly.</p>
-<backquote>NOTE<br><br>The diff windows will get out of sync, because no differences between blank lines are taken into account.</backquote>
+<blockquote>NOTE<br><br>The diff windows will get out of sync, because no differences between blank lines are taken into account.</blockquote>
 </td>
 </tr>
 <tr>
