@@ -1,12 +1,19 @@
+<p align="center">
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/archlinux_logo.png" width="64" height="64"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/neovim_logo.png" width="64" height="64"/>
+  <br><br>
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/windows_logo.png" width="64" height="64"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/vscode_logo.png" width="64" height="64"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/windows_terminal_logo.png" width="64" height="64"/>
+</p>
 
-<img align="right" src="https://github.com/Glory-Day/Configurations/wiki/resource/wikipedia_logo.png" width="256" height="256" margin="20"/>
-
-# Configurations
-
+<h3 align="center">Configurations</h3>
+<p align="center">
 This is a collection of personal settings.<br>
 If i change the hardware afterwards, it's a wiki document that was created to make it easier to set up.
+</p>
 
-<br><br><br>
+<br><br>
 
 ## Arch Linux
 - How to install on PC
