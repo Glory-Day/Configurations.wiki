@@ -15,9 +15,9 @@ If i change the hardware afterwards, it's a wiki document that was created to ma
 
 <br><br>
 
-## Arch Linux
-- How to install on PC
-- How to install on WSL2
+# Arch Linux
+- [PC에서 Arch 리눅스를 설치하는 방법](https://github.com/Glory-Day/Configurations/wiki/Arch-Linux-PC-Installation)
+- [WSL2에서 Arch 리눅스를 설치하는 방법](https://github.com/Glory-Day/Configurations/wiki/Arch-Linux-WSL2-Installation)
 
 <br>
 
@@ -25,7 +25,7 @@ If i change the hardware afterwards, it's a wiki document that was created to ma
 
 <br>
 
-## Windows
+# Windows
 
 <br>
 
