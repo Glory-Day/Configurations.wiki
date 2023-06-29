@@ -23,7 +23,7 @@
 
 2. Arch 리눅스에서 pacman을 사용하기 위해 업데이트를 한다.
    ```bash
-   sudo pacman -S archlinux-keyring && sudo pacman -Syu
+   sudo pacman -Sy archlinux-keyring && sudo pacman -Syu
    ```
 
 3. Arch 리눅스를 사용하기 위해 사용자를 등록한다.
