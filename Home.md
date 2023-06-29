@@ -10,10 +10,17 @@ If I change the hardware afterwards, it's a wiki document that was created to ma
 </p><br>
 
 <p align="center">
+  <!-- Arch Linux -->
   <img src="https://github.com/Glory-Day/Configurations/wiki/resource/archlinux_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/powershell_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/windows_terminal_logo.png" width="64" height="64" margin="20" /><br><br>
+  <!-- NeoVim -->
   <img src="https://github.com/Glory-Day/Configurations/wiki/resource/neovim_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/jetbrains_rider_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/jetbrains_clion_logo.png" width="64" height="64" margin="20" />
+  <!-- Visual Studio Code -->
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/vscode_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <br><br>
+  <!-- Windows -->
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/windows_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <!-- Powershell -->
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/powershell_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <!-- Windows Terminal -->
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/windows_terminal_logo.png" width="64" height="64" margin="20" />
 </p>
