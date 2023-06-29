@@ -15,7 +15,7 @@ If I change the hardware afterwards, it's a wiki document that was created to ma
   <!-- NeoVim -->
   <img src="https://github.com/Glory-Day/Configurations/wiki/resource/neovim_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <!-- Visual Studio Code -->
-  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/vscode_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/vscode_logo.png" width="64" height="64" margin="20" />
   <br><br>
   <!-- Windows -->
   <img src="https://github.com/Glory-Day/Configurations/wiki/resource/windows_logo.png" width="64" height="64" margin="20" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
