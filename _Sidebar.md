@@ -1,4 +1,9 @@
+<p align="center">
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/wikipedia_logo.png" width="256" height="256"/>
+</p>
+
 # Home
+- [Main Page](https://github.com/Glory-Day/Configurations/wiki/Home)
 
 # NeoVim
 ### Options
