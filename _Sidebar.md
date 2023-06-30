@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/wikipedia_logo.png" width="256" height="256"/>
+  <img src="https://github.com/Glory-Day/Configurations/wiki/resource/wikipedia_logo.png" width="128" height="128"/>
 </p>
 
 # Home
