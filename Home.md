@@ -17,6 +17,7 @@
 # Arch Linux
 - [PC에서 Arch 리눅스를 설치하는 방법](https://github.com/Glory-Day/Configurations/wiki/Arch-Linux-PC-Installation)
 - [WSL2에서 Arch 리눅스를 설치하는 방법](https://github.com/Glory-Day/Configurations/wiki/Arch-Linux-WSL2-Installation)
+- [Arch 리눅스의 기본 구성 설치](https://github.com/Glory-Day/Configurations/wiki/Arch-Linux-Basic-Installation)
 
 <br>
 
